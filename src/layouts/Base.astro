@@ -1,0 +1,91 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { site } from "../data/site";
+import ogDefault from "../assets/scraped/aaben-windows-doors-3-scaled.jpg";
+import cloudPhoto from "../assets/scraped/Aaben-sky-square.jpg";
+import { getImage } from "astro:assets";
+
+interface Props {
+  title: string;
+  description: string;
+  image?: ImageMetadata;
+  noindex?: boolean;
+}
+const { title, description, image, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const og = await getImage({ src: image ?? ogDefault, width: 1200, height: 630, fit: "cover", format: "jpg" });
+const clouds = await getImage({ src: cloudPhoto, width: 1000, format: "webp", quality: 70 });
+const ogUrl = new URL(og.src, Astro.site ?? site.url).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "HomeAndConstructionBusiness",
+  name: site.name,
+  legalName: site.legalName,
+  url: site.url,
+  telephone: "+1-613-384-3163",
+  email: site.emails.quotes,
+  foundingDate: String(site.founded),
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "700 Progress Ave.",
+    addressLocality: site.address.city,
+    addressRegion: site.address.region,
+    postalCode: site.address.postal,
+    addressCountry: "CA",
+  },
+  areaServed: site.serviceArea.towns.map((t) => ({ "@type": "City", name: `${t}, ON` })),
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:30", closes: "17:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "10:00", closes: "14:00" },
+  ],
+  sameAs: [site.social.facebook, site.social.instagram],
+};
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#f7fbfd" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true" style={`--clouds:url(${clouds.src})`}>
+      <div class="sky__clouds sky__clouds--far"></div>
+      <div class="sky__clouds"></div>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="liquid-glass" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.009" numOctaves="2" seed="11" result="noise" />
+        <feGaussianBlur in="noise" stdDeviation="3" result="soft" />
+        <feDisplacementMap in="SourceGraphic" in2="soft" scale="46" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import { initGlass } from "../scripts/glass";
+      initGlass();
+    </script>
+  </body>
+</html>

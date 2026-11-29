@@ -1,0 +1,93 @@
+---
+// Elevation drawings of each window and door style, using the trade's own
+// notation: dashed swing lines point to the hinge side, arrows show sliding.
+// The lines redraw when the parent link is hovered or focused.
+import type { Diagram } from "../data/products";
+
+interface Props { type: Diagram; class?: string }
+const { type, class: className } = Astro.props;
+
+type R = [number, number, number, number];
+type Shape = { frame: R; sashes: R[]; marks: string; details?: string };
+
+const W: R = [10, 10, 80, 120]; // window frame
+const D: R = [22, 4, 56, 132]; // single door frame
+const DD: R = [8, 4, 84, 132]; // double door frame
+
+const shapes: Record<Diagram, Shape> = {
+  awning: { frame: W, sashes: [[17, 17, 66, 106]], marks: "M17 123 L50 17 L83 123" },
+  casement: { frame: W, sashes: [[17, 17, 66, 106]], marks: "M83 17 L17 70 L83 123" },
+  hung: {
+    frame: W, sashes: [[17, 17, 66, 52], [17, 71, 66, 52]],
+    marks: "M50 112 V84 M44 90 L50 84 L56 90 M50 28 V56 M44 50 L50 56 L56 50",
+  },
+  slider: {
+    frame: W, sashes: [[17, 17, 32, 106], [51, 17, 32, 106]],
+    marks: "M24 70 H43 M37 64 L43 70 L37 76",
+  },
+  fixed: { frame: W, sashes: [[17, 17, 66, 106]], marks: "M28 48 L46 30 M28 64 L62 30" },
+  "tilt-turn": { frame: W, sashes: [[17, 17, 66, 106]], marks: "M83 17 L17 70 L83 123 M17 17 L50 123 L83 17" },
+  "french-casement": {
+    frame: W, sashes: [[17, 17, 32, 106], [51, 17, 32, 106]],
+    marks: "M49 17 L17 70 L49 123 M51 17 L83 70 L51 123",
+  },
+  "entry-door": {
+    frame: D, sashes: [[34, 16, 32, 30]],
+    marks: "M72 10 L28 72 L72 134",
+    details: "M28 10 H72 V134 M62 78 h4",
+  },
+  "sliding-door": {
+    frame: DD, sashes: [[14, 10, 35, 120], [51, 10, 35, 120]],
+    marks: "M22 72 H42 M36 66 L42 72 L36 78",
+  },
+  "french-door": {
+    frame: DD, sashes: [[14, 10, 35, 120], [51, 10, 35, 120]],
+    marks: "M49 10 L14 70 L49 130 M51 10 L86 70 L51 130",
+  },
+  "tilt-turn-door": {
+    frame: D, sashes: [[28, 10, 44, 120]],
+    marks: "M72 10 L28 70 L72 130 M28 10 L50 130 L72 10",
+  },
+  "nhp-door": {
+    frame: D, sashes: [[36, 18, 8, 96]],
+    marks: "M72 10 L28 72 L72 134",
+    details: "M28 10 H72 V134 M60 50 V92",
+  },
+};
+
+const s = shapes[type];
+const [fx, fy, fw, fh] = s.frame;
+---
+<svg class:list={["style-drawing", className]} viewBox="0 0 100 140" aria-hidden="true">
+  <rect class="sd-frame" x={fx} y={fy} width={fw} height={fh} rx="1.5" />
+  {s.sashes.map(([x, y, w, h]) => <rect class="sd-sash" x={x} y={y} width={w} height={h} rx="1" />)}
+  {s.details && <path class="sd-detail" d={s.details} />}
+  <path class="sd-mark" d={s.marks} pathLength="100" />
+</svg>
+
+<style>
+  .style-drawing { width: 100%; height: auto; overflow: visible; }
+  .sd-frame { fill: var(--white); stroke: var(--green-800); stroke-width: 2.25; }
+  .sd-sash { fill: var(--sky-100); stroke: var(--green-800); stroke-width: 1.25; transition: fill 0.4s var(--ease-out); }
+  .sd-detail { fill: none; stroke: var(--green-800); stroke-width: 1.25; stroke-linecap: round; }
+  .sd-mark {
+    fill: none;
+    stroke: var(--gold-500);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 4 3;
+    transition: stroke 0.3s;
+  }
+  :global(.style-link:hover) .sd-sash,
+  :global(.style-link:focus-visible) .sd-sash { fill: var(--sky-200); }
+  :global(.style-link:hover) .sd-mark,
+  :global(.style-link:focus-visible) .sd-mark {
+    stroke: var(--green-700);
+    animation: sd-draw 0.9s var(--ease-out) both;
+  }
+  @keyframes sd-draw {
+    from { stroke-dasharray: 0 100; }
+    to { stroke-dasharray: 100 0; }
+  }
+</style>

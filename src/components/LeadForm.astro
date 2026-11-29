@@ -1,0 +1,165 @@
+---
+// Lead form wired to /api/lead (beckett-leads). Works without JavaScript
+// (plain POST and redirect); with JavaScript it submits in place, shows field
+// errors inline and loads Cloudflare Turnstile for the customer confirmation.
+import Icon from "./Icon.astro";
+import { concerns, site } from "../data/site";
+
+interface Props {
+  variant?: "compact" | "full";
+  id?: string;
+  concern?: string;
+  submitLabel?: string;
+  heading?: string;
+}
+const { variant = "full", id = "lead", concern, submitLabel = "Book my free estimate", heading } = Astro.props;
+const f = (name: string) => `${id}-${name}`;
+const turnstileKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+// Baked at build time so no-JS submissions pass the fill-time check;
+// the script replaces it with the real render time.
+const buildTime = String(Date.now() - 60_000);
+---
+<form
+  id={id}
+  class:list={["lead", `lead--${variant}`]}
+  method="post"
+  action="/api/lead"
+  novalidate
+  data-lead-form
+  data-turnstile={turnstileKey || undefined}
+  aria-labelledby={heading ? f("heading") : undefined}
+>
+  {heading && <h2 class="lead__heading" id={f("heading")}>{heading}</h2>}
+
+  <div class="lead__grid">
+    <div class="field">
+      <label for={f("name")}>Your name</label>
+      <input id={f("name")} name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby={f("name-error")} />
+      <p class="field__error" id={f("name-error")} data-error-for="name" hidden></p>
+    </div>
+    <div class="field">
+      <label for={f("phone")}>Phone</label>
+      <input id={f("phone")} name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby={f("phone-error")} />
+      <p class="field__error" id={f("phone-error")} data-error-for="phone" hidden></p>
+    </div>
+
+    {variant === "full" && (
+      <>
+        <div class="field">
+          <label for={f("email")}>Email <span class="field__opt">(optional if you gave a phone)</span></label>
+          <input id={f("email")} name="email" type="email" autocomplete="email" maxlength="200" aria-describedby={f("email-error")} />
+          <p class="field__error" id={f("email-error")} data-error-for="email" hidden></p>
+        </div>
+        <div class="field">
+          <label for={f("address")}>Street address <span class="field__opt">(optional)</span></label>
+          <input id={f("address")} name="address" type="text" autocomplete="street-address" maxlength="200" />
+        </div>
+      </>
+    )}
+
+    <div class="field">
+      <label for={f("concern")}>What's it for?</label>
+      <div class="select">
+        <select id={f("concern")} name="concern" data-concern>
+          {concerns.map((c) => <option value={c} selected={c === (concern ?? concerns[0])}>{c}</option>)}
+        </select>
+        <span class="select__chev"><Icon name="chevron" /></span>
+      </div>
+    </div>
+
+    {variant === "full" && (
+      <div class="field field--wide">
+        <label for={f("message")}>Anything we should know? <span class="field__opt">(optional)</span></label>
+        <textarea id={f("message")} name="message" rows="4" maxlength="5000"></textarea>
+      </div>
+    )}
+  </div>
+
+  <div class="lead__hp" aria-hidden="true">
+    <label for={f("company")}>Company</label>
+    <input id={f("company")} name="company" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="rendered_at" value={buildTime} data-rendered-at />
+  <input type="hidden" name="submission_id" value="" data-submission-id />
+  <input type="hidden" name="page" value={Astro.url.pathname} data-page />
+  <div class="lead__turnstile" data-turnstile-slot></div>
+
+  <div class="lead__foot">
+    <button class="btn lead__submit" type="submit" data-submit>
+      <span data-submit-label>{submitLabel}</span>
+      <Icon name="arrow" />
+    </button>
+    <p class="lead__note">Or call <a class="tabular" href={site.phoneHref}>{site.phone}</a>. We'll reply within 24–48 business hours.</p>
+  </div>
+
+  <p class="lead__status" role="status" aria-live="polite" data-status hidden></p>
+</form>
+
+<div class="lead-done" data-lead-done hidden tabindex="-1">
+  <span class="lead-done__icon"><Icon name="check" /></span>
+  <h2 class="lead-done__title">Thanks, we got your request.</h2>
+  <p>Someone from Aaben will contact you within 24–48 business hours to book your free in-home estimate. Need us sooner? Call <a class="tabular" href={site.phoneHref}>{site.phone}</a>.</p>
+</div>
+
+<script>
+  import { initLeadForms } from "../scripts/lead-form";
+  initLeadForms();
+</script>
+
+<style>
+  .lead { display: grid; gap: var(--space-5); }
+  .lead__heading { font-size: var(--step-2); }
+  .lead__grid { display: grid; gap: var(--space-4) var(--space-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .lead--compact .lead__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .field { display: grid; gap: var(--space-2); align-content: start; }
+  .field--wide { grid-column: 1 / -1; }
+  .field label { font-size: var(--step--1); font-weight: 650; color: var(--green-900); }
+  .field__opt { font-weight: 400; color: var(--ink-soft); }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgb(29 79 55 / 0.22);
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.82);
+    box-shadow: inset 0 1px 2px rgb(13 42 29 / 0.08), 0 1px 0 rgb(255 255 255 / 0.9);
+    color: var(--ink);
+    font: inherit;
+    font-size: 1.0625rem;
+    transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  }
+  .field textarea { resize: vertical; min-height: 7rem; }
+  .field input:hover, .field select:hover, .field textarea:hover { border-color: var(--sky-600); background: #fff; }
+  .field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--green-800);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgb(147 214 242 / 0.7);
+  }
+  .field [aria-invalid="true"] { border-color: var(--error); background: var(--error-bg); }
+  .field__error { color: var(--error); font-size: var(--step--1); font-weight: 600; }
+  .select { position: relative; }
+  .select select { appearance: none; padding-right: 2.5rem; cursor: pointer; }
+  .select__chev { position: absolute; right: 0.9rem; top: 50%; translate: 0 -50%; display: flex; pointer-events: none; color: var(--green-800); }
+  .select__chev :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .lead__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .lead__turnstile:empty { display: none; }
+  .lead__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); }
+  .lead__note { font-size: var(--step--1); color: var(--ink-soft); }
+  .lead__status { padding: var(--space-3) var(--space-4); border-radius: var(--radius-sm); background: var(--error-bg); color: var(--error); font-weight: 600; }
+  .lead-done { padding: var(--space-6); border-radius: var(--radius); background: rgb(255 255 255 / 0.85); box-shadow: inset 0 0 0 1px var(--gold-400); }
+  .lead-done:focus { outline: none; }
+  .lead-done__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--green-800); color: #fff; margin-bottom: var(--space-4); }
+  .lead-done__title { font-size: var(--step-2); margin-bottom: var(--space-3); }
+
+  @media (max-width: 56rem) {
+    .lead--compact .lead__grid { grid-template-columns: 1fr 1fr; }
+    .lead--compact .field:last-child { grid-column: 1 / -1; }
+  }
+  @media (max-width: 36rem) {
+    .lead__grid { grid-template-columns: 1fr; }
+    .lead--compact .lead__grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+    .lead--compact .field:last-child { grid-column: 1 / -1; }
+    .lead__submit { width: 100%; }
+  }
+</style>

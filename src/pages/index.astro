@@ -1,0 +1,603 @@
+---
+import { Image, Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import LeadForm from "../components/LeadForm.astro";
+import StyleDrawing from "../components/StyleDrawing.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import { windows, doors } from "../data/products";
+import { reviews } from "../data/reviews";
+
+import heroLake from "../assets/scraped/aaben-windows-doors-3-scaled.jpg";
+import heroLakeWindow from "../assets/scraped/aaben-windows-doors-portfoilio_7.jpg";
+import heroStone from "../assets/scraped/aaben-windows-doors-portfoilio_34.jpg";
+import heroHouse from "../assets/scraped/aaben-windows-doors-portfoilio_9.jpg";
+import crewTruck from "../assets/scraped/aaben-windows-doors-portfoilio_2.jpg";
+import g1 from "../assets/scraped/aaben-windows-doors-portfoilio_41.jpg";
+import g2 from "../assets/scraped/aaben-windows-doors-portfoilio_17.jpg";
+import g3 from "../assets/scraped/aaben-windows-doors-portfoilio_32.jpg";
+import g4 from "../assets/scraped/aaben-windows-doors-portfoilio_43.jpg";
+import g5 from "../assets/scraped/aaben-windows-doors-portfoilio_14.jpg";
+import g6 from "../assets/scraped/aaben-windows-doors-portfoilio_22.jpg";
+
+const slides = [
+  { src: heroLake, alt: "Wall of new sliding windows looking out over Lake Ontario", position: "50% 50%" },
+  { src: heroLakeWindow, alt: "New picture window and arched window framing a lake view", position: "35% 50%" },
+  { src: heroStone, alt: "New white casement windows set in a limestone wall", position: "50% 50%" },
+  { src: heroHouse, alt: "Brick two-storey home with new white windows throughout", position: "50% 50%" },
+];
+
+const featured = [reviews[0]!, reviews[2]!, reviews[8]!];
+const gallery = [
+  { src: g1, alt: "Bay of new windows in a red brick house" },
+  { src: g2, alt: "Red French door with transom windows" },
+  { src: g3, alt: "Three new double-hung windows in a sunny living room" },
+  { src: g4, alt: "Navy blue entry door with decorative glass" },
+  { src: g5, alt: "Wood entry door set in a stone wall" },
+  { src: g6, alt: "Large sliding windows in a cedar-clad wall" },
+];
+const formatDate = (iso?: string) =>
+  iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-CA", { month: "long", year: "numeric" }) : undefined;
+---
+<Base
+  title="Windows & Doors in Kingston | Aaben Windows & Doors"
+  description="Aaben supplies and installs windows and doors across Kingston and area since 1980. Our own carpenters, never subcontractors, and a five-year written installation warranty."
+>
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero__inner">
+      <div class="hero__panel glass glass--gold glass--liquid">
+        <h1 id="hero-title">Windows and doors, installed by our own carpenters.</h1>
+        <p class="lede hero__lede">Kingston's window and door company since {site.founded}. We never subcontract an installation, and every job comes with a written warranty.</p>
+        <div class="hero__form">
+          <LeadForm variant="compact" id="hero-lead" submitLabel="Book my free estimate" />
+        </div>
+      </div>
+
+      <div class="hero__window">
+        <div class="bezel glass glass--clear glass--gold">
+          <div class="arch" data-slides>
+            {slides.map((s, i) => (
+              <Picture
+                src={s.src}
+                alt={s.alt}
+                widths={[480, 720, 960, 1280]}
+                sizes="(max-width: 56rem) 88vw, 36vw"
+                formats={["avif", "webp"]}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchpriority={i === 0 ? "high" : "auto"}
+                class:list={["arch__img", i === 0 && "is-active"]}
+                style={`object-position:${s.position}`}
+              />
+            ))}
+          </div>
+        </div>
+        <p class="tag tag--warranty glass glass--strong glass--gold">
+          <strong>5-year</strong> written installation warranty
+        </p>
+        <p class="tag tag--since glass glass--strong glass--gold">
+          Since <strong class="tabular">{site.founded}</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proof strip -->
+  <section class="proof" aria-label="Why homeowners choose Aaben">
+    <div class="wrap">
+      <ul class="proof__list glass glass--clear">
+        <li><span class="proof__icon"><Icon name="check" /></span>Non-commissioned sales staff</li>
+        <li><span class="proof__icon"><Icon name="check" /></span>Carpenters paid by the hour, not the opening</li>
+        <li><span class="proof__icon"><Icon name="check" /></span>Free in-home consultation</li>
+        <li><span class="proof__icon"><Icon name="check" /></span>Energy Star retailer</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- The difference -->
+  <section class="section diff" aria-labelledby="diff-title">
+    <div class="wrap diff__inner">
+      <div class="diff__text glass glass--gold">
+        <h2 id="diff-title">We never subcontract an installation.</h2>
+        <p class="lede">Even the best window won't perform if it's installed badly. Our installers are long-time Aaben carpenters, paid by the hour and never by the opening, so they take the time the job needs and never cut corners to save money.</p>
+        <table class="compare">
+          <caption class="visually-hidden">How a typical subcontracted install compares with an Aaben install</caption>
+          <thead>
+            <tr><th scope="col"><span class="visually-hidden">Topic</span></th><th scope="col">Subcontracted install</th><th scope="col">Aaben install</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Installers are paid</th><td>By the opening, so speed wins</td><td>By the hour, so the work wins</td></tr>
+            <tr><th scope="row">Installation materials</th><td>Bought by the installer at the lowest cost</td><td>Quality materials supplied by Aaben</td></tr>
+            <tr><th scope="row">Safety and insurance</th><td>Often no WSIB coverage or safety training</td><td>WSIB covered, with ongoing safety training</td></tr>
+            <tr><th scope="row">Who's responsible</th><td>Responsibility gets passed around</td><td>Aaben, from start to finish</td></tr>
+          </tbody>
+        </table>
+        <p class="diff__note">Finish masonry and electrical work are the only trades Aaben subcontracts.</p>
+        <a class="link-arrow" href="/why-we-never-subcontract/">Why we never subcontract <Icon name="arrow" /></a>
+      </div>
+      <figure class="diff__photo">
+        <div class="frame glass glass--clear glass--gold">
+          <Image src={crewTruck} alt="An Aaben truck parked at a home with newly installed windows" widths={[480, 800, 1200]} sizes="(max-width: 56rem) 88vw, 40vw" />
+        </div>
+        <figcaption>An Aaben truck on the job. Every installer on site works for us.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Styles: a mullioned window of drawings -->
+  <section class="section styles" aria-labelledby="styles-title">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 id="styles-title">Find your style.</h2>
+        <p class="lede">Windows in uPVC, wood and aluminum-clad wood from Lepage Millwork, Rehau by Euro Vinyl and Vinylbilt. Doors from Standard Doors, Entryguard, Euro Vinyl, Lepage and Novatech.</p>
+      </div>
+
+      <div class="mullion glass glass--strong glass--gold">
+        <div class="mullion__row">
+          <h3 class="mullion__label"><a href="/windows/">Windows <Icon name="arrow" /></a></h3>
+          <ul class="mullion__panes">
+            {windows.map((p) => (
+              <li>
+                <a class="style-link" href={`/windows/${p.slug}/`}>
+                  <StyleDrawing type={p.diagram} />
+                  <span>{p.shortName}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="mullion__row">
+          <h3 class="mullion__label"><a href="/doors/">Doors <Icon name="arrow" /></a></h3>
+          <ul class="mullion__panes">
+            {doors.map((p) => (
+              <li>
+                <a class="style-link" href={`/doors/${p.slug}/`}>
+                  <StyleDrawing type={p.diagram} />
+                  <span>{p.shortName}</span>
+                </a>
+              </li>
+            ))}
+            <li class="mullion__extra">
+              <a class="mullion__more" href="/create-your-doors-online/">Design your front door online <Icon name="arrow" /></a>
+              <a class="mullion__more" href="/skylightssun-tunnels/">Skylights and sun tunnels <Icon name="arrow" /></a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Warranty -->
+  <section class="section warranty" aria-labelledby="warranty-title">
+    <div class="wrap warranty__inner">
+      <div class="warranty__intro">
+        <h2 id="warranty-title">A warranty that means something. In writing.</h2>
+        <p class="lede">Every Aaben installation carries our own five-year warranty, on top of the manufacturer's warranty on the product itself.</p>
+        <a class="btn btn--glass warranty__btn" href="/warranty/">Read the full warranty <Icon name="arrow" /></a>
+      </div>
+      <figure class="warranty__doc glass glass--strong glass--gold glass--liquid">
+        <blockquote>
+          <p>“Any defect with regard to installation, whether in materials or workmanship, will be repaired or replaced at no charge for a five-year period beyond date of completion.”</p>
+        </blockquote>
+        <figcaption>From the Aaben installation warranty. It covers:</figcaption>
+        <ul>
+          <li><Icon name="check" />The seal between the new frame and the rough opening</li>
+          <li><Icon name="check" />Seals between frame and sash, and sash and glass</li>
+          <li><Icon name="check" />Secure mounting, without deflection or movement</li>
+          <li><Icon name="check" />Exterior cladding and flashing</li>
+          <li><Icon name="check" />Fit of interior stops, trims and casings</li>
+          <li><Icon name="check" />Handles, operators, latches and locks working freely</li>
+        </ul>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section process" aria-labelledby="process-title">
+    <div class="wrap">
+      <div class="process__panel glass glass--gold">
+        <h2 id="process-title">How it works.</h2>
+        <ol class="process__steps">
+          <li>
+            <h3>Free in-home consultation</h3>
+            <p>An Aaben expert visits, listens to your ideas, suggests options and takes measurements, at no charge.</p>
+          </li>
+          <li>
+            <h3>A detailed proposal, in writing</h3>
+            <p>Tailored to you and your home, so you know exactly what's being done.</p>
+          </li>
+          <li>
+            <h3>Contract and deposit</h3>
+            <p>Sign the installation contract with a 25% deposit, and get an order confirmation detailing the work.</p>
+          </li>
+          <li>
+            <h3>Installation day</h3>
+            <p>We book the date with you in advance. Our carpenters keep disruption to a minimum, and you don't need to be home.</p>
+          </li>
+          <li>
+            <h3>Cleanup, then the invoice</h3>
+            <p>The carpenters clean the site, the glass and the units. The invoice comes afterwards, and you never pay the carpenters directly.</p>
+          </li>
+        </ol>
+        <a class="link-arrow" href="/the-aaben-order-experience/">The full order experience <Icon name="arrow" /></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="section reviews" aria-labelledby="reviews-title">
+    <div class="wrap">
+      <h2 id="reviews-title">What your neighbours say.</h2>
+      <div class="reviews__grid">
+        {featured.map((r, i) => (
+          <figure class:list={["review glass", i === 0 ? "review--lead glass--strong glass--gold" : "glass--clear"]}>
+            <blockquote><p>{r.quote}</p></blockquote>
+            <figcaption>
+              <span class="review__who">{r.author}</span>
+              <span class="review__src">{r.source} review{r.date && `, ${formatDate(r.date)}`}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="reviews__more">
+        <a class="btn btn--glass" href="/testimonials/">Read more reviews <Icon name="arrow" /></a>
+        <a class="link-arrow" href={site.reviewLinks.google} rel="noopener">See us on Google <Icon name="external" /></a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 id="gallery-title">Limestone, brick or siding.</h2>
+        <p class="lede">Historic homes, modified openings and custom shapes. For more than 40 years our carpenters have fitted windows and doors to every kind of Kingston house.</p>
+      </div>
+      <ul class="gallery__grid">
+        {gallery.map((g) => (
+          <li class="glass glass--clear"><Image src={g.src} alt={g.alt} widths={[360, 560, 800]} sizes="(max-width: 40rem) 46vw, 30vw" /></li>
+        ))}
+      </ul>
+      <a class="btn btn--glass" href="/all-products/">See the photo gallery <Icon name="arrow" /></a>
+    </div>
+  </section>
+
+  <!-- Area + estimate -->
+  <section class="section area" aria-labelledby="area-title" id="estimate">
+    <div class="wrap area__inner">
+      <div class="area__info">
+        <h2 id="area-title">From Belleville to Brockville, north to Perth.</h2>
+        <p class="lede">You've likely seen our trucks on the road. We serve:</p>
+        <ul class="area__towns">{site.serviceArea.towns.map((t) => <li class="glass glass--clear">{t}</li>)}</ul>
+        <div class="area__showroom glass glass--gold">
+          <h3>Visit the showroom</h3>
+          <p><a href={site.address.mapUrl} rel="noopener">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}</a></p>
+          <dl>
+            {site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} – {h.close}</dd></div>))}
+          </dl>
+          <p class="area__fin">Payment plans available through Financeit. <a href="/financing/">See financing</a></p>
+        </div>
+      </div>
+      <div class="area__form glass glass--strong glass--gold glass--liquid">
+        <LeadForm variant="full" id="home-lead" heading="Book your free in-home estimate" />
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Hero: slow crossfade through real installs. Off under reduced motion and
+  // while the tab is hidden; the first photo is visible by default.
+  const frame = document.querySelector<HTMLElement>("[data-slides]");
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (frame && !reduce.matches) {
+    const imgs = [...frame.querySelectorAll<HTMLElement>(".arch__img")];
+    let i = 0;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      imgs[i]!.classList.remove("is-active");
+      i = (i + 1) % imgs.length;
+      imgs[i]!.classList.add("is-active");
+    }, 6500);
+  }
+</script>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero { padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) var(--space-6); }
+  .hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 1rem + 4vw, 5rem);
+    align-items: center;
+    min-height: min(calc(100svh - var(--header-h) - 6rem), 52rem);
+  }
+  .hero__panel { padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); }
+  .hero__panel h1 { max-width: 15ch; }
+  .hero__lede { margin-top: var(--space-5); }
+  .hero__form { margin-top: var(--space-6); }
+
+  .hero__window { position: relative; justify-self: center; width: min(100%, 29rem); }
+  .bezel { padding: 14px; border-radius: 999px 999px 26px 26px; }
+  .arch {
+    position: relative;
+    aspect-ratio: 4 / 5.1;
+    border-radius: 999px 999px 14px 14px;
+    overflow: hidden;
+    background: var(--sky-200);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
+  }
+  .arch::before {
+    /* centre muntin, like the arch in the Aaben logo */
+    content: "";
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    translate: -50% 0;
+    background: linear-gradient(90deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.95) 50%, rgb(255 255 255 / 0.5));
+    box-shadow: 0 0 0 0.5px rgb(173 156 103 / 0.6), 0 4px 10px rgb(13 42 29 / 0.25);
+    pointer-events: none;
+  }
+  .arch::after {
+    /* reflection across the glass */
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    background: linear-gradient(115deg, rgb(255 255 255 / 0.32) 0%, rgb(255 255 255 / 0) 34%, rgb(255 255 255 / 0) 62%, rgb(255 255 255 / 0.18) 78%, rgb(255 255 255 / 0) 90%);
+    pointer-events: none;
+  }
+  .arch :global(picture), .arch :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .arch :global(img) { object-fit: cover; }
+  .arch :global(.arch__img) { opacity: 0; scale: 1.05; transition: opacity 1.8s var(--ease-out), scale 8s linear; }
+  .arch :global(.arch__img.is-active) { opacity: 1; scale: 1; }
+
+  .tag {
+    position: absolute;
+    z-index: 3;
+    margin: 0;
+    padding: 0.7rem 1.1rem;
+    border-radius: 18px;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    color: var(--green-900);
+  }
+  .tag strong { display: block; font-size: 1.5rem; font-weight: 680; letter-spacing: -0.02em; color: var(--green-800); }
+  .tag--warranty { left: -2.5rem; bottom: 3.5rem; max-width: 12.5rem; }
+  .tag--since { right: -1.75rem; top: 32%; text-align: center; }
+
+  /* ---------- Proof strip ---------- */
+  .proof__list {
+    list-style: none;
+    margin: 0;
+    padding: var(--space-4) var(--space-6);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-3) var(--space-6);
+    border-radius: 999px;
+    color: var(--green-950);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .proof__list li { display: inline-flex; align-items: center; gap: var(--space-3); }
+  .proof__icon { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 0 0 1px var(--gold-400); }
+  .proof__icon :global(svg) { width: 1rem; height: 1rem; }
+
+  /* ---------- Shared ---------- */
+  .split-head {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: end;
+    margin-bottom: var(--space-7);
+  }
+  .split-head .lede { color: var(--green-950); }
+
+  /* ---------- Difference ---------- */
+  .diff__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: var(--space-7);
+    align-items: center;
+  }
+  .diff__text { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
+  .diff__text h2 { max-width: 16ch; }
+  .diff__text .lede { margin-top: var(--space-5); max-width: 54ch; }
+  .compare { width: 100%; margin-top: var(--space-6); border-collapse: separate; border-spacing: 0; font-size: 1rem; }
+  .compare th, .compare td { padding: 0.9rem 0.85rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgb(29 79 55 / 0.14); }
+  .compare thead th { font-size: var(--step--1); font-weight: 650; color: var(--ink-soft); padding-top: 0; }
+  .compare thead th:last-child { color: var(--green-800); }
+  .compare tbody th { font-weight: 650; color: var(--green-900); width: 30%; }
+  .compare td:nth-child(2) { color: var(--ink-soft); }
+  .compare td:last-child { color: var(--green-950); font-weight: 620; background: rgb(147 214 242 / 0.28); }
+  .compare tbody tr:first-child td:last-child { border-top-left-radius: 12px; border-top-right-radius: 12px; }
+  .compare tbody tr:last-child td:last-child { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; border-bottom: 0; }
+  .diff__note { margin-block: var(--space-4) var(--space-5); font-size: var(--step--1); color: var(--ink-soft); }
+  .diff__photo { margin: 0; }
+  .frame { padding: 12px; border-radius: var(--radius-lg); }
+  .frame :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 18px; }
+  .diff__photo figcaption { margin-top: var(--space-4); font-size: var(--step--1); color: var(--green-950); font-weight: 500; }
+
+  /* ---------- Styles (mullioned window) ---------- */
+  .mullion { padding: 0; overflow: hidden; }
+  .mullion__row { display: grid; grid-template-columns: 11rem minmax(0, 1fr); }
+  .mullion__row + .mullion__row { border-top: 6px solid rgb(255 255 255 / 0.85); box-shadow: 0 -1px 0 rgb(173 156 103 / 0.45); }
+  .mullion__label { padding: var(--space-6) var(--space-5); font-size: var(--step-1); border-right: 6px solid rgb(255 255 255 / 0.85); }
+  .mullion__label a { display: inline-flex; align-items: center; gap: 0.35em; color: var(--green-900); text-decoration: none; }
+  .mullion__label a:hover { text-decoration: underline; }
+  .mullion__label :global(svg) { width: 1.1rem; height: 1.1rem; transition: transform 0.25s var(--ease-out); }
+  .mullion__label a:hover :global(svg) { transform: translateX(3px); }
+  .mullion__panes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .mullion__panes > li + li { border-left: 1px solid rgb(173 156 103 / 0.35); }
+  .style-link {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    height: 100%;
+    padding: var(--space-5) var(--space-3);
+    color: var(--green-900);
+    font-weight: 600;
+    font-size: 1rem;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.35s var(--ease-out);
+  }
+  .style-link :global(.style-drawing) { width: min(100%, 5rem); }
+  .style-link:hover { background: rgb(147 214 242 / 0.3); color: var(--green-950); }
+  .mullion__extra { grid-column: span 2; display: grid; align-content: center; gap: var(--space-3); padding: var(--space-5); }
+  .mullion__more { display: inline-flex; align-items: center; gap: 0.4em; font-weight: 600; font-size: 1rem; text-decoration: none; }
+  .mullion__more:hover { text-decoration: underline; }
+  .mullion__more :global(svg) { width: 1rem; height: 1rem; flex: none; }
+
+  /* ---------- Warranty ---------- */
+  .warranty__inner { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
+  .warranty__intro .lede { margin-top: var(--space-5); color: var(--green-950); }
+  .warranty__btn { margin-top: var(--space-6); }
+  .warranty__doc { margin: 0; padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
+  .warranty__doc blockquote { margin: 0; }
+  .warranty__doc blockquote p { font-size: var(--step-2); line-height: 1.35; color: var(--green-900); font-weight: 560; letter-spacing: -0.015em; }
+  .warranty__doc figcaption { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid rgb(173 156 103 / 0.5); font-size: var(--step--1); color: var(--ink-soft); }
+  .warranty__doc ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); }
+  .warranty__doc li { display: grid; grid-template-columns: 1.25rem 1fr; gap: var(--space-3); font-size: 1rem; }
+  .warranty__doc li :global(svg) { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; color: var(--green-700); }
+
+  /* ---------- Process ---------- */
+  .process__panel { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
+  .process__steps {
+    list-style: none;
+    counter-reset: step;
+    margin: var(--space-7) 0 var(--space-6);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+  .process__steps li { counter-increment: step; position: relative; padding-top: var(--space-7); }
+  .process__steps li::after {
+    content: "";
+    position: absolute;
+    top: 1.05rem;
+    left: 2.6rem;
+    right: calc(-1 * var(--space-5));
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold-400), rgb(173 156 103 / 0.15));
+  }
+  .process__steps li:last-child::after { display: none; }
+  .process__steps li::before {
+    content: counter(step);
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 50%), var(--green-800);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 0 0 1px var(--gold-400), 0 6px 14px -6px rgb(13 42 29 / 0.6);
+    color: var(--white);
+    font-weight: 650;
+    font-size: 1rem;
+  }
+  .process__steps h3 { font-size: var(--step-1); }
+  .process__steps p { margin-top: var(--space-3); font-size: 1rem; color: var(--ink-soft); }
+
+  /* ---------- Reviews ---------- */
+  .reviews__grid {
+    margin-top: var(--space-7);
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+  .review { margin: 0; padding: var(--space-6); }
+  .review blockquote { margin: 0; }
+  .review blockquote p { font-size: 1.0625rem; color: var(--ink); }
+  .review--lead { padding: clamp(1.75rem, 1rem + 2.5vw, 3rem); }
+  .review--lead blockquote p { font-size: var(--step-2); line-height: 1.4; color: var(--green-900); letter-spacing: -0.01em; }
+  .review figcaption { margin-top: var(--space-5); display: grid; font-size: var(--step--1); }
+  .review__who { font-weight: 650; color: var(--green-900); }
+  .review__src { color: var(--ink-soft); }
+  .reviews__more { margin-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+
+  /* ---------- Gallery ---------- */
+  .gallery__grid {
+    list-style: none;
+    margin: 0 0 var(--space-6);
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 11.5rem;
+    gap: var(--space-4);
+  }
+  .gallery__grid li { padding: 8px; border-radius: 22px; overflow: hidden; }
+  .gallery__grid li:nth-child(1), .gallery__grid li:nth-child(2) { grid-column: span 2; grid-row: span 2; }
+  .gallery__grid li:nth-child(3) { grid-column: span 2; }
+  .gallery__grid li:nth-child(6) { display: none; }
+  .gallery__grid :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; transition: scale 0.9s var(--ease-out); }
+  .gallery__grid li:hover :global(img) { scale: 1.03; }
+
+  /* ---------- Area ---------- */
+  .area__inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+  .area__info .lede { margin-top: var(--space-5); color: var(--green-950); }
+  .area__towns { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .area__towns li { padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 1rem; font-weight: 560; color: var(--green-950); }
+  .area__showroom { margin-top: var(--space-6); padding: var(--space-6); }
+  .area__showroom h3 { font-size: var(--step-1); margin-bottom: var(--space-3); }
+  .area__showroom dl { margin: var(--space-4) 0 0; display: grid; gap: var(--space-1); }
+  .area__showroom dl div { display: grid; grid-template-columns: 11rem 1fr; }
+  .area__showroom dt { color: var(--ink-soft); }
+  .area__showroom dd { margin: 0; color: var(--green-900); font-weight: 600; }
+  .area__fin { margin-top: var(--space-5); font-size: var(--step--1); color: var(--ink-soft); }
+  .area__form { padding: clamp(1.75rem, 1rem + 2.5vw, 3rem); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 78rem) {
+    .mullion__panes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .mullion__panes > li:nth-child(4n + 1) { border-left: 0; }
+    .mullion__panes > li:nth-child(n + 5) { border-top: 1px solid rgb(173 156 103 / 0.35); }
+    .process__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-7); }
+    .process__steps li:nth-child(3)::after { display: none; }
+  }
+  @media (max-width: 60rem) {
+    .hero__inner, .diff__inner, .warranty__inner, .area__inner, .split-head { grid-template-columns: 1fr; gap: var(--space-6); }
+    .hero__inner { min-height: 0; }
+    .hero__window { width: min(100%, 24rem); margin-block: var(--space-4) var(--space-6); }
+    .tag--warranty { left: -0.75rem; }
+    .tag--since { right: -0.75rem; }
+    .proof__list { border-radius: var(--radius-lg); justify-content: flex-start; }
+    .mullion__row { grid-template-columns: 1fr; }
+    .mullion__label { border-right: 0; border-bottom: 1px solid rgb(173 156 103 / 0.35); padding: var(--space-4) var(--space-5); }
+    .reviews__grid { grid-template-columns: 1fr; }
+    .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10rem; gap: var(--space-3); }
+    .gallery__grid li:nth-child(n) { grid-column: span 1; grid-row: span 1; display: block; }
+    .gallery__grid li:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+  }
+  @media (max-width: 40rem) {
+    .hero__panel h1 { font-size: 2.25rem; }
+    .hero__lede { font-size: 1.0625rem; margin-top: var(--space-4); }
+    .hero__form { margin-top: var(--space-5); }
+    .mullion__panes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mullion__panes > li:nth-child(n) { border-left: 1px solid rgb(173 156 103 / 0.35); border-top: 1px solid rgb(173 156 103 / 0.35); }
+    .mullion__panes > li:nth-child(3n + 1) { border-left: 0; }
+    .mullion__panes > li:nth-child(-n + 3) { border-top: 0; }
+    .mullion__extra { grid-column: 1 / -1; }
+    .process__steps { grid-template-columns: 1fr; }
+    .process__steps li::after { display: none; }
+    .compare { font-size: 0.9375rem; }
+    .compare th, .compare td { padding: 0.75rem 0.5rem; }
+    .compare tbody th { width: auto; }
+    .area__showroom dl div { grid-template-columns: 1fr; }
+    .tag strong { font-size: 1.25rem; }
+  }
+</style>
