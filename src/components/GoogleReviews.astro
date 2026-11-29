@@ -1,0 +1,152 @@
+---
+// Review carousel in the style of the Jeff Byron site: Google wordmark, 5-star
+// cards with the source mark, "Read more" on long reviews, and buttons to read
+// every review on Google or leave one. Reviews are verbatim from src/data/reviews.ts.
+// No overall rating or review count is shown: we only show numbers Google reports.
+import { Image } from "astro:assets";
+import GoogleMarks from "./GoogleMarks.astro";
+import Icon from "./Icon.astro";
+import { reviews as allReviews, googleReviews, type Review } from "../data/reviews";
+import googleLogo from "../assets/logos/google.svg";
+
+interface Props { heading?: string; intro?: string; featuredOnly?: boolean; id?: string }
+const {
+  heading = "What Kingston homeowners say",
+  intro = "Real reviews from Aaben customers, quoted word for word.",
+  featuredOnly = true,
+  id = "reviews",
+} = Astro.props;
+
+const list: Review[] = featuredOnly ? allReviews.filter((r) => r.featured) : allReviews;
+const fmt = (iso: string) => new Date(iso + "T12:00:00").toLocaleDateString("en-CA", { month: "long", year: "numeric" });
+const colors = ["#1a73e8", "#0b8043", "#7b3fb3", "#d93025", "#c2185b", "#e37400", "#00897b"];
+const tint = (name: string) => colors[[...name].reduce((a, c) => a + c.charCodeAt(0), 0) % colors.length];
+---
+<section class="greviews section" aria-labelledby={`${id}-title`} data-greviews>
+  <div class="wrap">
+    <div class="greviews__head">
+      <div>
+        <p class="greviews__brand">
+          <Image src={googleLogo} alt="Google" width={92} class="greviews__logo" />
+          <span>Reviews</span>
+        </p>
+        <h2 id={`${id}-title`}>{heading}</h2>
+        <p class="lede">{intro}</p>
+      </div>
+      <div class="greviews__actions">
+        <a class="btn" href={googleReviews.leaveReviewUrl} rel="noopener" target="_blank">
+          <span class="g-chip"><GoogleMarks mark="google" /></span>Leave us a review<span class="visually-hidden"> on Google (opens in a new tab)</span>
+        </a>
+        <a class="btn btn--glass" href={googleReviews.readUrl} rel="noopener" target="_blank">
+          Read all reviews on Google <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="greviews__viewport">
+      <ul class="greviews__track" data-track tabindex="0" aria-label="Customer reviews">
+        {list.map((r) => (
+          <li class="card glass glass--strong">
+            <span class="card__src" title={`${r.source} review`}>{r.source === "Google" ? <GoogleMarks mark="google" /> : <span class="card__srctxt">{r.source}</span>}</span>
+            <GoogleMarks mark="stars" rating={r.rating} />
+            <blockquote class="card__quote" data-quote><p>{r.quote}</p></blockquote>
+            <button class="card__more" type="button" data-more hidden aria-expanded="false">Read more</button>
+            <footer class="card__who">
+              <span class="avatar" style={`background:${tint(r.author)}`} aria-hidden="true">{r.author.trim().charAt(0).toUpperCase()}</span>
+              <span>
+                <span class="card__name">{r.author}</span>
+                <span class="card__date">{r.source} · {fmt(r.date)}</span>
+              </span>
+            </footer>
+          </li>
+        ))}
+      </ul>
+      <div class="greviews__nav">
+        <button class="navbtn" type="button" data-prev aria-label="Previous reviews"><span class="flip"><Icon name="arrow" /></span></button>
+        <button class="navbtn" type="button" data-next aria-label="Next reviews"><Icon name="arrow" /></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-greviews]").forEach((root) => {
+    const track = root.querySelector<HTMLElement>("[data-track]")!;
+    const prev = root.querySelector<HTMLButtonElement>("[data-prev]")!;
+    const next = root.querySelector<HTMLButtonElement>("[data-next]")!;
+    const step = () => (track.querySelector("li")?.getBoundingClientRect().width ?? 320) + 20;
+    const update = () => {
+      prev.disabled = track.scrollLeft < 8;
+      next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+    };
+    prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+
+    // "Read more" only on cards whose text is longer than the clamp.
+    root.querySelectorAll<HTMLElement>("[data-quote]").forEach((q) => {
+      const btn = q.parentElement!.querySelector<HTMLButtonElement>("[data-more]")!;
+      const text = q.querySelector("p")!; // the clamped element
+      const check = () => { if (!q.classList.contains("is-open")) btn.hidden = text.scrollHeight <= text.clientHeight + 1; };
+      check();
+      new ResizeObserver(check).observe(text);
+      btn.addEventListener("click", () => {
+        const open = q.classList.toggle("is-open");
+        btn.textContent = open ? "Read less" : "Read more";
+        btn.setAttribute("aria-expanded", String(open));
+      });
+    });
+  });
+</script>
+
+<style>
+  .greviews__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-5) var(--space-7); margin-bottom: var(--space-6); }
+  .greviews__brand { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: var(--space-4); font-size: 1.375rem; font-weight: 500; color: #5f6368; letter-spacing: -0.01em; }
+  .greviews__brand :global(.greviews__logo) { width: 92px; height: auto; }
+  .greviews__head .lede { margin-top: var(--space-3); color: var(--green-950); }
+  .greviews__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .g-chip { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #fff; }
+  .g-chip :global(svg) { width: 1rem; height: 1rem; }
+
+  .greviews__viewport { position: relative; }
+  .greviews__track {
+    list-style: none;
+    margin: 0;
+    padding: 6px 4px var(--space-5);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(18rem, calc((100% - 2 * 20px) / 3));
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .greviews__track::-webkit-scrollbar { display: none; }
+  .greviews__track:focus-visible { outline-offset: 6px; }
+  .card { position: relative; display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); scroll-snap-align: start; border-radius: 24px; }
+  .card__src { position: absolute; top: var(--space-5); right: var(--space-5); display: flex; }
+  .card__srctxt { font-size: 0.8125rem; font-weight: 700; color: var(--ink-soft); }
+  .card__quote { margin: var(--space-1) 0 0; }
+  .card__quote p { color: var(--ink); font-size: 1.0625rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+  .card__quote.is-open p { -webkit-line-clamp: unset; display: block; }
+  .card__more { align-self: flex-start; padding: 0; border: 0; background: none; color: var(--green-800); font: inherit; font-size: var(--step--1); font-weight: 650; cursor: pointer; }
+  .card__more:hover { text-decoration: underline; }
+  .card__who { margin-top: auto; padding-top: var(--space-4); border-top: 1px solid rgb(29 79 55 / 0.12); display: flex; align-items: center; gap: var(--space-3); }
+  .avatar { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; flex: none; border-radius: 50%; color: #fff; font-weight: 650; }
+  .card__name { display: block; font-weight: 650; color: var(--green-900); }
+  .card__date { display: block; font-size: var(--step--1); color: var(--ink-soft); }
+
+  .greviews__nav { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+  .navbtn { display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.85); box-shadow: var(--glass-shadow); color: var(--green-900); cursor: pointer; transition: background-color 0.2s, opacity 0.2s; }
+  .navbtn:hover { background: #fff; }
+  .navbtn:disabled { opacity: 0.4; cursor: default; }
+  .navbtn :global(svg) { width: 1.2rem; height: 1.2rem; }
+  .flip { display: flex; transform: scaleX(-1); }
+
+  @media (max-width: 60rem) {
+    .greviews__track { grid-auto-columns: minmax(16rem, 85%); }
+  }
+</style>

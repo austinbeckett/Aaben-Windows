@@ -1,0 +1,93 @@
+---
+// Awards (large) and accreditations and memberships (official logos).
+import { Image } from "astro:assets";
+import { site } from "../data/site";
+import bestOf from "../assets/scraped/badges/badge_gold_T2zVht.png";
+import houzzAward from "../assets/scraped/badges/IG_Feed_Service.png";
+import threeBest from "../assets/scraped/badges/3-best-rated-2025.png";
+import bbbSeal from "../assets/scraped/badges/2026-new-accredited-logo.png";
+import trustedPros from "../assets/scraped/badges/badge5-xl-g.png";
+import energyStar from "../assets/logos/energy-star.svg";
+import wsib from "../assets/logos/wsib.svg";
+import khba from "../assets/logos/khba.jpg";
+import chamber from "../assets/logos/kingston-chamber.png";
+import chba from "../assets/logos/chba.png";
+import fencan from "../assets/logos/fenestration-canada.png";
+
+const awards = [
+  { src: bestOf, alt: "Best of Kingston & Area 2026 winner", href: "https://bestofkingstonarea.com/listings/home-garden/?cat=all&listings_badges=all&listings_campaign=T2zVht&search_by=aaben" },
+  { src: houzzAward, alt: "Best of Houzz 2026 winner for service", href: "https://www.houzz.com/pro/michaelbraby/aaben-windows-and-doors-ltd" },
+  { src: threeBest, alt: "ThreeBest Rated: Best Business of 2025, excellence award", href: undefined },
+  { src: bbbSeal, alt: "BBB Accredited Business", href: "https://www.bbb.org/ca/on/kingston/profile/window-installation/aaben-windows-and-doors-ltd-0117-3214" },
+  { src: trustedPros, alt: "Trusted Pros: read our reviews", href: "https://trustedpros.ca/company/aaben-windows-and-doors" },
+];
+const members = [
+  { src: energyStar, alt: "ENERGY STAR", href: "https://natural-resources.canada.ca/energy-efficiency/energy-star/products/retailersdealers", w: 64 },
+  { src: wsib, alt: "WSIB Ontario Health and Safety Excellence member", href: "https://www.wsib.ca/en/healthandsafety", w: 120 },
+  { src: khba, alt: "Kingston Home Builders' Association", href: "https://www.khba.ca/", w: 170 },
+  { src: chamber, alt: "Greater Kingston Chamber of Commerce", href: "https://www.kingstonchamber.ca/", w: 170 },
+  { src: chba, alt: "Canadian Home Builders' Association", href: "https://www.chba.ca/", w: 110 },
+  { src: fencan, alt: "Fenestration Canada", href: undefined, w: 120 },
+];
+---
+<section class="trust" aria-labelledby="trust-title">
+  <div class="wrap">
+    <div class="trust__panel glass glass--strong">
+      <div class="trust__intro">
+        <h2 id="trust-title">Award-winning, accredited, and trusted in Kingston since {site.founded}.</h2>
+        <p>Recognized by Kingston homeowners, Houzz and the Better Business Bureau, and a member of the associations that set our industry's standards.</p>
+      </div>
+      <ul class="awards" aria-label="Awards">
+        {awards.map((a) => (
+          <li>
+            {a.href ? (
+              <a href={a.href} rel="noopener" target="_blank"><Image src={a.src} alt={a.alt} height={150} densities={[1, 2]} /><span class="visually-hidden"> (opens in a new tab)</span></a>
+            ) : (
+              <span><Image src={a.src} alt={a.alt} height={150} densities={[1, 2]} /></span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <ul class="members" aria-label="Memberships and accreditations">
+        {members.map((m) => (
+          <li style={`--w:${m.w}px`}>
+            {m.href ? (
+              <a href={m.href} rel="noopener" target="_blank"><Image src={m.src} alt={m.alt} width={m.w} densities={[1, 2]} /><span class="visually-hidden"> (opens in a new tab)</span></a>
+            ) : (
+              <span><Image src={m.src} alt={m.alt} width={m.w} densities={[1, 2]} /></span>
+            )}
+          </li>
+        ))}
+      </ul>
+      <a class="link-arrow trust__more" href="/awards-and-memberships/">All awards and memberships</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust { padding-block: var(--space-6) var(--space-4); }
+  .trust__panel { padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
+  .trust__intro { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-6); align-items: end; }
+  .trust__intro h2 { font-size: var(--step-2); max-width: 24ch; }
+  .trust__intro p { color: var(--ink-soft); max-width: 52ch; }
+  .awards { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-4); align-items: center; }
+  .awards li { display: grid; place-items: center; }
+  .awards a, .awards span { display: block; border-radius: 16px; transition: transform 0.35s var(--ease-out); }
+  .awards a:hover { transform: translateY(-3px); }
+  .awards :global(img) { height: auto; max-height: 150px; width: auto; max-width: 100%; border-radius: 12px; }
+  .members { list-style: none; margin: var(--space-6) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid rgb(29 79 55 / 0.12); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-5) var(--space-6); }
+  .members li { width: var(--w); }
+  .members a, .members span { display: block; opacity: 0.9; transition: opacity 0.2s; }
+  .members a:hover { opacity: 1; }
+  .members :global(img) { width: 100%; height: auto; mix-blend-mode: multiply; }
+  .trust__more { margin-top: var(--space-5); }
+  @media (max-width: 60rem) {
+    .trust__intro { grid-template-columns: 1fr; gap: var(--space-3); }
+    .awards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .members { justify-content: center; }
+  }
+  @media (max-width: 36rem) {
+    .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .awards :global(img) { max-height: 120px; }
+  }
+</style>

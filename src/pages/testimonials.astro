@@ -4,7 +4,8 @@ import PageHero from "../components/PageHero.astro";
 import CtaBand from "../components/CtaBand.astro";
 import Icon from "../components/Icon.astro";
 import { site } from "../data/site";
-import { reviews } from "../data/reviews";
+import { reviews, googleReviews } from "../data/reviews";
+import GoogleMarks from "../components/GoogleMarks.astro";
 
 const formatDate = (iso?: string) =>
   iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-CA", { month: "long", year: "numeric" }) : undefined;
@@ -20,10 +21,11 @@ const sources = [
 >
   <PageHero
     title="What our customers say."
-    lede="Reviews from Google, Houzz and the BBB, quoted word for word. Read them all at the source."
+    lede="Every review here is rated five stars, from Google, Houzz and the BBB, and quoted word for word. Read them all at the source, or leave your own."
     crumbs={[{ label: "Why Aaben", href: "/about-aaben/" }]}
   >
     <ul class="sources">
+      <li><a class="btn" href={googleReviews.leaveReviewUrl} rel="noopener" target="_blank"><span class="g-chip"><GoogleMarks mark="google" /></span>Leave us a review<span class="visually-hidden"> on Google (opens in a new tab)</span></a></li>
       {sources.map((s) => (
         <li><a class="btn btn--glass" href={s.href} rel="noopener" target="_blank">{s.label} reviews <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
       ))}
@@ -36,6 +38,10 @@ const sources = [
         {reviews.map((r, i) => (
           <li class:list={["review glass", i % 5 === 0 ? "glass--strong review--big" : "glass--clear"]}>
             <figure>
+              <div class="top">
+                <GoogleMarks mark="stars" rating={r.rating} />
+                {r.source === "Google" ? <GoogleMarks mark="google" /> : <span class="srctxt">{r.source}</span>}
+              </div>
               <blockquote><p>{r.quote}</p></blockquote>
               <figcaption>
                 <span class="who">{r.author}</span>
@@ -56,6 +62,10 @@ const sources = [
   .wall { list-style: none; margin: 0; padding: 0; columns: 3 20rem; column-gap: var(--space-5); }
   .review { break-inside: avoid; margin: 0 0 var(--space-5); padding: var(--space-6); }
   .review figure { margin: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-3); }
+  .srctxt { font-size: 0.8125rem; font-weight: 700; color: var(--ink-soft); }
+  .g-chip { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #fff; }
+  .g-chip :global(svg) { width: 1rem; height: 1rem; }
   .review blockquote { margin: 0; }
   .review blockquote p { font-size: 1.0625rem; color: var(--ink); }
   .review--big blockquote p { font-size: var(--step-1); line-height: 1.5; color: var(--green-900); }
