@@ -1,0 +1,29 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+const tips = [
+  "Lower the relative humidity setting in your home.",
+  "Open your windows regularly to let humid air escape outside.",
+  "Run a dehumidifier to greatly reduce indoor humidity.",
+  "Use exhaust fans in kitchens and bathrooms, where windows collect the most condensation.",
+];
+---
+<Base title="Condensation on New Windows | Aaben Windows & Doors" description="Why condensation can appear on new windows, why it's a sign they're sealing well, and four simple ways to reduce it.">
+  <PageHero title="Condensation on new windows." lede="Many people think condensation on new windows means they aren't working properly. It's actually the opposite." />
+  <section class="section">
+    <div class="wrap">
+      <div class="doc glass glass--strong prose">
+        <p>New windows and doors seal up the gaps your old ones had, so the humidity inside your home loses its escape route to the outside. When you see condensation on your new windows, you're seeing proof that they're energy efficient and have stopped the air leaks throughout your home.</p>
+        <h2>Four simple ways to reduce it</h2>
+        <ol>{tips.map((t) => <li>{t}</li>)}</ol>
+        <p>See also: <a href="/faq/">frequently asked questions</a> and <a href="/energy-savings/energy-efficiency-starts-at-home/">Energy efficiency starts at home</a>.</p>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .doc { padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); max-width: 52rem; }
+  .doc :global(h2) { font-size: var(--step-2); }
+</style>

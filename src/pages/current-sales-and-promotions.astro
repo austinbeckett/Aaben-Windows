@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import Icon from "../components/Icon.astro";
+import fleet from "../assets/scraped/Aaben-Sales-promotions-banner-no-AM-logo-scaled.jpg";
+import { site } from "../data/site";
+---
+<Base
+  title="Sales & Promotions | Aaben Windows & Doors Kingston"
+  description="Current sales and promotions on windows and doors from Aaben Windows & Doors in Kingston."
+>
+  <PageHero
+    title="Sales and promotions."
+    lede="There are no specials or sales running right now. Check back soon, or book an appointment and we'll talk through options for your budget."
+    crumbs={[{ label: "Why Aaben", href: "/about-aaben/" }]}
+    image={fleet}
+    imageAlt="Aaben's fleet of trucks and cube vans"
+  >
+    <div class="actions">
+      <a class="btn" href="/free-in-home-estimate/">Book a free appointment <Icon name="arrow" /></a>
+      <a class="btn btn--glass tabular" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
+      <a class="btn btn--glass" href={`mailto:${site.emails.quotes}?subject=${encodeURIComponent("Please schedule a free appointment")}`}><Icon name="mail" />Email us</a>
+    </div>
+  </PageHero>
+  <div class="spacer"></div>
+</Base>
+
+<style>
+  .actions { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .spacer { height: var(--space-8); }
+</style>

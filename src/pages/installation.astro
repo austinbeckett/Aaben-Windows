@@ -1,0 +1,58 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import banner from "../assets/scraped/Aaben-Types-of-Installation-banner-scaled.jpg";
+import kitchen from "../assets/scraped/kitchen-windows-doors-1-e1685479097147.jpg";
+---
+<Base
+  title="Window Installation in Kingston | Aaben Windows & Doors"
+  description="Professional window and door installation in Kingston by Aaben's own carpenters. Never subcontracted, and backed by a five-year written warranty."
+>
+  <PageHero
+    title="Window and door installation in Kingston."
+    lede="Even the most well-engineered window, door or skylight won't perform if it's installed badly. That's why installation is where we put the most care."
+    image={banner}
+    imageAlt="Aaben installer sealing a new window frame"
+  />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="panel glass">
+        <h2>Carried out to the highest standard. Yours.</h2>
+        <div class="prose">
+          <p>Aaben's team of skilled, highly trained carpenters gives you peace of mind that the installation and renovation in your home will be done to the highest of standards: yours.</p>
+          <p>We're proud to say <a href="/why-we-never-subcontract/">we never subcontract</a> our installation work to other firms or carpenters. Our carpenters are our own long-time employees, and their expertise is matched only by their attention to detail.</p>
+          <p>Your renovation experience matters just as much. Here's <a href="/the-aaben-order-experience/">what to expect once you've placed your order</a>.</p>
+        </div>
+        <ul class="facts">
+          <li><span class="tick"><Icon name="check" /></span>Full-time Aaben carpenters, paid by the hour</li>
+          <li><span class="tick"><Icon name="check" /></span>Quality installation materials, supplied by us</li>
+          <li><span class="tick"><Icon name="check" /></span>Thorough cleanup when the job's done</li>
+          <li><span class="tick"><Icon name="check" /></span>Five-year written <a href="/warranty/">installation warranty</a></li>
+        </ul>
+      </div>
+      <figure class="photo glass glass--clear">
+        <Image src={kitchen} alt="Kitchen with large new windows and a sliding patio door" widths={[500, 800, 1200]} sizes="(max-width: 56rem) 92vw, 44vw" />
+      </figure>
+    </div>
+  </section>
+
+  <CtaBand title="Let's talk about your installation." />
+</Base>
+
+<style>
+  .split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-5); align-items: stretch; }
+  .panel { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
+  .panel h2 { margin-bottom: var(--space-5); }
+  .panel .prose p { font-size: var(--step-1); }
+  .facts { list-style: none; margin: var(--space-6) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid rgb(29 79 55 / 0.12); display: grid; gap: var(--space-3); }
+  .facts li { display: grid; grid-template-columns: 1.9rem 1fr; gap: var(--space-3); align-items: center; font-weight: 560; }
+  .tick { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); }
+  .tick :global(svg) { width: 1rem; height: 1rem; }
+  .photo { --pad: 12px; margin: 0; padding: var(--pad); }
+  .photo :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
+  @media (max-width: 56rem) { .split { grid-template-columns: 1fr; } .photo :global(img) { aspect-ratio: 4 / 3; } }
+</style>

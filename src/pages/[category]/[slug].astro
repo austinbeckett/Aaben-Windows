@@ -1,0 +1,78 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Icon from "../../components/Icon.astro";
+import { categoryLabels, formatPostDate } from "../../data/blog";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({ params: { category: post.data.category, slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const others = (await getCollection("blog"))
+  .filter((p) => p.id !== post.id)
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+const articleLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  author: { "@type": "Organization", name: "Aaben Windows & Doors" },
+};
+---
+<Base title={`${post.data.title} | Aaben Windows & Doors`} description={post.data.description} image={post.data.image}>
+  <PageHero
+    title={post.data.title}
+    crumbs={[{ label: "The Blog Window", href: "/the-blog-window/" }]}
+    image={post.data.image}
+    imageAlt=""
+  >
+    <p class="meta">{categoryLabels[post.data.category]} · <time datetime={post.data.date.toISOString()}>{formatPostDate(post.data.date)}</time></p>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap post-wrap">
+      <article class="article glass glass--strong">
+        <div class="prose"><Content /></div>
+      </article>
+      <aside class="more">
+        <h2>More from the blog</h2>
+        <ul>
+          {others.map((p) => (
+            <li><a class="glass glass--clear" href={`/${p.data.category}/${p.id}/`}><span>{p.data.title}</span><Icon name="arrow" /></a></li>
+          ))}
+        </ul>
+        <a class="link-arrow" href="/the-blog-window/">All posts <Icon name="arrow" /></a>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand />
+  <script type="application/ld+json" set:html={JSON.stringify(articleLd)} />
+</Base>
+
+<style>
+  .meta { margin-top: var(--space-4); font-size: var(--step--1); font-weight: 600; color: var(--green-700); }
+  .post-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--space-6); align-items: start; }
+  .article { padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); }
+  .article .prose { font-size: 1.1875rem; line-height: 1.7; }
+  .article .prose :global(h2) { font-size: var(--step-2); }
+  .article .prose :global(h3) { font-size: var(--step-1); margin-top: var(--space-6); margin-bottom: var(--space-3); }
+  .article .prose :global(p) { margin-top: var(--space-4); }
+  .article .prose :global(> :first-child) { margin-top: 0; }
+  .article .prose :global(img) { margin: var(--space-5) 0; border-radius: 16px; }
+  .more { position: sticky; top: calc(var(--header-h) + var(--space-6)); display: grid; gap: var(--space-4); }
+  .more h2 { font-size: var(--step-1); }
+  .more ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-3); }
+  .more a.glass { display: flex; justify-content: space-between; gap: var(--space-3); align-items: center; padding: var(--space-4) var(--space-5); border-radius: 18px; font-weight: 600; font-size: 1rem; text-decoration: none; }
+  .more :global(svg) { width: 1.1rem; height: 1.1rem; flex: none; }
+  @media (max-width: 60rem) {
+    .post-wrap { grid-template-columns: 1fr; }
+    .more { position: static; }
+  }
+</style>

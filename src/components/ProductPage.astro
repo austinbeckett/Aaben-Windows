@@ -40,7 +40,7 @@ const howItOpens: Record<string, string> = {
 
   <section class="section product">
     <div class="wrap product__inner">
-      <div class="product__body glass glass--gold">
+      <div class="product__body glass">
         <div class="prose">
           {product.body.map((para) => <p>{para}</p>)}
         </div>
@@ -56,7 +56,7 @@ const howItOpens: Record<string, string> = {
       </div>
 
       <aside class="product__aside">
-        <figure class="product__drawing glass glass--strong glass--gold">
+        <figure class="product__drawing glass glass--strong">
           <StyleDrawing type={product.diagram} />
           <figcaption>
             <strong>How it opens</strong>
@@ -104,7 +104,7 @@ const howItOpens: Record<string, string> = {
     text-decoration: none;
     transition: background-color 0.25s, box-shadow 0.25s;
   }
-  .product__links a:hover { background: #fff; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--gold-400); }
+  .product__links a:hover { background: #fff; box-shadow: inset 0 1px 0 #fff; }
   .product__links :global(svg) { width: 1.1rem; height: 1.1rem; flex: none; color: var(--green-700); }
 
   .product__aside { display: grid; gap: var(--space-5); position: sticky; top: calc(var(--header-h) + var(--space-6)); }
@@ -114,7 +114,7 @@ const howItOpens: Record<string, string> = {
   .product__partners { padding: var(--space-6); }
   .product__partners .product__h { margin-top: 0; }
   .product__partners ul { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .product__partners li { padding: 0.35rem 0.85rem; border-radius: 999px; background: rgb(255 255 255 / 0.75); box-shadow: 0 0 0 1px rgb(173 156 103 / 0.5); font-weight: 600; font-size: 1rem; color: var(--green-900); }
+  .product__partners li { padding: 0.35rem 0.85rem; border-radius: 999px; background: rgb(255 255 255 / 0.75); box-shadow: 0 0 0 1px rgb(29 79 55 / 0.12); font-weight: 600; font-size: 1rem; color: var(--green-900); }
   .product__partners p { font-size: 1rem; color: var(--ink-soft); margin-bottom: var(--space-4); }
 
   .product-more { padding-top: 0; }

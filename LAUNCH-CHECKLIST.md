@@ -18,3 +18,7 @@ The form and `/api/lead` endpoint are wired to `@beckettsystems/leads`, but no e
 - [ ] Weekday closing time: 5:00 pm (most old pages) or 5:30 pm (old contact page)? Set in `src/data/site.ts`.
 - [ ] Approve tightened copy (typos fixed, filler cut, facts unchanged).
 - [ ] Replace scraped photos with higher-resolution originals where available.
+
+## Map
+
+- [ ] The service-area map uses OpenStreetMap's public tile server, which is fine for a low-traffic site but has a usage policy (https://operations.osmfoundation.org/policies/tiles/). If traffic grows, switch to a tile provider with a key (e.g. MapTiler or Stadia) in `src/components/ServiceAreaMap.astro`.

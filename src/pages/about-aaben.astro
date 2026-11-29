@@ -33,7 +33,7 @@ const reasons = [
 
   <section class="section">
     <div class="wrap story">
-      <div class="story__text glass glass--gold">
+      <div class="story__text glass">
         <h2>Not all windows and doors are created equal.</h2>
         <div class="prose">
           <p>Our products come from leading manufacturers including Lepage Millwork, Rehau by Euro Vinyl, Standard Doors, Vinylbilt and Entryguard. Each offers different products, options and solutions, so we can put together the combination best suited to your project and budget.</p>
@@ -52,7 +52,7 @@ const reasons = [
   <section class="section reasons-sec" aria-labelledby="reasons-title">
     <div class="wrap">
       <h2 id="reasons-title">Why choose Aaben? Because you deserve it.</h2>
-      <dl class="reasons glass glass--strong glass--gold">
+      <dl class="reasons glass glass--strong">
         {reasons.map((r) => (<div><dt><span class="tick"><Icon name="check" /></span>{r.title}</dt><dd>{r.text}</dd></div>))}
       </dl>
       <p class="reasons__links">
@@ -65,12 +65,12 @@ const reasons = [
 
   <section class="section area-sec" aria-labelledby="area-title">
     <div class="wrap area">
-      <div class="area__text glass glass--gold">
+      <div class="area__text glass">
         <h2 id="area-title">Areas we serve</h2>
         <p class="lede">You've likely seen one of our vehicles on the road somewhere from Belleville to Brockville and north to Perth.</p>
         <ul class="towns">{site.serviceArea.towns.map((t) => <li>{t}</li>)}</ul>
       </div>
-      <div class="area__visit glass glass--strong glass--gold">
+      <div class="area__visit glass glass--strong">
         <h2>Visit our showroom</h2>
         <p><a href={site.address.mapUrl} rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</a></p>
         <p><a class="tabular" href={site.phoneHref}>{site.phone}</a></p>
@@ -90,19 +90,19 @@ const reasons = [
   .story__text .prose p { font-size: var(--step-1); }
   .story__text .btn { margin-top: var(--space-6); }
   .story__photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: var(--space-4); }
-  .ph { padding: 8px; border-radius: 22px; }
-  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
+  .ph { --pad: 8px; --r: 22px; padding: var(--pad); border-radius: var(--r); }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--r) - var(--pad)); }
   .ph--a { grid-column: 1 / -1; }
   .ph--a :global(img) { aspect-ratio: 16 / 9; }
   .ph--b :global(img), .ph--c :global(img) { aspect-ratio: 4 / 3; }
 
   .reasons { margin: var(--space-6) 0 0; padding: var(--space-3); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .reasons div { padding: var(--space-5); }
-  .reasons div:nth-child(n + 4) { border-top: 1px solid rgb(173 156 103 / 0.4); }
-  .reasons div:not(:nth-child(3n + 1)) { border-left: 1px solid rgb(173 156 103 / 0.4); }
+  .reasons div:nth-child(n + 4) { border-top: 1px solid rgb(29 79 55 / 0.12); }
+  .reasons div:not(:nth-child(3n + 1)) { border-left: 1px solid rgb(29 79 55 / 0.12); }
   .reasons dt { display: flex; align-items: center; gap: var(--space-3); font-weight: 650; font-size: var(--step-1); color: var(--green-900); }
   .reasons dd { margin: var(--space-3) 0 0; color: var(--ink-soft); font-size: 1rem; }
-  .tick { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: 0 0 0 1px var(--gold-400); }
+  .tick { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); }
   .tick :global(svg) { width: 1rem; height: 1rem; }
   .reasons__links { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
 
@@ -110,7 +110,7 @@ const reasons = [
   .area__text, .area__visit { padding: clamp(1.75rem, 1rem + 3vw, 3rem); }
   .area__text .lede { margin-top: var(--space-4); }
   .towns { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .towns li { padding: 0.4rem 0.9rem; border-radius: 999px; background: rgb(255 255 255 / 0.7); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(173 156 103 / 0.45); font-size: 1rem; font-weight: 560; color: var(--green-950); }
+  .towns li { padding: 0.4rem 0.9rem; border-radius: 999px; background: rgb(255 255 255 / 0.7); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.12); font-size: 1rem; font-weight: 560; color: var(--green-950); }
   .area__visit h2 { font-size: var(--step-2); margin-bottom: var(--space-4); }
   .area__visit p + p { margin-top: var(--space-3); }
   .area__visit dl { margin: var(--space-4) 0 0; display: grid; gap: var(--space-1); }
@@ -122,13 +122,13 @@ const reasons = [
   @media (max-width: 60rem) {
     .story, .area { grid-template-columns: 1fr; }
     .reasons { grid-template-columns: 1fr 1fr; }
-    .reasons div:nth-child(n) { border-left: 0; border-top: 1px solid rgb(173 156 103 / 0.4); }
+    .reasons div:nth-child(n) { border-left: 0; border-top: 1px solid rgb(29 79 55 / 0.12); }
     .reasons div:nth-child(-n + 2) { border-top: 0; }
-    .reasons div:nth-child(even) { border-left: 1px solid rgb(173 156 103 / 0.4); }
+    .reasons div:nth-child(even) { border-left: 1px solid rgb(29 79 55 / 0.12); }
   }
   @media (max-width: 40rem) {
     .reasons { grid-template-columns: 1fr; }
-    .reasons div:nth-child(n) { border-left: 0; border-top: 1px solid rgb(173 156 103 / 0.4); }
+    .reasons div:nth-child(n) { border-left: 0; border-top: 1px solid rgb(29 79 55 / 0.12); }
     .reasons div:first-child { border-top: 0; }
     .area__visit dl div { grid-template-columns: 1fr; }
   }

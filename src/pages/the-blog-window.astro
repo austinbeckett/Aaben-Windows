@@ -1,0 +1,70 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import { categoryLabels, formatPostDate } from "../data/blog";
+
+const posts = (await getCollection("blog")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const [lead, ...rest] = posts;
+const href = (p: (typeof posts)[number]) => `/${p.data.category}/${p.id}/`;
+---
+<Base
+  title="The Blog Window | Window & Door Tips & Advice | Aaben"
+  description="Tips, advice and ideas from Aaben Windows & Doors on choosing, buying and caring for windows and doors."
+>
+  <PageHero title="The Blog Window." lede="Advice and ideas on choosing, buying and caring for windows and doors, from the Aaben team." />
+
+  <section class="section">
+    <div class="wrap">
+      {lead && (
+        <a class="lead glass glass--strong glass--liquid" href={href(lead)}>
+          {lead.data.image && <div class="lead__img"><Image src={lead.data.image} alt="" widths={[600, 900]} sizes="(max-width: 56rem) 92vw, 44vw" /></div>}
+          <div class="lead__text">
+            <p class="meta">{categoryLabels[lead.data.category]} · <time datetime={lead.data.date.toISOString()}>{formatPostDate(lead.data.date)}</time></p>
+            <h2>{lead.data.title}</h2>
+            <p>{lead.data.description}</p>
+            <span class="link-arrow">Read the post <Icon name="arrow" /></span>
+          </div>
+        </a>
+      )}
+      <ul class="posts">
+        {rest.map((p) => (
+          <li>
+            <a class="post glass glass--clear" href={href(p)}>
+              {p.data.image && <div class="post__img"><Image src={p.data.image} alt="" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></div>}
+              <p class="meta">{categoryLabels[p.data.category]} · <time datetime={p.data.date.toISOString()}>{formatPostDate(p.data.date)}</time></p>
+              <h3>{p.data.title}</h3>
+              <p class="post__desc">{p.data.description}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; --pad: 12px; padding: var(--pad); color: inherit; text-decoration: none; transition: box-shadow 0.4s var(--ease-out); }
+  .lead:hover { box-shadow: var(--glass-shadow-lift); }
+  .lead__img :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
+  .lead__text { padding: var(--space-5) var(--space-6) var(--space-5) 0; }
+  .lead__text h2 { margin: var(--space-3) 0 var(--space-4); }
+  .lead__text p:not(.meta) { color: var(--ink-soft); margin-bottom: var(--space-5); }
+  .meta { font-size: var(--step--1); font-weight: 600; color: var(--green-700); }
+  .posts { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--space-5); }
+  .post { display: grid; gap: var(--space-3); align-content: start; height: 100%; --pad: 10px; padding: var(--pad) var(--pad) var(--space-5); color: inherit; text-decoration: none; transition: box-shadow 0.4s var(--ease-out), translate 0.4s var(--ease-out); }
+  .post:hover { box-shadow: var(--glass-shadow-lift); translate: 0 -2px; }
+  .post__img :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
+  .post .meta, .post h3, .post__desc { padding-inline: var(--space-3); }
+  .post h3 { font-size: var(--step-1); }
+  .post__desc { font-size: 1rem; color: var(--ink-soft); }
+  @media (max-width: 56rem) {
+    .lead { grid-template-columns: 1fr; }
+    .lead__text { padding: var(--space-3) var(--space-4) var(--space-4); }
+  }
+</style>

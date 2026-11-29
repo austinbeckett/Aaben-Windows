@@ -34,7 +34,7 @@ const sources = [
     <div class="wrap">
       <ul class="wall">
         {reviews.map((r, i) => (
-          <li class:list={["review glass", i % 5 === 0 ? "glass--strong glass--gold review--big" : "glass--clear"]}>
+          <li class:list={["review glass", i % 5 === 0 ? "glass--strong review--big" : "glass--clear"]}>
             <figure>
               <blockquote><p>{r.quote}</p></blockquote>
               <figcaption>

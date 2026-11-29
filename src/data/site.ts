@@ -23,7 +23,7 @@ export const site = {
   },
   // Most pages list 5:00 pm; the old contact page said 5:30 pm. Confirm with client.
   hours: [
-    { days: "Monday to Friday", short: "Mon–Fri", open: "7:30 am", close: "5:00 pm" },
+    { days: "Monday to Friday", short: "Mon–Fri", open: "7:30 am", close: "5:00 pm", note: "" },
     { days: "Saturday", short: "Sat", open: "10:00 am", close: "2:00 pm", note: "Closed Saturdays of holiday weekends" },
   ],
   serviceArea: {
@@ -50,16 +50,20 @@ export const site = {
 export type NavItem = { label: string; href: string; children?: NavItem[] };
 
 export const nav: NavItem[] = [
+  { label: "Windows", href: "/windows/" },
+  { label: "Doors", href: "/doors/" },
   {
-    label: "Windows",
-    href: "/windows/",
+    label: "Services",
+    href: "/installation/",
+    children: [
+      { label: "Installation", href: "/installation/" },
+      { label: "Skylights and sun tunnels", href: "/skylightssun-tunnels/" },
+      { label: "Design your door online", href: "/create-your-doors-online/" },
+      { label: "Financing", href: "/financing/" },
+      { label: "Free in-home estimate", href: "/free-in-home-estimate/" },
+    ],
   },
-  {
-    label: "Doors",
-    href: "/doors/",
-  },
-  { label: "Skylights", href: "/skylightssun-tunnels/" },
-  { label: "Installation", href: "/installation/" },
+  { label: "Service areas", href: "/service-areas/" },
   {
     label: "Why Aaben",
     href: "/about-aaben/",
@@ -85,6 +89,7 @@ export const footerNav: { title: string; links: NavItem[] }[] = [
       { label: "Skylights and sun tunnels", href: "/skylightssun-tunnels/" },
       { label: "Installation", href: "/installation/" },
       { label: "Financing", href: "/financing/" },
+      { label: "Service areas", href: "/service-areas/" },
     ],
   },
   {
@@ -140,3 +145,21 @@ export type PartnerKey = keyof typeof partners;
 
 // Concern options for the lead form. A ?concern=… link pre-selects one.
 export const concerns = ["Windows", "Doors", "Skylights or sun tunnels", "Installation question", "After-sales service", "Something else"];
+
+// Map coordinates (OpenStreetMap / Nominatim, checked 2026-11-28).
+export const showroomLocation = { lat: 44.2467, lng: -76.5711 };
+export type MapTown = { name: string; lat: number; lng: number; key?: boolean; href?: string; label?: "top" | "right" | "left" | "bottom" };
+export const mapTowns: MapTown[] = [
+  { label: "bottom", name: "Kingston", lat: 44.2299, lng: -76.4804, key: true },
+  { label: "top", name: "Belleville", lat: 44.2436, lng: -77.3608, key: true },
+  { label: "top", name: "Napanee", lat: 44.2474, lng: -76.9506, key: true, href: "/service-areas/napanee/" },
+  { label: "bottom", name: "Gananoque", lat: 44.3296, lng: -76.1627, key: true, href: "/service-areas/gananoque/" },
+  { name: "Brockville", lat: 44.6039, lng: -75.7017, key: true },
+  { name: "Perth", lat: 44.8992, lng: -76.2487, key: true },
+  { label: "top", name: "Sydenham", lat: 44.4108, lng: -76.5967 },
+  { label: "top", name: "Westport", lat: 44.6785, lng: -76.3975 },
+  { label: "left", name: "Harrowsmith", lat: 44.4041, lng: -76.6655 },
+  { label: "right", name: "Inverary", lat: 44.3885, lng: -76.473 },
+  { label: "right", name: "Lansdowne", lat: 44.4058, lng: -76.0183 },
+  { label: "right", name: "Seeleys Bay", lat: 44.4812, lng: -76.2398 },
+];

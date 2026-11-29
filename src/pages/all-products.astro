@@ -1,0 +1,97 @@
+---
+import { Image, getImage } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import { projectPhotos } from "../data/gallery";
+
+const photos = await Promise.all(
+  projectPhotos.map(async (p) => ({ ...p, large: (await getImage({ src: p.src, width: 1600, format: "webp" })).src })),
+);
+---
+<Base
+  title="Photo Gallery | Aaben Windows & Doors Projects in Kingston"
+  description="Browse photos of windows and doors installed by Aaben's own carpenters on limestone, brick and sided homes across the Kingston area."
+>
+  <PageHero
+    title="Photo gallery of our work."
+    lede="For more than 40 years our installers have worked on historic homes, modified openings and custom-shaped windows. Brick, siding or limestone, no project is too challenging."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="grid" data-gallery>
+        {photos.map((p, i) => (
+          <li>
+            <button class="tile glass glass--clear" type="button" data-index={i} data-full={p.large} data-alt={p.alt}>
+              <Image src={p.src} alt={p.alt} widths={[320, 520, 760]} sizes="(max-width: 40rem) 46vw, (max-width: 70rem) 31vw, 24vw" />
+              <span class="visually-hidden">Open larger photo</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <dialog class="viewer" aria-label="Photo viewer" data-viewer>
+    <figure class="viewer__fig glass glass--strong">
+      <img class="viewer__img" alt="" data-viewer-img />
+      <figcaption data-viewer-cap></figcaption>
+    </figure>
+    <button class="viewer__btn viewer__close" type="button" data-viewer-close><Icon name="close" /><span class="visually-hidden">Close</span></button>
+    <button class="viewer__btn viewer__prev" type="button" data-viewer-prev><span class="flip"><Icon name="arrow" /></span><span class="visually-hidden">Previous photo</span></button>
+    <button class="viewer__btn viewer__next" type="button" data-viewer-next><Icon name="arrow" /><span class="visually-hidden">Next photo</span></button>
+  </dialog>
+
+  <CtaBand title="Picture your home here." />
+</Base>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>("[data-viewer]")!;
+  const img = dialog.querySelector<HTMLImageElement>("[data-viewer-img]")!;
+  const cap = dialog.querySelector<HTMLElement>("[data-viewer-cap]")!;
+  const tiles = [...document.querySelectorAll<HTMLButtonElement>("[data-gallery] [data-index]")];
+  let current = 0;
+  let opener: HTMLElement | null = null;
+  const show = (i: number) => {
+    current = (i + tiles.length) % tiles.length;
+    const t = tiles[current]!;
+    img.src = t.dataset.full!;
+    img.alt = t.dataset.alt!;
+    cap.textContent = `${t.dataset.alt} (${current + 1} of ${tiles.length})`;
+  };
+  tiles.forEach((t, i) => t.addEventListener("click", () => { opener = t; show(i); dialog.showModal(); }));
+  dialog.querySelector("[data-viewer-close]")!.addEventListener("click", () => dialog.close());
+  dialog.querySelector("[data-viewer-prev]")!.addEventListener("click", () => show(current - 1));
+  dialog.querySelector("[data-viewer-next]")!.addEventListener("click", () => show(current + 1));
+  dialog.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") show(current - 1);
+    if (e.key === "ArrowRight") show(current + 1);
+  });
+  dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
+  dialog.addEventListener("close", () => opener?.focus());
+</script>
+
+<style>
+  .grid { list-style: none; margin: 0; padding: 0; columns: 4 15rem; column-gap: var(--space-4); }
+  .grid li { break-inside: avoid; margin-bottom: var(--space-4); }
+  .tile { --pad: 8px; --r: 20px; display: block; width: 100%; padding: var(--pad); border: 0; border-radius: var(--r); cursor: zoom-in; transition: box-shadow 0.4s var(--ease-out), translate 0.4s var(--ease-out); }
+  .tile:hover { box-shadow: var(--glass-shadow-lift); translate: 0 -2px; }
+  .tile :global(img) { width: 100%; height: auto; border-radius: calc(var(--r) - var(--pad)); }
+
+  .viewer { width: min(92vw, 72rem); max-height: 92vh; padding: 0; border: 0; background: transparent; overflow: visible; }
+  .viewer::backdrop { background: rgb(13 42 29 / 0.55); backdrop-filter: blur(8px); }
+  .viewer__fig { --pad: 12px; margin: 0; padding: var(--pad) var(--pad) var(--space-4); }
+  .viewer__img { width: 100%; max-height: 78vh; object-fit: contain; border-radius: calc(var(--radius-lg) - var(--pad)); background: rgb(255 255 255 / 0.4); }
+  .viewer figcaption { padding: var(--space-3) var(--space-3) 0; font-weight: 560; color: var(--green-900); }
+  .viewer__btn { position: absolute; display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.9); box-shadow: inset 0 1px 0 #fff, 0 8px 20px -8px rgb(13 42 29 / 0.5); color: var(--green-900); cursor: pointer; }
+  .viewer__btn :global(svg) { width: 1.3rem; height: 1.3rem; }
+  .viewer__close { top: -1rem; right: -1rem; }
+  .viewer__prev { left: -1.5rem; top: 45%; }
+  .viewer__next { right: -1.5rem; top: 45%; }
+  .flip { display: flex; transform: scaleX(-1); }
+  @media (max-width: 40rem) {
+    .viewer__prev { left: 0.5rem; } .viewer__next { right: 0.5rem; } .viewer__close { right: 0.5rem; top: 0.5rem; }
+  }
+</style>

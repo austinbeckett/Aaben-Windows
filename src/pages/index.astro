@@ -3,6 +3,7 @@ import { Image, Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import LeadForm from "../components/LeadForm.astro";
 import StyleGrid from "../components/StyleGrid.astro";
+import ServiceAreaMap from "../components/ServiceAreaMap.astro";
 import Icon from "../components/Icon.astro";
 import { site } from "../data/site";
 import { windows, doors } from "../data/products";
@@ -15,8 +16,8 @@ import heroHouse from "../assets/scraped/aaben-windows-doors-portfoilio_9.jpg";
 import crewTruck from "../assets/scraped/aaben-windows-doors-portfoilio_2.jpg";
 import g1 from "../assets/scraped/aaben-windows-doors-portfoilio_41.jpg";
 import g2 from "../assets/scraped/aaben-windows-doors-portfoilio_17.jpg";
-import g3 from "../assets/scraped/aaben-windows-doors-portfoilio_32.jpg";
-import g4 from "../assets/scraped/aaben-windows-doors-portfoilio_43.jpg";
+import g3 from "../assets/scraped/aaben-windows-doors-portfoilio_33.jpg";
+import g4 from "../assets/scraped/aaben-windows-doors-portfoilio_44.jpg";
 import g5 from "../assets/scraped/aaben-windows-doors-portfoilio_14.jpg";
 import g6 from "../assets/scraped/aaben-windows-doors-portfoilio_22.jpg";
 
@@ -33,7 +34,7 @@ const gallery = [
   { src: g2, alt: "Red French door with transom windows" },
   { src: g3, alt: "Three new double-hung windows in a sunny living room" },
   { src: g4, alt: "Navy blue entry door with decorative glass" },
-  { src: g5, alt: "Wood entry door set in a stone wall" },
+  { src: g5, alt: "Wood entry door in a brick doorway" },
   { src: g6, alt: "Large sliding windows in a cedar-clad wall" },
 ];
 const formatDate = (iso?: string) =>
@@ -46,7 +47,7 @@ const formatDate = (iso?: string) =>
   <!-- Hero -->
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero__inner">
-      <div class="hero__panel glass glass--gold glass--liquid">
+      <div class="hero__panel glass glass--liquid">
         <h1 id="hero-title">Windows and doors, installed by our own carpenters.</h1>
         <p class="lede hero__lede">Kingston's window and door company since {site.founded}. We never subcontract an installation, and every job comes with a written warranty.</p>
         <div class="hero__form">
@@ -72,10 +73,10 @@ const formatDate = (iso?: string) =>
             ))}
           </div>
         </div>
-        <p class="tag tag--warranty glass glass--strong glass--gold">
+        <p class="tag tag--warranty glass glass--strong">
           <strong>5-year</strong> written installation warranty
         </p>
-        <p class="tag tag--since glass glass--strong glass--gold">
+        <p class="tag tag--since glass glass--strong">
           Since <strong class="tabular">{site.founded}</strong>
         </p>
       </div>
@@ -97,7 +98,7 @@ const formatDate = (iso?: string) =>
   <!-- The difference -->
   <section class="section diff" aria-labelledby="diff-title">
     <div class="wrap diff__inner">
-      <div class="diff__text glass glass--gold">
+      <div class="diff__text glass">
         <h2 id="diff-title">We never subcontract an installation.</h2>
         <p class="lede">Even the best window won't perform if it's installed badly. Our installers are long-time Aaben carpenters, paid by the hour and never by the opening, so they take the time the job needs and never cut corners to save money.</p>
         <table class="compare">
@@ -116,7 +117,7 @@ const formatDate = (iso?: string) =>
         <a class="link-arrow" href="/why-we-never-subcontract/">Why we never subcontract <Icon name="arrow" /></a>
       </div>
       <figure class="diff__photo">
-        <div class="frame glass glass--clear glass--gold">
+        <div class="frame glass glass--clear">
           <Image src={crewTruck} alt="An Aaben truck parked at a home with newly installed windows" widths={[480, 800, 1200]} sizes="(max-width: 56rem) 88vw, 40vw" />
         </div>
         <figcaption>An Aaben truck on the job. Every installer on site works for us.</figcaption>
@@ -172,7 +173,7 @@ const formatDate = (iso?: string) =>
   <!-- Process -->
   <section class="section process" aria-labelledby="process-title">
     <div class="wrap">
-      <div class="process__panel glass glass--gold">
+      <div class="process__panel glass">
         <h2 id="process-title">How it works.</h2>
         <ol class="process__steps">
           <li>
@@ -207,7 +208,7 @@ const formatDate = (iso?: string) =>
       <h2 id="reviews-title">What your neighbours say.</h2>
       <div class="reviews__grid">
         {featured.map((r, i) => (
-          <figure class:list={["review glass", i === 0 ? "review--lead glass--strong glass--gold" : "glass--clear"]}>
+          <figure class:list={["review glass", i === 0 ? "review--lead glass--strong" : "glass--clear"]}>
             <blockquote><p>{r.quote}</p></blockquote>
             <figcaption>
               <span class="review__who">{r.author}</span>
@@ -241,12 +242,19 @@ const formatDate = (iso?: string) =>
 
   <!-- Area + estimate -->
   <section class="section area" aria-labelledby="area-title" id="estimate">
+    <div class="wrap split-head">
+      <h2 id="area-title">From Belleville to Brockville, north to Perth.</h2>
+      <p class="lede">You've likely seen our trucks on the road. Every job in this area is installed by our own carpenters, out of our Kingston showroom.</p>
+    </div>
+    <div class="wrap area__map">
+      <ServiceAreaMap height="min(60vh, 30rem)" />
+      <a class="link-arrow area__all" href="/service-areas/">All service areas <Icon name="arrow" /></a>
+    </div>
     <div class="wrap area__inner">
       <div class="area__info">
-        <h2 id="area-title">From Belleville to Brockville, north to Perth.</h2>
-        <p class="lede">You've likely seen our trucks on the road. We serve:</p>
+        <h3 class="area__h">Towns we serve</h3>
         <ul class="area__towns">{site.serviceArea.towns.map((t) => <li class="glass glass--clear">{t}</li>)}</ul>
-        <div class="area__showroom glass glass--gold">
+        <div class="area__showroom glass">
           <h3>Visit the showroom</h3>
           <p><a href={site.address.mapUrl} rel="noopener">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}</a></p>
           <dl>
@@ -255,7 +263,7 @@ const formatDate = (iso?: string) =>
           <p class="area__fin">Payment plans available through Financeit. <a href="/financing/">See financing</a></p>
         </div>
       </div>
-      <div class="area__form glass glass--strong glass--gold glass--liquid">
+      <div class="area__form glass glass--strong glass--liquid">
         <LeadForm variant="full" id="home-lead" heading="Book your free in-home estimate" />
       </div>
     </div>
@@ -295,11 +303,11 @@ const formatDate = (iso?: string) =>
   .hero__form { margin-top: var(--space-6); }
 
   .hero__window { position: relative; justify-self: center; width: min(100%, 29rem); }
-  .bezel { padding: 14px; border-radius: 999px 999px 26px 26px; }
+  .bezel { --pad: 14px; --bezel-r: 26px; padding: var(--pad); border-radius: 999px 999px var(--bezel-r) var(--bezel-r); }
   .arch {
     position: relative;
     aspect-ratio: 4 / 5.1;
-    border-radius: 999px 999px 14px 14px;
+    border-radius: 999px 999px calc(var(--bezel-r) - var(--pad)) calc(var(--bezel-r) - var(--pad));
     overflow: hidden;
     background: var(--sky-200);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
@@ -361,7 +369,7 @@ const formatDate = (iso?: string) =>
     font-size: 1rem;
   }
   .proof__list li { display: inline-flex; align-items: center; gap: var(--space-3); }
-  .proof__icon { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4), 0 0 0 1px var(--gold-400); }
+  .proof__icon { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.4); }
   .proof__icon :global(svg) { width: 1rem; height: 1rem; }
 
   /* ---------- Shared ---------- */
@@ -395,8 +403,8 @@ const formatDate = (iso?: string) =>
   .compare tbody tr:last-child td:last-child { border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; border-bottom: 0; }
   .diff__note { margin-block: var(--space-4) var(--space-5); font-size: var(--step--1); color: var(--ink-soft); }
   .diff__photo { margin: 0; }
-  .frame { padding: 12px; border-radius: var(--radius-lg); }
-  .frame :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 18px; }
+  .frame { --pad: 12px; padding: var(--pad); border-radius: var(--radius-lg); }
+  .frame :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
   .diff__photo figcaption { margin-top: var(--space-4); font-size: var(--step--1); color: var(--green-950); font-weight: 500; }
 
   /* ---------- Warranty ---------- */
@@ -406,7 +414,7 @@ const formatDate = (iso?: string) =>
   .warranty__doc { margin: 0; padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
   .warranty__doc blockquote { margin: 0; }
   .warranty__doc blockquote p { font-size: var(--step-2); line-height: 1.35; color: var(--green-900); font-weight: 560; letter-spacing: -0.015em; }
-  .warranty__doc figcaption { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid rgb(173 156 103 / 0.5); font-size: var(--step--1); color: var(--ink-soft); }
+  .warranty__doc figcaption { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid rgb(29 79 55 / 0.12); font-size: var(--step--1); color: var(--ink-soft); }
   .warranty__doc ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); }
   .warranty__doc li { display: grid; grid-template-columns: 1.25rem 1fr; gap: var(--space-3); font-size: 1rem; }
   .warranty__doc li :global(svg) { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; color: var(--green-700); }
@@ -430,7 +438,7 @@ const formatDate = (iso?: string) =>
     left: 2.6rem;
     right: calc(-1 * var(--space-5));
     height: 2px;
-    background: linear-gradient(90deg, var(--gold-400), rgb(173 156 103 / 0.15));
+    background: linear-gradient(90deg, var(--sky-400), rgb(114 197 226 / 0.15));
   }
   .process__steps li:last-child::after { display: none; }
   .process__steps li::before {
@@ -444,7 +452,7 @@ const formatDate = (iso?: string) =>
     height: 2.2rem;
     border-radius: 50%;
     background: linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 50%), var(--green-800);
-    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 0 0 1px var(--gold-400), 0 6px 14px -6px rgb(13 42 29 / 0.6);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 6px 14px -6px rgb(13 42 29 / 0.6);
     color: var(--white);
     font-weight: 650;
     font-size: 1rem;
@@ -480,16 +488,18 @@ const formatDate = (iso?: string) =>
     grid-auto-rows: 11.5rem;
     gap: var(--space-4);
   }
-  .gallery__grid li { padding: 8px; border-radius: 22px; overflow: hidden; }
+  .gallery__grid li { --pad: 8px; --r: 22px; padding: var(--pad); border-radius: var(--r); overflow: hidden; }
   .gallery__grid li:nth-child(1), .gallery__grid li:nth-child(2) { grid-column: span 2; grid-row: span 2; }
   .gallery__grid li:nth-child(3) { grid-column: span 2; }
   .gallery__grid li:nth-child(6) { display: none; }
-  .gallery__grid :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; transition: scale 0.9s var(--ease-out); }
+  .gallery__grid :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--r) - var(--pad)); transition: scale 0.9s var(--ease-out); }
   .gallery__grid li:hover :global(img) { scale: 1.03; }
 
   /* ---------- Area ---------- */
+  .area__map { margin-bottom: var(--space-6); }
+  .area__all { margin-top: var(--space-4); }
   .area__inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-  .area__info .lede { margin-top: var(--space-5); color: var(--green-950); }
+  .area__h { font-size: var(--step-1); }
   .area__towns { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .area__towns li { padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 1rem; font-weight: 560; color: var(--green-950); }
   .area__showroom { margin-top: var(--space-6); padding: var(--space-6); }

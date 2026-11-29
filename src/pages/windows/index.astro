@@ -10,7 +10,7 @@ import { windows } from "../../data/products";
 import banner from "../../assets/scraped/Aaben-Windows-banner-scaled.jpg";
 import w1 from "../../assets/scraped/aaben-windows-doors-portfoilio_34.jpg";
 import w2 from "../../assets/scraped/aaben-windows-doors-portfoilio_33.jpg";
-import w3 from "../../assets/scraped/aaben-windows-doors-portfoilio_12.jpg";
+import w3 from "../../assets/scraped/aaben-windows-doors-portfoilio_13.jpg";
 
 const materials = [
   { name: "uPVC", text: "Low-maintenance vinyl frames that won't rot, peel or need painting." },
@@ -38,7 +38,7 @@ const makers = [partners.lepage, partners.eurovinyl, partners.vinylbilt];
       <StyleGrid rows={[{ label: "Windows", href: "/windows/", items: windows }]} />
 
       <div class="hub__split">
-        <div class="hub__panel glass glass--gold">
+        <div class="hub__panel glass">
           <h2>Four frame materials</h2>
           <dl class="materials">
             {materials.map((m) => (<div><dt>{m.name}</dt><dd>{m.text}</dd></div>))}
@@ -73,18 +73,18 @@ const makers = [partners.lepage, partners.eurovinyl, partners.vinylbilt];
   .hub__panel { padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
   .hub__panel h2 { font-size: var(--step-2); margin-bottom: var(--space-5); }
   .materials { margin: 0; display: grid; gap: var(--space-4); }
-  .materials div { display: grid; grid-template-columns: 12rem 1fr; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid rgb(173 156 103 / 0.35); }
+  .materials div { display: grid; grid-template-columns: 12rem 1fr; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid rgb(29 79 55 / 0.12); }
   .materials div:last-child { border-bottom: 0; padding-bottom: 0; }
   .materials dt { font-weight: 650; color: var(--green-900); }
   .materials dd { margin: 0; color: var(--ink-soft); }
   .makers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
   .makers a { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm); background: rgb(255 255 255 / 0.65); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.1); font-weight: 650; text-decoration: none; }
-  .makers a:hover { background: #fff; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--gold-400); }
+  .makers a:hover { background: #fff; box-shadow: inset 0 1px 0 #fff; }
   .makers :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--green-700); }
   .hub__note { margin-top: var(--space-5); font-size: 1rem; color: var(--ink-soft); }
   .hub__photos { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
-  .hub__photos li { padding: 8px; border-radius: 22px; }
-  .hub__photos :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 15px; }
+  .hub__photos li { --pad: 8px; --r: 22px; padding: var(--pad); border-radius: var(--r); }
+  .hub__photos :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--r) - var(--pad)); }
   @media (max-width: 60rem) {
     .hub__split { grid-template-columns: 1fr; }
     .hub__photos { grid-template-columns: 1fr 1fr; }

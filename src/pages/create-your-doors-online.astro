@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+---
+<Base
+  title="Online Door Designer | Design Your Front Door | Aaben"
+  description="Design your new front door online in a few clicks, then bring your idea to Aaben for a free in-home estimate."
+>
+  <PageHero
+    title="Design your front door online."
+    lede="Try a new look for your front door in a few clicks: pick a style, see it from every angle, and preview it on a photo of your home. Then bring your idea to us for a free estimate."
+    crumbs={[{ label: "Doors", href: "/doors/" }]}
+  >
+    <div class="actions">
+      <a class="btn btn--glass" href={site.doorDesignerUrl} rel="noopener" target="_blank">Open the designer full screen <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="frame glass glass--strong">
+        <iframe src={site.doorDesignerUrl} title="Novatech entrance door designer" loading="lazy" allowfullscreen></iframe>
+      </div>
+      <p class="note">The door designer is provided by Novatech. It works best on a computer or tablet.</p>
+    </div>
+  </section>
+
+  <CtaBand concern="Doors" title="Found a door you love?" text="Book a free in-home estimate and we'll make it real, installed by our own carpenters." />
+</Base>
+
+<style>
+  .actions { margin-top: var(--space-6); }
+  .frame { --pad: 12px; padding: var(--pad); }
+  .frame iframe { display: block; width: 100%; height: min(85vh, 60rem); border: 0; border-radius: calc(var(--radius-lg) - var(--pad)); background: #fff; }
+  .note { margin-top: var(--space-4); font-size: var(--step--1); color: var(--green-950); }
+</style>

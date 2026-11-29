@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+
+const questions = [
+  { q: "Are your installers professional on-staff carpenters, or subcontractors?", a: "Aaben's installers are our own full-time carpenters.", link: { href: "/why-we-never-subcontract/", label: "Why we never subcontract" } },
+  { q: "Do your sales staff work on commission?", a: "Our sales staff are non-commissioned." },
+  { q: "Does the company have WSIB insurance to protect me from liability?", a: "Aaben is WSIB covered and a WSIB Health and Safety Excellence member." },
+  { q: "Does the company have a solid reputation, with satisfied customers I can contact? Is it in good financial standing?", link: { href: "/testimonials/", label: "Read our reviews" } },
+  { q: "Does the company carry liability insurance?" },
+  { q: "Are the windows ENERGY STAR certified?", a: "Energy-efficient windows must meet set criteria to qualify." },
+  { q: "Is the installation being quoted as a retrofit or a full frame removal?" },
+  { q: "Is the quotation an estimate, or the final price to be invoiced?" },
+  { q: "Is there a service department to send someone quickly if I have a problem with my new windows or doors?" },
+  { q: "Who can I speak with about my project once it begins? Will only one person know my account, or can anyone help?", link: { href: "/the-aaben-order-experience/", label: "Our team approach" } },
+  { q: "Is the company a member of major associations, like the Kingston Home Builders' Association, Kingston Construction Association, Kingston Chamber of Commerce, the Better Business Bureau and the Canadian Home Builders' Association?", link: { href: "/awards-and-memberships/", label: "Our memberships" } },
+];
+---
+<Base
+  title="Before You Buy Windows & Doors | Questions to Ask | Aaben"
+  description="Eleven questions to ask before choosing a company to supply and install your new windows and doors."
+>
+  <PageHero
+    title="Before you buy."
+    lede="A typical window lasts twenty years or more, so choosing who supplies and installs it matters. Before you pick a company, do your research, or ask these questions."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <ol class="qs glass glass--strong">
+        {questions.map((item) => (
+          <li>
+            <p class="q">{item.q}</p>
+            {(item.a || item.link) && (
+              <p class="a">
+                {item.a && <span>{item.a} </span>}
+                {item.link && <a class="link-arrow" href={item.link.href}>{item.link.label} <Icon name="arrow" /></a>}
+              </p>
+            )}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand title="Ask us anything." text="Bring these questions to your free in-home consultation. We'll answer every one, in writing where it counts." />
+</Base>
+
+<style>
+  .qs { list-style: none; counter-reset: q; margin: 0; padding: var(--space-3) clamp(1.25rem, 1rem + 2vw, 3rem); }
+  .qs li { counter-increment: q; position: relative; padding: var(--space-5) 0 var(--space-5) 3.5rem; border-bottom: 1px solid rgb(29 79 55 / 0.12); }
+  .qs li:last-child { border-bottom: 0; }
+  .qs li::before {
+    content: counter(q);
+    position: absolute; left: 0; top: var(--space-5);
+    display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 50%), var(--green-800);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45);
+    color: #fff; font-weight: 650; font-size: 1rem;
+  }
+  .q { font-size: var(--step-1); font-weight: 600; color: var(--green-900); line-height: 1.4; }
+  .a { margin-top: var(--space-2); color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center; }
+</style>

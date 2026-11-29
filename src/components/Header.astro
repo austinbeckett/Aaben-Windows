@@ -6,6 +6,7 @@ import logo from "../assets/scraped/aaben-logo-1.png";
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
+const inGroup = (item: { children?: { href: string }[] }) => item.children?.some((c) => path.startsWith(c.href)) ?? false;
 ---
 <header class="header" data-header>
   <div class="wrap">
@@ -18,11 +19,11 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
         <ul class="nav__list">
           {nav.map((item) =>
             item.children ? (
-              <li class="nav__item">
-                <button class="nav__link" type="button" aria-expanded="false" aria-controls="why-menu" data-menu-toggle>
+              <li class="nav__item" data-menu>
+                <button class="nav__link" type="button" data-current={inGroup(item) ? "" : undefined} aria-expanded="false" aria-controls={`menu-${item.label.toLowerCase().replace(/\W+/g, "-")}`} data-menu-toggle>
                   {item.label}<span class="nav__chev"><Icon name="chevron" /></span>
                 </button>
-                <ul class="nav__sub glass glass--strong" id="why-menu" hidden>
+                <ul class="nav__sub glass glass--strong" id={`menu-${item.label.toLowerCase().replace(/\W+/g, "-")}`} hidden>
                   {item.children.map((child) => (
                     <li><a href={child.href} aria-current={path === child.href ? "page" : undefined}>{child.label}</a></li>
                   ))}
@@ -52,10 +53,9 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     <div class="mobile glass glass--strong" id="mobile-menu" hidden>
       <nav aria-label="Mobile">
         <ul class="mobile__list">
-          {nav.flatMap((item) => (item.children ? item.children : [item])).map((item) => (
+          {nav.flatMap((item) => (item.children ? item.children.filter((c) => c.href !== "/free-in-home-estimate/") : [item])).map((item) => (
             <li><a href={item.href} aria-current={path === item.href ? "page" : undefined}>{item.label}</a></li>
           ))}
-          <li><a href="/financing/">Financing</a></li>
           <li><a href="/contact-us/">Contact us</a></li>
         </ul>
         <div class="mobile__actions">
@@ -69,19 +69,26 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
 
 <script>
   const header = document.querySelector<HTMLElement>("[data-header]");
-  const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
-  const sub = menuToggle ? document.getElementById(menuToggle.getAttribute("aria-controls")!) : null;
-  const setMenu = (open: boolean) => {
-    if (!menuToggle || !sub) return;
-    menuToggle.setAttribute("aria-expanded", String(open));
-    sub.hidden = !open;
-  };
-  menuToggle?.addEventListener("click", () => setMenu(menuToggle.getAttribute("aria-expanded") !== "true"));
-  document.addEventListener("click", (e) => {
-    if (menuToggle && !menuToggle.parentElement!.contains(e.target as Node)) setMenu(false);
+  const menus = [...document.querySelectorAll<HTMLElement>("[data-menu]")].map((root) => {
+    const toggle = root.querySelector<HTMLButtonElement>("[data-menu-toggle]")!;
+    const panel = document.getElementById(toggle.getAttribute("aria-controls")!)!;
+    return { root, toggle, panel };
   });
-  sub?.addEventListener("focusout", (e) => {
-    if (!menuToggle!.parentElement!.contains(e.relatedTarget as Node)) setMenu(false);
+  const setMenu = (m: (typeof menus)[number], open: boolean) => {
+    m.toggle.setAttribute("aria-expanded", String(open));
+    m.panel.hidden = !open;
+  };
+  for (const m of menus) {
+    m.toggle.addEventListener("click", () => {
+      const open = m.toggle.getAttribute("aria-expanded") !== "true";
+      menus.forEach((other) => setMenu(other, other === m && open));
+    });
+    m.panel.addEventListener("focusout", (e) => {
+      if (!m.root.contains(e.relatedTarget as Node)) setMenu(m, false);
+    });
+  }
+  document.addEventListener("click", (e) => {
+    for (const m of menus) if (!m.root.contains(e.target as Node)) setMenu(m, false);
   });
 
   const mobileToggle = document.querySelector<HTMLButtonElement>("[data-mobile-toggle]");
@@ -95,7 +102,8 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
 
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
-    if (menuToggle?.getAttribute("aria-expanded") === "true") { setMenu(false); menuToggle.focus(); }
+    const open = menus.find((m) => m.toggle.getAttribute("aria-expanded") === "true");
+    if (open) { setMenu(open, false); open.toggle.focus(); }
     if (mobileToggle?.getAttribute("aria-expanded") === "true") { setMobile(false); mobileToggle.focus(); }
   });
 
@@ -144,7 +152,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     transition: background-color 0.25s, box-shadow 0.25s;
   }
   .nav__link:hover { background: rgb(255 255 255 / 0.7); box-shadow: inset 0 1px 0 #fff, 0 4px 12px -6px rgb(13 42 29 / 0.25); }
-  .nav__link[aria-current="page"] { background: rgb(147 214 242 / 0.45); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8); }
+  .nav__link[aria-current="page"], .nav__link[data-current] { background: rgb(147 214 242 / 0.45); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8); }
   .nav__chev { display: inline-flex; transition: transform 0.3s var(--ease-out); }
   .nav__chev :global(svg) { width: 1rem; height: 1rem; }
   .nav__link[aria-expanded="true"] .nav__chev { transform: rotate(180deg); }
@@ -190,7 +198,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     border: 0;
     border-radius: 999px;
     background: rgb(255 255 255 / 0.75);
-    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(173 156 103 / 0.45);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.12);
     color: var(--green-800);
     cursor: pointer;
   }

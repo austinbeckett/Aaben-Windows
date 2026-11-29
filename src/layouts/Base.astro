@@ -64,6 +64,12 @@ const jsonLd = {
     <meta property="og:image" content={ogUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {Astro.url.pathname === "/" && (
+      <script is:inline>
+        // The old site's quote button linked to /?page_id=3650.
+        if (/[?&]page_id=3650\b/.test(location.search)) location.replace("/free-in-home-estimate/");
+      </script>
+    )}
   </head>
   <body>
     <div class="sky" aria-hidden="true" style={`--clouds:url(${clouds.src})`}>

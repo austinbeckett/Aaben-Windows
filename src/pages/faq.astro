@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import tripleImg from "../assets/scraped/triple-glazed-windows.jpg";
+
+const faqs = [
+  {
+    q: "What is argon gas, and why is it used with Low-E glass?",
+    a: [
+      "Argon is a colourless, odourless, non-flammable, inert gas. Filling the gap between panes of glass with a low-conductivity gas like argon improves a window's performance by reducing heat transfer through conduction and convection, because the gas is denser than air.",
+      "Argon is the most common fill gas thanks to its excellent thermal performance and cost-efficiency. It isn't an effective solar performer on its own, though, which is why it's used together with Low-E coatings.",
+    ],
+  },
+  {
+    q: "Why is there moisture between the panes of my windows?",
+    a: [
+      "When the seals around the outer edge of the glass fail, moist air can get into the space between the panes. This is called seal failure, and it makes the glass look cloudy or fogged. Replacing the glass corrects the problem.",
+    ],
+  },
+  {
+    q: "Why choose triple-glazed windows?",
+    a: [
+      "Excellent thermal insulation: triple glazing keeps heat loss very low. Make sure the rest of your home is well insulated too, to get the full benefit.",
+      "Better energy savings: triple-glazed windows generally have very high energy-efficiency ratings and need less heat to keep the home comfortable, which helps lower heating bills.",
+      "More comfort: three panes with two air spaces can also block a lot of outside noise, which is practical if you live somewhere noisy. They're especially useful on north-facing windows.",
+    ],
+    image: true,
+  },
+  {
+    q: "In winter, water comes in at the window when it isn't raining. What's wrong?",
+    a: [
+      "If snow builds up on the roof in very cold weather, heat from the attic melts it from underneath. The meltwater runs down to the cold soffit and refreezes. Once enough ice forms there, more meltwater can't drain off the roof, so it backs up under the shingles and finds its way into your home.",
+      "This is called ice damming, and it isn't caused by your windows.",
+    ],
+  },
+];
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a.join(" ") } })),
+};
+---
+<Base
+  title="Window & Door FAQs | Frequently Asked Questions | Aaben"
+  description="Answers to common window and door questions: argon gas and Low-E glass, fogged windows, triple glazing and winter ice damming."
+>
+  <PageHero title="Frequently asked questions." lede="Straight answers to the questions we hear most. Don't see yours? Call us or ask at your free consultation." />
+
+  <section class="section">
+    <div class="wrap faq">
+      {faqs.map((f, i) => (
+        <details class="item glass" open={i === 0}>
+          <summary><span>{f.q}</span><span class="chev"><Icon name="chevron" /></span></summary>
+          <div class="body">
+            {f.image && <Image class="img" src={tripleImg} alt="Cross-section of a triple-glazed window" width={220} densities={[1, 2]} />}
+            {f.a.map((p) => <p>{p}</p>)}
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <CtaBand />
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</Base>
+
+<style>
+  .faq { display: grid; gap: var(--space-4); max-width: 60rem; }
+  .item { padding: 0; }
+  summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); padding: var(--space-5) var(--space-6); cursor: pointer; list-style: none; font-size: var(--step-1); font-weight: 620; color: var(--green-900); }
+  summary::-webkit-details-marker { display: none; }
+  .chev { display: grid; place-items: center; flex: none; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: rgb(255 255 255 / 0.75); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.12); transition: rotate 0.35s var(--ease-out); }
+  .chev :global(svg) { width: 1.1rem; height: 1.1rem; }
+  details[open] .chev { rotate: 180deg; }
+  .body { padding: 0 var(--space-6) var(--space-6); max-width: 70ch; }
+  .body p + p { margin-top: var(--space-3); }
+  .body :global(.img) { float: right; margin: 0 0 var(--space-4) var(--space-5); border-radius: 14px; width: 160px; height: auto; }
+</style>

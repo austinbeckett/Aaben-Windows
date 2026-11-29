@@ -1,0 +1,31 @@
+---
+import Base from "../layouts/Base.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+const links = [
+  { label: "Windows", href: "/windows/" },
+  { label: "Doors", href: "/doors/" },
+  { label: "Free estimate", href: "/free-in-home-estimate/" },
+  { label: "The Blog Window", href: "/the-blog-window/" },
+  { label: "Contact us", href: "/contact-us/" },
+];
+---
+<Base title="Page not found | Aaben Windows & Doors" description="That page isn't here." noindex>
+  <section class="nf">
+    <div class="wrap">
+      <div class="pane glass glass--strong glass--liquid">
+        <h1>This page has moved, or never existed.</h1>
+        <p class="lede">Our website is new, so some old addresses have changed. Try one of these, or call us at <a class="tabular" href={site.phoneHref}>{site.phone}</a>.</p>
+        <ul>{links.map((l) => <li><a class="btn btn--glass" href={l.href}>{l.label} <Icon name="arrow" /></a></li>)}</ul>
+        <a class="btn" href="/">Back to the home page</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf { padding-block: var(--space-8) var(--space-9); }
+  .pane { max-width: 48rem; padding: clamp(2rem, 1rem + 4vw, 4rem); }
+  .pane .lede { margin-top: var(--space-5); }
+  .pane ul { list-style: none; margin: var(--space-6) 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+</style>

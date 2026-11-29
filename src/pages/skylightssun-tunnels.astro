@@ -1,0 +1,56 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import fixedImg from "../assets/scraped/skylighta-600x4001-1.jpg";
+import ventImg from "../assets/scraped/skylightb-600x400-1.jpg";
+import tunnelImg from "../assets/scraped/sun-tunnel.jpg";
+
+const types = [
+  { name: "Fixed skylight", text: "An economical choice for areas that need no extra ventilation, such as stairways, foyers and halls.", img: fixedImg, alt: "Kitchen with three fixed skylights in a vaulted ceiling" },
+  { name: "Venting skylight", text: "Captures abundant natural light and opens for maximum fresh air.", img: ventImg, alt: "Kitchen with skylights above the island" },
+  { name: "Sun tunnel", text: "A new way to bring daylight into hallways, laundry rooms and even closets.", img: tunnelImg, alt: "Sun tunnel lighting a narrow hallway" },
+];
+---
+<Base
+  title="Skylights & Sun Tunnels in Kingston | Aaben"
+  description="Velux skylights and sun tunnels supplied and installed in Kingston by Aaben. Fixed and venting skylights and sun tunnels for brighter rooms."
+>
+  <PageHero
+    title="Skylights and sun tunnels."
+    lede="Bring the sky indoors. A Velux skylight or sun tunnel can turn a dark, gloomy space into one that's open to the sky above."
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="types">
+        {types.map((t) => (
+          <li class="type glass">
+            <div class="type__img"><Image src={t.img} alt={t.alt} widths={[400, 600]} sizes="(max-width: 56rem) 92vw, 30vw" /></div>
+            <h2>{t.name}</h2>
+            <p>{t.text}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="note glass glass--clear">
+        <p>Control the light and improve energy efficiency by adding the Velux blind or shade that suits your needs. Every skylight is installed by Aaben's own carpenters.</p>
+        <a class="link-arrow" href="https://velux.ca" rel="noopener" target="_blank">Learn more at velux.ca <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand concern="Skylights or sun tunnels" title="Let's brighten a room." />
+</Base>
+
+<style>
+  .types { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+  .type { --pad: 10px; padding: var(--pad) var(--pad) var(--space-6); }
+  .type__img :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
+  .type h2 { font-size: var(--step-2); margin: var(--space-5) var(--space-4) var(--space-3); }
+  .type p { margin-inline: var(--space-4); color: var(--ink-soft); }
+  .note { margin-top: var(--space-5); padding: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); align-items: center; justify-content: space-between; }
+  .note p { max-width: 60ch; font-size: var(--step-1); color: var(--green-950); }
+  @media (max-width: 56rem) { .types { grid-template-columns: 1fr; } }
+</style>

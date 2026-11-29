@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Icon from "../../components/Icon.astro";
+import { site } from "../../data/site";
+import showroom from "../../assets/scraped/aaben-showroom.jpg";
+import heroImg from "../../assets/scraped/aaben-windows-doors-portfoilio_34.jpg";
+
+export async function getStaticPaths() {
+  const areas = await getCollection("areas");
+  return areas.map((area) => ({ params: { town: area.id }, props: { area } }));
+}
+const { area } = Astro.props;
+const { Content } = await render(area);
+---
+<Base title={area.data.seoTitle} description={area.data.description}>
+  <PageHero
+    title={`${area.data.title}.`}
+    lede={`Windows, doors and skylights supplied and installed in ${area.data.town} by Aaben's own carpenters, from our Kingston showroom.`}
+    crumbs={[{ label: "Areas we serve", href: "/service-areas/" }]}
+    image={heroImg}
+    imageAlt="White casement windows set in a limestone wall"
+  >
+    <div class="actions">
+      <a class="btn" href="/free-in-home-estimate/">Book a free estimate <Icon name="arrow" /></a>
+      <a class="btn btn--glass tabular" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap layout">
+      <article class="article glass glass--strong">
+        <div class="prose"><Content /></div>
+      </article>
+      <aside class="aside">
+        <figure class="showroom glass">
+          <Image src={showroom} alt="Window and door displays in the Aaben showroom" widths={[400, 700]} sizes="(max-width: 60rem) 92vw, 22rem" />
+          <figcaption>
+            <strong>Visit our Kingston showroom</strong>
+            <a href={site.address.mapUrl} rel="noopener">{site.address.street}, {site.address.city}</a>
+          </figcaption>
+        </figure>
+        <a class="link-arrow" href="/all-products/">See our past projects <Icon name="arrow" /></a>
+        <a class="link-arrow" href="/testimonials/">Read customer reviews <Icon name="arrow" /></a>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand title={`Book your free estimate in ${area.data.town}.`} />
+</Base>
+
+<style>
+  .actions { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--space-6); align-items: start; }
+  .article { padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); }
+  .article .prose :global(h2) { font-size: var(--step-2); }
+  .article .prose :global(h2:first-of-type) { margin-top: var(--space-6); }
+  .article .prose :global(p) { margin-top: var(--space-4); }
+  .article .prose :global(> p:first-child) { margin-top: 0; font-size: var(--step-1); color: var(--green-950); }
+  .aside { position: sticky; top: calc(var(--header-h) + var(--space-6)); display: grid; gap: var(--space-4); }
+  .showroom { --pad: 10px; margin: 0; padding: var(--pad); }
+  .showroom :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
+  .showroom figcaption { display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-3) var(--space-2); font-size: 1rem; }
+  .showroom strong { color: var(--green-900); }
+  @media (max-width: 60rem) { .layout { grid-template-columns: 1fr; } .aside { position: static; } }
+</style>
