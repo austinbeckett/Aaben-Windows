@@ -2,7 +2,8 @@
 // Review carousel in the style of the Jeff Byron site: Google wordmark, 5-star
 // cards with the source mark, "Read more" on long reviews, and buttons to read
 // every review on Google or leave one. Reviews are verbatim from src/data/reviews.ts.
-// No overall rating or review count is shown: we only show numbers Google reports.
+// The overall rating comes from googleReviews.rating (client-confirmed from
+// Aaben's Google page); no review count is shown until we have Google's number.
 import { Image } from "astro:assets";
 import GoogleMarks from "./GoogleMarks.astro";
 import Icon from "./Icon.astro";

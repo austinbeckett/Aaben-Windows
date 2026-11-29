@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-29T21:29:30+00:00",
+  "title": "Design System: Aaben Windows and Doors",
+  "extensions": {
+    "colorMeta": {
+      "sky-50": {
+        "role": "secondary",
+        "displayName": "Pale Sky",
+        "canonical": "#eaf6fc",
+        "tonalRamp": [
+          "#1f6684",
+          "#2f8bb0",
+          "#4aa9cc",
+          "#72c5e2",
+          "#93d6f2",
+          "#b8e3f6",
+          "#d7effa",
+          "#eaf6fc"
+        ]
+      },
+      "sky-100": {
+        "role": "secondary",
+        "displayName": "Pale Sky",
+        "canonical": "#d7effa",
+        "tonalRamp": [
+          "#1f6684",
+          "#2f8bb0",
+          "#4aa9cc",
+          "#72c5e2",
+          "#93d6f2",
+          "#b8e3f6",
+          "#d7effa",
+          "#eaf6fc"
+        ]
+      },
+      "sky-200": {
+        "role": "secondary",
+        "displayName": "Pale Sky",
+        "canonical": "#b8e3f6",
+        "tonalRamp": [
+          "#1f6684",
+          "#2f8bb0",
+          "#4aa9cc",
+          "#72c5e2",
+          "#93d6f2",
+          "#b8e3f6",
+          "#d7effa",
+          "#eaf6fc"
+        ]
+      },
+      "sky-300": {
+        "role": "secondary",
+        "displayName": "Logo Sky",
+        "canonical": "#93d6f2",
+        "tonalRamp": [
+          "#1f6684",
+          "#2f8bb0",
+          "#4aa9cc",
+          "#72c5e2",
+          "#93d6f2",
+          "#b8e3f6",
+          "#d7effa",
+          "#eaf6fc"
+        ]
+      },
+      "sky-400": {
+        "role": "secondary",
+        "displayName": "Clear Sky",
+        "canonical": "#72c5e2",
+        "tonalRamp": [
+          "#1f6684",
+          "#2f8bb0",
+          "#4aa9cc",
+          "#72c5e2",
+          "#93d6f2",
+          "#b8e3f6",
+          "#d7effa",
+          "#eaf6fc"
+        ]
+      },
+      "sky-500": {
+        "role": "secondary",
+        "displayName": "Deep Sky",
+        "canonical": "#4aa9cc",
+        "tonalRamp": [
+          "#1f6684",
+          "#2f8bb0",
+          "#4aa9cc",
+          "#72c5e2",
+          "#93d6f2",
+          "#b8e3f6",
+          "#d7effa",
+          "#eaf6fc"
+        ]
+      },
+      "sky-600": {
+        "role": "secondary",
+        "displayName": "Deep Sky",
+        "canonical": "#2f8bb0",
+        "tonalRamp": [
+          "#1f6684",
+          "#2f8bb0",
+          "#4aa9cc",
+          "#72c5e2",
+          "#93d6f2",
+          "#b8e3f6",
+          "#d7effa",
+          "#eaf6fc"
+        ]
+      },
+      "green-950": {
+        "role": "primary",
+        "displayName": "Night Pine",
+        "canonical": "#0d2a1d",
+        "tonalRamp": [
+          "#0d2a1d",
+          "#153a29",
+          "#1d4f37",
+          "#275f44",
+          "#33614b",
+          "#7fa592",
+          "#c0d8cb",
+          "#e0eee6"
+        ]
+      },
+      "green-900": {
+        "role": "primary",
+        "displayName": "Deep Canopy Green",
+        "canonical": "#153a29",
+        "tonalRamp": [
+          "#0d2a1d",
+          "#153a29",
+          "#1d4f37",
+          "#275f44",
+          "#33614b",
+          "#7fa592",
+          "#c0d8cb",
+          "#e0eee6"
+        ]
+      },
+      "green-800": {
+        "role": "primary",
+        "displayName": "Forest Gem Green",
+        "canonical": "#1d4f37",
+        "tonalRamp": [
+          "#0d2a1d",
+          "#153a29",
+          "#1d4f37",
+          "#275f44",
+          "#33614b",
+          "#7fa592",
+          "#c0d8cb",
+          "#e0eee6"
+        ]
+      },
+      "green-700": {
+        "role": "primary",
+        "displayName": "Moss Green",
+        "canonical": "#275f44",
+        "tonalRamp": [
+          "#0d2a1d",
+          "#153a29",
+          "#1d4f37",
+          "#275f44",
+          "#33614b",
+          "#7fa592",
+          "#c0d8cb",
+          "#e0eee6"
+        ]
+      },
+      "green-100": {
+        "role": "neutral",
+        "displayName": "Pale Leaf",
+        "canonical": "#e0eee6",
+        "tonalRamp": [
+          "#0d2a1d",
+          "#153a29",
+          "#1d4f37",
+          "#275f44",
+          "#33614b",
+          "#7fa592",
+          "#c0d8cb",
+          "#e0eee6"
+        ]
+      },
+      "gold-600": {
+        "role": "tertiary",
+        "displayName": "Rim Gold Shadow",
+        "canonical": "#96844f",
+        "tonalRamp": [
+          "#4f4527",
+          "#6f6238",
+          "#96844f",
+          "#ad9c67",
+          "#c3b27c",
+          "#d6c99c",
+          "#e7dcb8",
+          "#f4ecd2"
+        ]
+      },
+      "gold-500": {
+        "role": "tertiary",
+        "displayName": "Rim Gold",
+        "canonical": "#ad9c67",
+        "tonalRamp": [
+          "#4f4527",
+          "#6f6238",
+          "#96844f",
+          "#ad9c67",
+          "#c3b27c",
+          "#d6c99c",
+          "#e7dcb8",
+          "#f4ecd2"
+        ]
+      },
+      "gold-400": {
+        "role": "tertiary",
+        "displayName": "Rim Gold Light",
+        "canonical": "#c3b27c",
+        "tonalRamp": [
+          "#4f4527",
+          "#6f6238",
+          "#96844f",
+          "#ad9c67",
+          "#c3b27c",
+          "#d6c99c",
+          "#e7dcb8",
+          "#f4ecd2"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14241b",
+        "tonalRamp": [
+          "#0a140f",
+          "#14241b",
+          "#33473c",
+          "#566a5f",
+          "#7d8f85",
+          "#a9b8b0",
+          "#d3ddd8",
+          "#eef3f0"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#33473c",
+        "tonalRamp": [
+          "#0a140f",
+          "#14241b",
+          "#33473c",
+          "#566a5f",
+          "#7d8f85",
+          "#a9b8b0",
+          "#d3ddd8",
+          "#eef3f0"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0a140f",
+          "#14241b",
+          "#33473c",
+          "#566a5f",
+          "#7d8f85",
+          "#a9b8b0",
+          "#d3ddd8",
+          "#eef3f0"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error Red",
+        "canonical": "#9e2318",
+        "tonalRamp": [
+          "#4a100b",
+          "#6f1911",
+          "#9e2318",
+          "#c0463a",
+          "#d9756b",
+          "#eba49d",
+          "#f6cdc8",
+          "#fdecea"
+        ]
+      },
+      "error-bg": {
+        "role": "neutral",
+        "displayName": "Error Blush",
+        "canonical": "#fdecea",
+        "tonalRamp": [
+          "#4a100b",
+          "#6f1911",
+          "#9e2318",
+          "#c0463a",
+          "#d9756b",
+          "#eba49d",
+          "#f6cdc8",
+          "#fdecea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The H1 on every page."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2s."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "H3s, hero subline, warranty pull quote, form headings."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "H4s, card and step titles, mullion row labels."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Intro paragraphs, max 40ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text; prose capped at 68ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, breadcrumbs, footer titles, fine print. Sentence case."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Button and nav text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "glass-rest",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 1px 2px rgb(13 42 29 / 0.06), 0 24px 48px -24px rgb(13 42 29 / 0.32)",
+        "purpose": "Every glass pane at rest."
+      },
+      {
+        "name": "glass-lift",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.4), 0 2px 4px rgb(13 42 29 / 0.06), 0 32px 64px -24px rgb(13 42 29 / 0.4)",
+        "purpose": "Scrolled header, glass button hover."
+      },
+      {
+        "name": "gem",
+        "value": "inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -2px 4px rgb(0 0 0 / 0.18), 0 0 0 1px rgb(13 42 29 / 0.35), 0 10px 24px -10px rgb(13 42 29 / 0.6)",
+        "purpose": "Green primary buttons and discs."
+      },
+      {
+        "name": "inset-field",
+        "value": "inset 0 1px 2px rgb(13 42 29 / 0.08), 0 1px 0 rgb(255 255 255 / 0.9)",
+        "purpose": "Form fields sunk into glass."
+      },
+      {
+        "name": "gold-rim",
+        "value": "linear-gradient(135deg, #c3b27c 0%, #ad9c67 22%, #f4ecd2 38%, #c3b27c 50%, #96844f 78%, #ad9c67 100%) as a 1.75px masked border",
+        "purpose": "Header bar, hero arch bezel and warranty document only."
+      },
+      {
+        "name": "glass-blur",
+        "value": "backdrop-filter: blur(20px) saturate(180%); Chromium liquid: url(#liquid-glass) blur(16px) saturate(180%)",
+        "purpose": "Glass material; liquid refraction on header and hero-scale panes."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "All weighted transitions."
+      },
+      {
+        "name": "control",
+        "value": "0.35s",
+        "purpose": "Button lift and shadow."
+      },
+      {
+        "name": "hover-tint",
+        "value": "0.2s to 0.25s",
+        "purpose": "Colour and background hovers."
+      },
+      {
+        "name": "arch-crossfade",
+        "value": "opacity 1.8s ease-out, scale 1.05 to 1 over 8s linear",
+        "purpose": "Hero arch photo slideshow."
+      },
+      {
+        "name": "cloud-drift",
+        "value": "90s and 140s ease-in-out infinite alternate",
+        "purpose": "The two sky cloud layers."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all animation and transition durations 0.01ms; pointer sheen disabled",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "40rem"
+      },
+      {
+        "name": "stack",
+        "value": "60rem"
+      },
+      {
+        "name": "nav",
+        "value": "66rem"
+      },
+      {
+        "name": "wide",
+        "value": "78rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Green glass gem for the one primary action per area.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Book a free estimate <svg viewBox=\"0 0 24 24\" width=\"18\" height=\"18\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 0.6em; min-height: 3.25rem; padding: 0.8rem 1.6rem; border-radius: 999px; background: linear-gradient(180deg, rgb(255 255 255 / 0.22) 0%, rgb(255 255 255 / 0) 48%), linear-gradient(180deg, #2a6a4b 0%, var(--green-800, #1d4f37) 55%, #163f2c 100%); color: #fff; font-family: var(--font); font-size: 1.0625rem; font-weight: 650; line-height: 1.2; text-decoration: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), inset 0 -2px 4px rgb(0 0 0 / 0.18), 0 0 0 1px rgb(13 42 29 / 0.35), 0 10px 24px -10px rgb(13 42 29 / 0.6); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s; } .ds-btn:hover { filter: brightness(1.08); transform: translateY(-1px); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -2px 4px rgb(0 0 0 / 0.18), 0 0 0 1px rgb(13 42 29 / 0.45), 0 16px 32px -12px rgb(13 42 29 / 0.6); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid #1d4f37; outline-offset: 3px; }"
+    },
+    {
+      "name": "Glass Button",
+      "kind": "button",
+      "refersTo": "button-glass",
+      "description": "Clear glass pill for every secondary action.",
+      "html": "<a class=\"ds-btn-glass\" href=\"#\">Read the full warranty</a>",
+      "css": ".ds-btn-glass { display: inline-flex; align-items: center; gap: 0.6em; min-height: 3.25rem; padding: 0.8rem 1.6rem; border-radius: 999px; background: linear-gradient(140deg, rgb(255 255 255 / 0.86) 0%, rgb(255 255 255 / 0.7) 100%); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); color: #153a29; font-family: var(--font); font-size: 1.0625rem; font-weight: 650; text-decoration: none; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 1px 2px rgb(13 42 29 / 0.06), 0 24px 48px -24px rgb(13 42 29 / 0.32), 0 0 0 1px rgb(29 79 55 / 0.12); transition: box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-glass:hover { color: #0d2a1d; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.4), 0 2px 4px rgb(13 42 29 / 0.06), 0 32px 64px -24px rgb(13 42 29 / 0.4); } .ds-btn-glass:focus-visible { outline: 3px solid #1d4f37; outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Inset glass field with a sky focus halo.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-name\">Your name</label><input id=\"ds-name\" type=\"text\" /></div>",
+      "css": ".ds-field { display: grid; gap: 0.5rem; font-family: var(--font); } .ds-field label { font-size: 0.9375rem; font-weight: 650; color: #153a29; } .ds-field input { min-height: 3.25rem; padding: 0.75rem 1rem; border: 1px solid rgb(29 79 55 / 0.22); border-radius: 12px; background: rgb(255 255 255 / 0.82); box-shadow: inset 0 1px 2px rgb(13 42 29 / 0.08), 0 1px 0 rgb(255 255 255 / 0.9); color: #14241b; font: inherit; font-size: 1.0625rem; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s; } .ds-field input:hover { border-color: #2f8bb0; background: #fff; } .ds-field input:focus-visible { outline: none; border-color: #1d4f37; background: #fff; box-shadow: 0 0 0 4px rgb(147 214 242 / 0.7); }"
+    },
+    {
+      "name": "Header Bar",
+      "kind": "nav",
+      "refersTo": "header-bar",
+      "description": "Floating strong-glass pill with the gold rim; logo inset past the end cap.",
+      "html": "<nav class=\"ds-bar\"><span class=\"ds-bar__logo\">Aaben</span><a class=\"ds-bar__link\" href=\"#\" aria-current=\"page\">Windows</a><a class=\"ds-bar__link\" href=\"#\">Doors</a><a class=\"ds-bar__link\" href=\"#\">Warranty</a></nav>",
+      "css": ".ds-bar { position: relative; display: flex; align-items: center; gap: 0.25rem; min-height: 4.75rem; padding: 0.5rem 0.6rem 0.5rem 1.85rem; border-radius: 999px; background: linear-gradient(140deg, rgb(255 255 255 / 0.86) 0%, rgb(255 255 255 / 0.7) 100%); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 24px 48px -24px rgb(13 42 29 / 0.32); font-family: var(--font); } .ds-bar::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.75px; background: linear-gradient(135deg, #c3b27c 0%, #ad9c67 22%, #f4ecd2 38%, #c3b27c 50%, #96844f 78%, #ad9c67 100%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; pointer-events: none; } .ds-bar__logo { margin-right: 1.5rem; font-weight: 680; color: #1d4f37; } .ds-bar__link { padding: 0.6rem 0.9rem; border-radius: 999px; color: #153a29; font-size: 1.0625rem; font-weight: 560; text-decoration: none; transition: background-color 0.25s, box-shadow 0.25s; } .ds-bar__link:hover { background: rgb(255 255 255 / 0.7); box-shadow: inset 0 1px 0 #fff, 0 4px 12px -6px rgb(13 42 29 / 0.25); } .ds-bar__link[aria-current='page'] { background: rgb(147 214 242 / 0.45); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.8); } .ds-bar__link:focus-visible { outline: 3px solid #1d4f37; outline-offset: 3px; }"
+    },
+    {
+      "name": "Glass Panel",
+      "kind": "card",
+      "refersTo": "glass-panel",
+      "description": "Standard frosted pane over the sky; the base container for every section.",
+      "html": "<div class=\"ds-sky\"><div class=\"ds-panel\"><h3>Our own carpenters</h3><p>Every install is done by long-time, full-time Aaben employees.</p></div></div>",
+      "css": ".ds-sky { padding: 2rem; background: linear-gradient(180deg, #4fb0df 0%, #72c5e2 26%, #93d6f2 52%, #b8e3f6 78%, #d7effa 100%); border-radius: 16px; } .ds-panel { position: relative; padding: 2rem; border-radius: 28px; background: linear-gradient(140deg, rgb(255 255 255 / 0.7) 0%, rgb(255 255 255 / 0.46) 55%, rgb(255 255 255 / 0.58) 100%); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 -1px 0 rgb(255 255 255 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 1px 2px rgb(13 42 29 / 0.06), 0 24px 48px -24px rgb(13 42 29 / 0.32); font-family: var(--font); color: #14241b; } .ds-panel h3 { margin: 0 0 0.75rem; color: #153a29; font-size: 1.5rem; font-weight: 650; letter-spacing: -0.015em; line-height: 1.2; } .ds-panel p { margin: 0; color: #33473c; line-height: 1.6; }"
+    },
+    {
+      "name": "Framed Photo",
+      "kind": "custom",
+      "description": "Clear-glass bezel holding a photo with concentric corners (inner radius = outer radius minus pad).",
+      "html": "<figure class=\"ds-frame\"><div class=\"ds-frame__img\"></div></figure>",
+      "css": ".ds-frame { --pad: 12px; margin: 0; width: 16rem; padding: var(--pad); border-radius: 28px; background: linear-gradient(140deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.2)); backdrop-filter: blur(20px) saturate(180%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 24px 48px -24px rgb(13 42 29 / 0.32); } .ds-frame__img { aspect-ratio: 4 / 3; border-radius: calc(28px - var(--pad)); background: linear-gradient(160deg, #b8e3f6, #4aa9cc); }"
+    },
+    {
+      "name": "Review Card",
+      "kind": "card",
+      "refersTo": "review-card",
+      "description": "Strong-glass card quoting a review verbatim, with a green hairline above the author.",
+      "html": "<article class=\"ds-review\"><p>Quoted word for word from the source.</p><footer><span class=\"ds-review__av\">J</span><span><b>Reviewer name</b><small>Google</small></span></footer></article>",
+      "css": ".ds-review { display: flex; flex-direction: column; gap: 0.75rem; width: 20rem; padding: 2rem; border-radius: 24px; background: linear-gradient(140deg, rgb(255 255 255 / 0.86) 0%, rgb(255 255 255 / 0.7) 100%); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 24px 48px -24px rgb(13 42 29 / 0.32); font-family: var(--font); color: #14241b; } .ds-review p { margin: 0; font-size: 1.0625rem; line-height: 1.6; } .ds-review footer { display: flex; align-items: center; gap: 0.75rem; padding-top: 1rem; border-top: 1px solid rgb(29 79 55 / 0.12); } .ds-review__av { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #1d4f37; color: #fff; font-weight: 650; } .ds-review b { display: block; color: #153a29; font-weight: 650; } .ds-review small { display: block; color: #33473c; font-size: 0.9375rem; }"
+    },
+    {
+      "name": "Town Chip",
+      "kind": "chip",
+      "description": "Clear-glass pill for service-area towns.",
+      "html": "<span class=\"ds-chip\">Kingston</span><span class=\"ds-chip\">Napanee</span>",
+      "css": ".ds-chip { display: inline-block; margin: 0 0.5rem 0.5rem 0; padding: 0.4rem 0.9rem; border-radius: 999px; background: linear-gradient(140deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.2)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.95), inset 0 0 0 1px rgb(255 255 255 / 0.35), 0 24px 48px -24px rgb(13 42 29 / 0.32); font-family: var(--font); font-size: 1rem; font-weight: 560; color: #0d2a1d; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Glass Held Up to the Sky",
+    "overview": "A window company's site made of the thing it sells. Every surface is a pane of liquid glass, frosted white, specular at the top edge and softly shadowed in green, floating over one continuous sky that never scrolls away. The sky is Aaben's own cloud photograph drifting slowly over a vertical gradient of the logo blues. Work is seen through the glass: install photos sit inside glass bezels, styles are drawn as windows with the sky showing through the gap.\n\nThe mood is light, airy and premium without gloss for its own sake. Deep forest green carries all type and the primary actions, which read as polished green gems. Gold is the rarest colour on the page: a hairline rim on three surfaces and a thin underline on links, nothing more. Corners are soft and concentric; controls are pills. Motion is slow and weighted, and everything that moves stops under reduced motion.\n\nThe system rejects the flat white contractor template and the dark navy header. Depth comes from glass over sky, never from a solid page colour.",
+    "keyCharacteristics": [
+      "One fixed sky layer behind every page; content panels are glass over it, never opaque cards on a page background.",
+      "Forest green for type and primary actions; sky blue for current, hover and focus states; gold for three rims and hairline marks only.",
+      "Concentric nested corners everywhere a frame holds an image.",
+      "Pills for every control: header bar, nav links, buttons, town chips.",
+      "Liquid refraction on Chromium, blur-and-saturate glass elsewhere, opaque white under reduced transparency."
+    ],
+    "rules": [
+      {
+        "name": "The Three Rims Rule",
+        "body": "The gold rim appears on exactly three surfaces: the header bar, the hero arch bezel, and the warranty document (on the homepage and the warranty page). Every other ring, divider and border is white or green-tinted. Adding a fourth gold rim breaks the rule.",
+        "section": "colors"
+      },
+      {
+        "name": "The Green Voice Rule",
+        "body": "All type is green or green-black ink. Sky blue is a state colour (current, hover, focus) and an atmosphere, never a text colour on light glass.",
+        "section": "colors"
+      },
+      {
+        "name": "The No Kicker Rule",
+        "body": "No eyebrow, kicker or small label sits above a heading. Sections open on the heading itself.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plain Prose Rule",
+        "body": "Prose uses no em or en dashes. Facts are never altered, reviews are quoted verbatim, and no number appears that the client has not confirmed. The Google rating (4.7) is the single source in src/data/reviews.ts and is rendered from there.",
+        "section": "typography"
+      },
+      {
+        "name": "The Own Proportions Rule",
+        "body": "Photos are shown at their natural aspect. A page-header image is never cropped to a thin slice and enlarged; pick the banner, side or portrait layout the image supports.",
+        "section": "layout"
+      },
+      {
+        "name": "The Three Glasses Rule",
+        "body": "Use the three fills by role: standard glass for large content panels; strong glass (0.86 to 0.7 white) for the header, menus, cards and any panel dense with text; clear glass (0.45 to 0.2 white) for bezels that frame photos and for small chips. Liquid refraction is reserved for the large hero-scale panes and the header, never on every small element.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Honest Fallback Rule",
+        "body": "Without backdrop-filter support glass becomes 0.92 white; under reduced transparency it becomes 0.95 white with no blur and no refraction. Legibility never depends on the effect.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Concentric Corners Rule",
+        "body": "A frame holding an image or an inner pane sets a local pad and its inner radius is the outer radius minus that pad (for example a 28px bezel with 12px padding holds a 16px image corner). Pads in use are 8px to 14px. Never give the inner element the same radius as its frame.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Inset Logo Rule",
+        "body": "In the pill header the logo is inset past the rounded end cap (1.85rem left padding, 1.5rem on phones) so its square-cornered base clears the curve.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do put every content surface on glass over the fixed sky, choosing standard, strong or clear glass by role.",
+      "Do use green-800 gems for the primary action and glass pills for everything secondary.",
+      "Do compute inner corners as outer radius minus a local pad.",
+      "Do divide panes inside a panel with mullion bars and green hairlines rather than separate cards.",
+      "Do show photos at their own proportions and choose the banner, side or portrait page-header layout the image supports.",
+      "Do draw window and door styles partly open with the sky visible through the gap.",
+      "Do use the exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) with slow durations (0.35s for controls, up to 1.8s for photo crossfades), and stop all motion under reduced motion.",
+      "Do keep text on the sky in green-950 so it holds contrast over blue."
+    ],
+    "donts": [
+      "Don't add a gold rim beyond the header bar, the hero arch bezel and the warranty document.",
+      "Don't use gold as a fill or as text colour.",
+      "Don't put an eyebrow or kicker above a heading.",
+      "Don't crop a photo to a slice and enlarge it to fill a frame.",
+      "Don't draw swing arcs or dashed opening notation on style drawings.",
+      "Don't use a dark navy header or a flat white page background.",
+      "Don't use em or en dashes in prose, change a fact, paraphrase a review, or show a number the client has not confirmed.",
+      "Don't use grey or hard offset shadows; shadows are long, soft and green-tinted."
+    ]
+  }
+}
