@@ -15,6 +15,9 @@ export type Review = {
 
 // Google Business Profile links for Aaben Windows & Doors.
 export const googleReviews = {
+  // Overall rating shown on Aaben's Google Business Profile, confirmed by
+  // Austin on 2026-11-28. Update it here when the Google rating changes.
+  rating: 4.7,
   readUrl: "https://search.google.com/local/reviews?placeid=ChIJp4ssoFas0kwRPJywSdlLffM",
   leaveReviewUrl: "https://search.google.com/local/writereview?placeid=ChIJp4ssoFas0kwRPJywSdlLffM",
 };

@@ -7,6 +7,7 @@ import ServiceAreaMap from "../components/ServiceAreaMap.astro";
 import TrustAwards from "../components/TrustAwards.astro";
 import GoogleReviews from "../components/GoogleReviews.astro";
 import GoogleMarks from "../components/GoogleMarks.astro";
+import { googleReviews } from "../data/reviews";
 import lepageLogo from "../assets/logos/lepage.png";
 import euroLogo from "../assets/logos/eurovinyl.png";
 import vinylbiltLogo from "../assets/logos/vinylbilt.svg";
@@ -96,8 +97,8 @@ const gallery = [
           </div>
         </div>
         <p class="tag tag--reviews glass glass--strong">
-          <span class="tag__row"><GoogleMarks mark="google" /><GoogleMarks mark="stars" rating={5} /></span>
-          5-star reviews on Google
+          <span class="tag__row"><GoogleMarks mark="google" /><strong class="tag__score tabular">{googleReviews.rating.toFixed(1)}</strong><GoogleMarks mark="stars" rating={googleReviews.rating} /></span>
+          Rated {googleReviews.rating.toFixed(1)} out of 5 on Google
         </p>
         <p class="tag tag--since glass glass--strong">
           Serving Kingston since <strong class="tabular">{site.founded}</strong>
@@ -358,6 +359,7 @@ const gallery = [
   .tag strong { display: block; font-size: 1.5rem; font-weight: 680; letter-spacing: -0.02em; color: var(--green-800); }
   .tag--reviews { left: -2.5rem; bottom: 3.5rem; }
   .tag__row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; }
+  .tag .tag__score { display: inline; font-size: 1.125rem; letter-spacing: 0; color: var(--green-900); }
   .tag--since { right: -1.75rem; top: 32%; text-align: center; }
 
 

@@ -2,7 +2,8 @@
 // Google "G" mark and star rows for reviews.
 interface Props { mark: "google" | "stars"; rating?: number; class?: string }
 const { mark, rating = 5, class: className } = Astro.props;
-const full = Math.round(rating);
+const pct = Math.max(0, Math.min(100, (rating / 5) * 100));
+const star = "M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.8L12 17.3 5.8 20.2l1.6-6.8L2.2 8.9l6.9-.6L12 2z";
 ---
 {mark === "google" && (
   <svg class={className} viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
@@ -13,15 +14,16 @@ const full = Math.round(rating);
   </svg>
 )}
 {mark === "stars" && (
-  <span class:list={["stars", className]} role="img" aria-label={`${rating} out of 5 stars`}>
-    {[1, 2, 3, 4, 5].map((n) => (
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill={n <= full ? "#FBBC05" : "#dcdce6"}>
-        <path d="M12 2l2.9 6.3 6.9.6-5.2 4.5 1.6 6.8L12 17.3 5.8 20.2l1.6-6.8L2.2 8.9l6.9-.6L12 2z" />
-      </svg>
-    ))}
+  <span class:list={["stars", className]} role="img" aria-label={`Rated ${rating} out of 5`}>
+    <span class="row">{[1, 2, 3, 4, 5].map(() => <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="#b9c7cf"><path d={star} /></svg>)}</span>
+    <span class="row row--fill" style={`width:${pct}%`}>{[1, 2, 3, 4, 5].map(() => <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="#FBBC05"><path d={star} /></svg>)}</span>
   </span>
 )}
 
 <style>
-  .stars { display: inline-flex; gap: 2px; }
+  /* Fills to the exact rating, e.g. 4.7 shows four and most of a fifth star. */
+  .stars { position: relative; display: inline-flex; }
+  .row { display: flex; gap: 2px; }
+  .row--fill { position: absolute; inset: 0 auto 0 0; overflow: hidden; }
+  .row :global(svg) { flex: none; }
 </style>
