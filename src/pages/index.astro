@@ -82,7 +82,7 @@ const gallery = [
         <p class="hero__sub">A different renovation experience.</p>
         <p class="hero__proof">
           <span class="hero__proof-item"><GoogleMarks mark="google" /><strong class="tabular">{googleReviews.rating.toFixed(1)}</strong><GoogleMarks mark="stars" rating={googleReviews.rating} /><span class="visually-hidden">on Google</span></span>
-          <span class="hero__proof-item">Serving Kingston since <strong class="tabular">{site.founded}</strong></span>
+          <span>Serving Kingston since <strong class="tabular">{site.founded}</strong></span>
         </p>
         <p class="lede hero__lede">Right from the start you will notice that dealing with Aaben Windows and Doors is unlike many other home renovation experiences. We are one of Kingston’s leading retailers and installers of the finest windows and doors available in North America.</p>
         <div class="hero__form">
@@ -519,6 +519,7 @@ const gallery = [
     .hero__inner, .warranty__inner, .area__inner, .split-head { grid-template-columns: 1fr; gap: var(--space-6); }
     .hero__inner { min-height: 0; }
     .hero__window { width: min(100%, 24rem); margin-block: var(--space-4) var(--space-6); }
+    .tag { display: none; }
     .hero__proof {
       display: flex;
       flex-wrap: wrap;
