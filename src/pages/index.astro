@@ -12,7 +12,7 @@ import lepageLogo from "../assets/logos/lepage.png";
 import euroLogo from "../assets/logos/eurovinyl.png";
 import vinylbiltLogo from "../assets/logos/vinylbilt.svg";
 import standardLogo from "../assets/logos/standard-doors.png";
-import entryguardLogo from "../assets/logos/entryguard.svg";
+import entryguardLogo from "../assets/logos/entryguard.png";
 import veluxLogo from "../assets/logos/velux.svg";
 import Icon from "../components/Icon.astro";
 import { site } from "../data/site";
@@ -46,12 +46,12 @@ const slides = [
 ];
 
 const makers = [
-  { src: lepageLogo, alt: "Lepage Millwork", href: "https://www.lepagemillwork.com/en-ca/", h: 34 },
-  { src: euroLogo, alt: "Rehau by Euro Vinyl", href: "https://evw.ca/", h: 48 },
-  { src: vinylbiltLogo, alt: "Vinylbilt", href: "https://www.vinylbilt.com/", h: 34 },
-  { src: standardLogo, alt: "Standard Doors", href: "https://www.standarddoors.com/", h: 30 },
-  { src: entryguardLogo, alt: "Entryguard Doors", href: "https://entryguarddoors.com/", h: 34 },
-  { src: veluxLogo, alt: "VELUX", href: "https://velux.ca", h: 26 },
+  { src: lepageLogo, alt: "Lepage Millwork", href: "https://www.lepagemillwork.com/en-ca/", h: 30 },
+  { src: euroLogo, alt: "Rehau by Euro Vinyl", href: "https://evw.ca/", h: 50 },
+  { src: vinylbiltLogo, alt: "Vinylbilt", href: "https://www.vinylbilt.com/", h: 30 },
+  { src: standardLogo, alt: "Standard Doors", href: "https://www.standarddoors.com/", h: 26 },
+  { src: entryguardLogo, alt: "Entryguard Doors", href: "https://entryguarddoors.com/", h: 32 },
+  { src: veluxLogo, alt: "VELUX", href: "https://velux.ca", h: 24 },
 ];
 const reasons = [
   { title: `Serving Kingston since ${site.founded}`, text: "A 100% Canadian, family-owned company with over 45 years in the Kingston area." },
@@ -80,6 +80,10 @@ const gallery = [
       <div class="hero__panel glass glass--liquid">
         <h1 id="hero-title">Windows &amp; Doors in Kingston</h1>
         <p class="hero__sub">A different renovation experience.</p>
+        <p class="hero__proof">
+          <span class="hero__proof-item"><GoogleMarks mark="google" /><strong class="tabular">{googleReviews.rating.toFixed(1)}</strong><GoogleMarks mark="stars" rating={googleReviews.rating} /><span class="visually-hidden">on Google</span></span>
+          <span class="hero__proof-item">Serving Kingston since <strong class="tabular">{site.founded}</strong></span>
+        </p>
         <p class="lede hero__lede">Right from the start you will notice that dealing with Aaben Windows and Doors is unlike many other home renovation experiences. We are one of Kingston’s leading retailers and installers of the finest windows and doors available in North America.</p>
         <div class="hero__form">
           <LeadForm variant="compact" id="hero-lead" submitLabel="Book my free estimate" />
@@ -153,7 +157,7 @@ const gallery = [
         <p class="makers__label">Windows and doors from</p>
         <ul>
           {makers.map((m) => (
-            <li><a href={m.href} rel="noopener" target="_blank"><Image src={m.src} alt={m.alt} height={m.h} densities={[1, 2]} /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li style={`--h:${m.h}px`}><a href={m.href} rel="noopener" target="_blank"><Image src={m.src} alt={m.alt} height={m.h} densities={[1, 2]} /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
           ))}
         </ul>
       </div>
@@ -206,7 +210,7 @@ const gallery = [
         <h2 id="process-title">How it works.</h2>
         <ol class="process__steps">
           <li>
-            <h3>Free in-home consultation</h3>
+            <h3>Free in‑home consultation</h3>
             <p>An Aaben expert visits, listens to your ideas, suggests options and takes measurements, at no charge.</p>
           </li>
           <li>
@@ -313,6 +317,10 @@ const gallery = [
     letter-spacing: -0.015em;
     color: var(--green-700);
   }
+  .hero__sub { line-height: 1.2; }
+  .hero__proof { display: none; }
+  .hero__proof-item { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .hero__proof-item strong { color: var(--green-900); }
   .hero__lede { margin-top: var(--space-4); max-width: 46ch; }
   .hero__form { margin-top: var(--space-6); }
 
@@ -373,12 +381,22 @@ const gallery = [
   .legacy__card p { margin: var(--space-3) 0 var(--space-4); color: var(--ink-soft); }
 
   /* ---------- Manufacturers ---------- */
-  .makers { margin-top: var(--space-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); }
-  .makers__label { font-size: var(--step--1); font-weight: 650; color: var(--green-950); }
-  .makers ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-6); flex: 1; justify-content: space-between; }
-  .makers a { display: grid; place-items: center; height: 4rem; padding: 0.5rem 1rem; border-radius: 12px; background: rgb(255 255 255 / 0.85); box-shadow: inset 0 1px 0 #fff, 0 6px 16px -10px rgb(13 42 29 / 0.35); transition: transform 0.3s var(--ease-out); }
+  .makers { margin-top: var(--space-6); text-align: center; }
+  .makers__label { font-size: var(--step--1); font-weight: 650; color: var(--green-950); margin-bottom: var(--space-4); }
+  .makers ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+  .makers a {
+    display: grid;
+    place-items: center;
+    height: 4.5rem;
+    min-width: 9rem;
+    padding: 0 1.25rem;
+    border-radius: 16px;
+    background: rgb(255 255 255 / 0.9);
+    box-shadow: inset 0 1px 0 #fff, 0 6px 16px -10px rgb(13 42 29 / 0.35);
+    transition: transform 0.3s var(--ease-out);
+  }
   .makers a:hover { transform: translateY(-2px); }
-  .makers :global(img) { width: auto; height: auto; max-height: 48px; }
+  .makers :global(img) { display: block; height: var(--h); width: auto; max-width: 9.5rem; object-fit: contain; }
 
   /* ---------- Why Aaben ---------- */
   .why__panel { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
@@ -501,6 +519,15 @@ const gallery = [
     .hero__inner, .warranty__inner, .area__inner, .split-head { grid-template-columns: 1fr; gap: var(--space-6); }
     .hero__inner { min-height: 0; }
     .hero__window { width: min(100%, 24rem); margin-block: var(--space-4) var(--space-6); }
+    .hero__proof {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2) var(--space-5);
+      margin-top: var(--space-4);
+      font-size: var(--step--1);
+      font-weight: 600;
+      color: var(--green-950);
+    }
     .tag--reviews { left: -0.75rem; }
     .tag--since { right: -0.75rem; }
     .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10rem; gap: var(--space-3); }
@@ -511,7 +538,6 @@ const gallery = [
     .why__list { grid-template-columns: 1fr; }
     .why__list div:nth-child(n) { border-left: 0; border-top: 1px solid rgb(29 79 55 / 0.12); }
     .why__list div:first-child { border-top: 0; }
-    .makers ul { justify-content: center; }
     .hero__panel h1 { font-size: 2.25rem; }
     .hero__lede { font-size: 1.0625rem; margin-top: var(--space-4); }
     .hero__form { margin-top: var(--space-5); }

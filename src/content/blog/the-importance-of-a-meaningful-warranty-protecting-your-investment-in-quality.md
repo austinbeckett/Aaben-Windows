@@ -8,7 +8,7 @@ image: "./images/The-Importance-of-a-Meaningful-Warranty-blog-photo.webp"
 
 New windows and doors are a large purchase, and the warranty decides what happens if something goes wrong after the installers leave. A company that offers a long, written warranty on its own work is telling you it expects that work to last.
 
-### What Aaben's warranty covers
+## What Aaben's warranty covers
 
 Every window, door and skylight comes with its manufacturer's product warranty. On top of that, Aaben warrants its installation work.
 
@@ -16,7 +16,7 @@ If there's a defect in the installation, whether in materials or workmanship, we
 
 For a product's own warranty, follow the manufacturer links on any of our product pages, or ask an Aaben representative.
 
-### Why it matters
+## Why it matters
 
 A written installation warranty protects you from paying for someone else's mistake. If a seal fails or a door binds because of how it was installed, you call us and we fix it at no charge. Our after-sales service department handles warranty calls, so you deal with people who know your project.
 

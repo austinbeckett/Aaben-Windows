@@ -36,7 +36,7 @@ const photos = await Promise.all(
 
   <dialog class="viewer" aria-label="Photo viewer" data-viewer>
     <figure class="viewer__fig glass glass--strong">
-      <img class="viewer__img" alt="" data-viewer-img />
+      <img class="viewer__img" src={photos[0]!.large} alt={photos[0]!.alt} data-viewer-img />
       <figcaption data-viewer-cap></figcaption>
     </figure>
     <button class="viewer__btn viewer__close" type="button" data-viewer-close><Icon name="close" /><span class="visually-hidden">Close</span></button>

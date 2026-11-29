@@ -49,7 +49,8 @@
     inset 0 0 0 1px rgb(255 255 255 / 0.4),
     0 2px 4px rgb(13 42 29 / 0.06),
     0 32px 64px -24px rgb(13 42 29 / 0.4);
-  --gold-rim: linear-gradient(135deg, var(--gold-400), rgb(255 255 255 / 0.9) 30%, rgb(255 255 255 / 0.4) 55%, var(--gold-500) 100%);
+  /* Gold-dominant hairline with one white specular glint. */
+  --gold-rim: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-500) 22%, #f4ecd2 38%, var(--gold-400) 50%, var(--gold-600) 78%, var(--gold-500) 100%);
 
   --font: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
 
@@ -198,7 +199,7 @@ svg { display: block; }
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 1.25px;
+  padding: 1.75px;
   background: var(--gold-rim);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;

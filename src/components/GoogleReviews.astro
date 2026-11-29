@@ -26,21 +26,23 @@ const tint = (name: string) => colors[[...name].reduce((a, c) => a + c.charCodeA
   <div class="wrap">
     <div class="greviews__head">
       <div>
+        <h2 id={`${id}-title`}>{heading}</h2>
+        <p class="lede">{intro}</p>
+      </div>
+      <div class="greviews__side">
         <p class="greviews__brand">
           <Image src={googleLogo} alt="Google" width={92} class="greviews__logo" />
           <span>Reviews</span>
           <span class="greviews__rating"><strong class="tabular">{googleReviews.rating.toFixed(1)}</strong><GoogleMarks mark="stars" rating={googleReviews.rating} /></span>
         </p>
-        <h2 id={`${id}-title`}>{heading}</h2>
-        <p class="lede">{intro}</p>
-      </div>
-      <div class="greviews__actions">
+        <div class="greviews__actions">
         <a class="btn" href={googleReviews.leaveReviewUrl} rel="noopener" target="_blank">
           <span class="g-chip"><GoogleMarks mark="google" /></span>Leave us a review<span class="visually-hidden"> on Google (opens in a new tab)</span>
         </a>
         <a class="btn btn--glass" href={googleReviews.readUrl} rel="noopener" target="_blank">
           Read all reviews on Google <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span>
         </a>
+        </div>
       </div>
     </div>
 
@@ -104,7 +106,9 @@ const tint = (name: string) => colors[[...name].reduce((a, c) => a + c.charCodeA
 
 <style>
   .greviews__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-5) var(--space-7); margin-bottom: var(--space-6); }
-  .greviews__brand { display: inline-flex; align-items: center; gap: 0.6rem; margin-bottom: var(--space-4); font-size: 1.375rem; font-weight: 500; color: #5f6368; letter-spacing: -0.01em; }
+  .greviews { overflow-x: clip; }
+  .greviews__side { display: grid; gap: var(--space-4); justify-items: end; }
+  .greviews__brand { display: inline-flex; align-items: center; gap: 0.6rem; margin: 0; font-size: 1.375rem; font-weight: 500; color: var(--ink-soft); letter-spacing: -0.01em; }
   .greviews__brand :global(.greviews__logo) { width: 92px; height: auto; }
   .greviews__rating { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: 0.5rem; padding-left: 0.85rem; border-left: 1px solid rgb(29 79 55 / 0.2); }
   .greviews__rating strong { font-size: 1.375rem; font-weight: 700; color: var(--green-900); }
@@ -113,14 +117,17 @@ const tint = (name: string) => colors[[...name].reduce((a, c) => a + c.charCodeA
   .g-chip { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #fff; }
   .g-chip :global(svg) { width: 1rem; height: 1rem; }
 
-  .greviews__viewport { position: relative; }
+  /* The track bleeds to the viewport edge so cards scroll off-screen instead of
+     being cut at the gutter; scroll-padding keeps the first card aligned. */
+  .greviews__viewport { --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); position: relative; margin-inline: calc(50% - 50vw); }
   .greviews__track {
     list-style: none;
     margin: 0;
-    padding: 6px 4px var(--space-5);
+    padding: 16px var(--edge) 36px;
+    scroll-padding-inline: var(--edge);
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: minmax(18rem, calc((100% - 2 * 20px) / 3));
+    grid-auto-columns: 22rem;
     gap: 20px;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
@@ -142,7 +149,7 @@ const tint = (name: string) => colors[[...name].reduce((a, c) => a + c.charCodeA
   .card__name { display: block; font-weight: 650; color: var(--green-900); }
   .card__date { display: block; font-size: var(--step--1); color: var(--ink-soft); }
 
-  .greviews__nav { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-2); }
+  .greviews__nav { display: flex; justify-content: flex-end; gap: var(--space-2); margin: 0 var(--edge); }
   .navbtn { display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.85); box-shadow: var(--glass-shadow); color: var(--green-900); cursor: pointer; transition: background-color 0.2s, opacity 0.2s; }
   .navbtn:hover { background: #fff; }
   .navbtn:disabled { opacity: 0.4; cursor: default; }
@@ -150,6 +157,7 @@ const tint = (name: string) => colors[[...name].reduce((a, c) => a + c.charCodeA
   .flip { display: flex; transform: scaleX(-1); }
 
   @media (max-width: 60rem) {
-    .greviews__track { grid-auto-columns: minmax(16rem, 85%); }
+    .greviews__track { grid-auto-columns: min(20rem, 82vw); }
+    .greviews__side { justify-items: start; }
   }
 </style>
