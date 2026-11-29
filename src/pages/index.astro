@@ -13,7 +13,7 @@ import heroLake from "../assets/scraped/aaben-windows-doors-3-scaled.jpg";
 import heroLakeWindow from "../assets/scraped/aaben-windows-doors-portfoilio_7.jpg";
 import heroStone from "../assets/scraped/aaben-windows-doors-portfoilio_34.jpg";
 import heroHouse from "../assets/scraped/aaben-windows-doors-portfoilio_9.jpg";
-import crewTruck from "../assets/scraped/aaben-windows-doors-portfoilio_2.jpg";
+import crewTruck from "../assets/scraped/aaben-windows-doors-4-scaled.jpg";
 import g1 from "../assets/scraped/aaben-windows-doors-portfoilio_41.jpg";
 import g2 from "../assets/scraped/aaben-windows-doors-portfoilio_17.jpg";
 import g3 from "../assets/scraped/aaben-windows-doors-portfoilio_33.jpg";
@@ -118,7 +118,7 @@ const formatDate = (iso?: string) =>
       </div>
       <figure class="diff__photo">
         <div class="frame glass glass--clear">
-          <Image src={crewTruck} alt="An Aaben truck parked at a home with newly installed windows" widths={[480, 800, 1200]} sizes="(max-width: 56rem) 88vw, 40vw" />
+          <Image src={crewTruck} alt="An Aaben truck, with the Aaben logo and phone number on its side, parked at a home with a new sunroom of windows" widths={[600, 900, 1300, 1800]} sizes="(max-width: 60rem) 88vw, 46vw" />
         </div>
         <figcaption>An Aaben truck on the job. Every installer on site works for us.</figcaption>
       </figure>
@@ -385,7 +385,7 @@ const formatDate = (iso?: string) =>
   /* ---------- Difference ---------- */
   .diff__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     gap: var(--space-7);
     align-items: center;
   }
@@ -404,7 +404,8 @@ const formatDate = (iso?: string) =>
   .diff__note { margin-block: var(--space-4) var(--space-5); font-size: var(--step--1); color: var(--ink-soft); }
   .diff__photo { margin: 0; }
   .frame { --pad: 12px; padding: var(--pad); border-radius: var(--radius-lg); }
-  .frame :global(img) { width: 100%; height: auto; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
+  /* Shown uncropped: the truck, logo and phone number sit at the right edge. */
+  .frame :global(img) { width: 100%; height: auto; border-radius: calc(var(--radius-lg) - var(--pad)); }
   .diff__photo figcaption { margin-top: var(--space-4); font-size: var(--step--1); color: var(--green-950); font-weight: 500; }
 
   /* ---------- Warranty ---------- */

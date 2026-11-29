@@ -67,7 +67,7 @@ const aaben = [
   <section class="section photo-sec">
     <div class="wrap">
       <figure class="photo glass glass--clear">
-        <Image src={truck} alt="An Aaben cube van parked beside a home with a new sunroom of windows" widths={[600, 1000, 1600]} sizes="(max-width: 82rem) 92vw, 80rem" />
+        <Image src={truck} alt="An Aaben truck, with the Aaben logo and phone number on its side, parked beside a home with a new sunroom of windows" widths={[600, 1000, 1600]} sizes="(max-width: 82rem) 92vw, 80rem" />
         <figcaption>Our own trucks, our own crews.</figcaption>
       </figure>
     </div>
@@ -97,10 +97,9 @@ const aaben = [
   .footnote { margin-top: var(--space-5); font-size: var(--step--1); color: var(--green-950); }
   .photo-sec { padding-top: 0; }
   .photo { --pad: 12px; margin: 0; padding: var(--pad); }
-  .photo :global(img) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
+  .photo :global(img) { width: 100%; height: auto; border-radius: calc(var(--radius-lg) - var(--pad)); }
   .photo figcaption { padding: var(--space-4) var(--space-3) var(--space-2); font-weight: 600; color: var(--green-900); }
   @media (max-width: 56rem) {
     .sides { grid-template-columns: 1fr; }
-    .photo :global(img) { aspect-ratio: 4 / 3; }
   }
 </style>
