@@ -1,93 +1,83 @@
 ---
-// Elevation drawings of each window and door style, using the trade's own
-// notation: dashed swing lines point to the hinge side, arrows show sliding.
-// The lines redraw when the parent link is hovered or focused.
+// Each window and door style drawn partly open, seen from inside the house:
+// the frame, the sky outside showing through the gap, and the sash or door
+// in its open position (swung, slid or tilted). Sashes that open outward
+// look smaller (they move away); ones that open inward look larger.
 import type { Diagram } from "../data/products";
 
 interface Props { type: Diagram; class?: string }
 const { type, class: className } = Astro.props;
 
 type R = [number, number, number, number];
-type Shape = { frame: R; sashes: R[]; marks: string; details?: string };
+type Pane = { pts?: string; rect?: R; glass?: boolean };
+type Shape = { frame: R; opening: R; panes: Pane[]; handle?: [number, number]; glint?: boolean; door?: boolean };
 
 const W: R = [10, 10, 80, 120]; // window frame
+const WO: R = [17, 17, 66, 106]; // window opening
 const D: R = [22, 4, 56, 132]; // single door frame
+const DO: R = [28, 10, 44, 128]; // single door opening
 const DD: R = [8, 4, 84, 132]; // double door frame
+const DDO: R = [14, 10, 72, 128]; // double door opening
 
 const shapes: Record<Diagram, Shape> = {
-  awning: { frame: W, sashes: [[17, 17, 66, 106]], marks: "M17 123 L50 17 L83 123" },
-  casement: { frame: W, sashes: [[17, 17, 66, 106]], marks: "M83 17 L17 70 L83 123" },
-  hung: {
-    frame: W, sashes: [[17, 17, 66, 52], [17, 71, 66, 52]],
-    marks: "M50 112 V84 M44 90 L50 84 L56 90 M50 28 V56 M44 50 L50 56 L56 50",
-  },
-  slider: {
-    frame: W, sashes: [[17, 17, 32, 106], [51, 17, 32, 106]],
-    marks: "M24 70 H43 M37 64 L43 70 L37 76",
-  },
-  fixed: { frame: W, sashes: [[17, 17, 66, 106]], marks: "M28 48 L46 30 M28 64 L62 30" },
-  "tilt-turn": { frame: W, sashes: [[17, 17, 66, 106]], marks: "M83 17 L17 70 L83 123 M17 17 L50 123 L83 17" },
-  "french-casement": {
-    frame: W, sashes: [[17, 17, 32, 106], [51, 17, 32, 106]],
-    marks: "M49 17 L17 70 L49 123 M51 17 L83 70 L51 123",
-  },
-  "entry-door": {
-    frame: D, sashes: [[34, 16, 32, 30]],
-    marks: "M72 10 L28 72 L72 134",
-    details: "M28 10 H72 V134 M62 78 h4",
-  },
-  "sliding-door": {
-    frame: DD, sashes: [[14, 10, 35, 120], [51, 10, 35, 120]],
-    marks: "M22 72 H42 M36 66 L42 72 L36 78",
-  },
-  "french-door": {
-    frame: DD, sashes: [[14, 10, 35, 120], [51, 10, 35, 120]],
-    marks: "M49 10 L14 70 L49 130 M51 10 L86 70 L51 130",
-  },
-  "tilt-turn-door": {
-    frame: D, sashes: [[28, 10, 44, 120]],
-    marks: "M72 10 L28 70 L72 130 M28 10 L50 130 L72 10",
-  },
-  "nhp-door": {
-    frame: D, sashes: [[36, 18, 8, 96]],
-    marks: "M72 10 L28 72 L72 134",
-    details: "M28 10 H72 V134 M60 50 V92",
-  },
+  // hinged at the top, bottom pushed outward
+  awning: { frame: W, opening: WO, panes: [{ pts: "17,17 83,17 77,96 23,96" }], handle: [50, 92] },
+  // hinged at the left, swung outward
+  casement: { frame: W, opening: WO, panes: [{ pts: "17,17 61,28 61,112 17,123" }], handle: [57, 70] },
+  // lower sash raised in front of the upper one
+  hung: { frame: W, opening: WO, panes: [{ rect: [17, 17, 66, 53] }, { rect: [17, 44, 66, 52] }], handle: [50, 94] },
+  // left sash slid to the right, in front of the right sash
+  slider: { frame: W, opening: WO, panes: [{ rect: [50, 17, 33, 106] }, { rect: [38, 17, 33, 106] }], handle: [41, 70] },
+  // fixed glass, closed
+  fixed: { frame: W, opening: WO, panes: [{ rect: [17, 17, 66, 106] }], glint: true },
+  // tilted in at the top, toward the room
+  "tilt-turn": { frame: W, opening: WO, panes: [{ pts: "11,34 89,34 83,123 17,123" }], handle: [50, 40] },
+  // two sashes swung into the room from the middle
+  "french-casement": { frame: W, opening: WO, panes: [{ pts: "17,17 38,9 38,131 17,123" }, { pts: "83,17 62,9 62,131 83,123" }] },
+  // door swung into the home on its left hinges
+  "entry-door": { door: true, frame: D, opening: DO, panes: [{ pts: "28,10 58,1 58,139 28,138" }, { pts: "34,18 52,13 52,47 34,50", glass: true }], handle: [54, 78] },
+  // left panel slid across in front of the right panel
+  "sliding-door": { door: true, frame: DD, opening: DDO, panes: [{ rect: [50, 10, 36, 128] }, { rect: [36, 10, 36, 128] }], handle: [39, 76] },
+  // two doors swung into the room from the middle
+  "french-door": { door: true, frame: DD, opening: DDO, panes: [{ pts: "14,10 36,3 36,137 14,138" }, { pts: "86,10 64,3 64,137 86,138" }] },
+  // tilted in at the top
+  "tilt-turn-door": { door: true, frame: D, opening: DO, panes: [{ pts: "23,30 77,30 72,138 28,138" }], handle: [50, 36] },
+  // insulated steel door swung in, with a tall glass light
+  "nhp-door": { door: true, frame: D, opening: DO, panes: [{ pts: "28,10 58,1 58,139 28,138" }, { pts: "35,20 40,19 40,118 35,119", glass: true }], handle: [54, 78] },
 };
 
 const s = shapes[type];
 const [fx, fy, fw, fh] = s.frame;
+const [ox, oy, ow, oh] = s.opening;
+const solidDoor = s.door && (type === "entry-door" || type === "nhp-door");
 ---
 <svg class:list={["style-drawing", className]} viewBox="0 0 100 140" aria-hidden="true">
   <rect class="sd-frame" x={fx} y={fy} width={fw} height={fh} rx="1.5" />
-  {s.sashes.map(([x, y, w, h]) => <rect class="sd-sash" x={x} y={y} width={w} height={h} rx="1" />)}
-  {s.details && <path class="sd-detail" d={s.details} />}
-  <path class="sd-mark" d={s.marks} pathLength="100" />
+  <rect class="sd-outside" x={ox} y={oy} width={ow} height={oh} />
+  {s.panes.map((p, i) => {
+    const cls = solidDoor && i === 0 ? "sd-slab" : p.glass ? "sd-light" : "sd-sash";
+    return p.rect
+      ? <rect class={cls} x={p.rect[0]} y={p.rect[1]} width={p.rect[2]} height={p.rect[3]} />
+      : <polygon class={cls} points={p.pts} />;
+  })}
+  {s.glint && <path class="sd-glint" d="M30 50 L48 32 M30 68 L64 34" />}
+  {s.handle && <circle class="sd-handle" cx={s.handle[0]} cy={s.handle[1]} r="2" />}
 </svg>
 
 <style>
   .style-drawing { width: 100%; height: auto; overflow: visible; }
   .sd-frame { fill: var(--white); stroke: var(--green-800); stroke-width: 2.25; }
-  .sd-sash { fill: var(--sky-100); stroke: var(--green-800); stroke-width: 1.25; transition: fill 0.4s var(--ease-out); }
-  .sd-detail { fill: none; stroke: var(--green-800); stroke-width: 1.25; stroke-linecap: round; }
-  .sd-mark {
-    fill: none;
-    stroke: var(--gold-500);
-    stroke-width: 1.25;
-    stroke-linecap: round;
+  .sd-outside { fill: var(--sky-400); transition: fill 0.4s var(--ease-out); }
+  .sd-sash {
+    fill: #eaf7fd;
+    stroke: var(--green-800);
+    stroke-width: 1.75;
     stroke-linejoin: round;
-    stroke-dasharray: 4 3;
-    transition: stroke 0.3s;
   }
-  :global(.style-link:hover) .sd-sash,
-  :global(.style-link:focus-visible) .sd-sash { fill: var(--sky-200); }
-  :global(.style-link:hover) .sd-mark,
-  :global(.style-link:focus-visible) .sd-mark {
-    stroke: var(--green-700);
-    animation: sd-draw 0.9s var(--ease-out) both;
-  }
-  @keyframes sd-draw {
-    from { stroke-dasharray: 0 100; }
-    to { stroke-dasharray: 100 0; }
-  }
+  .sd-slab { fill: var(--white); stroke: var(--green-800); stroke-width: 1.75; stroke-linejoin: round; }
+  .sd-light { fill: var(--sky-200); stroke: var(--green-800); stroke-width: 1.25; }
+  .sd-glint { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0.9; }
+  .sd-handle { fill: var(--green-800); }
+  :global(.style-link:hover) .sd-outside,
+  :global(.style-link:focus-visible) .sd-outside { fill: var(--sky-500); }
 </style>

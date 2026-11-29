@@ -15,18 +15,18 @@ const family = isWindow ? windows : doors;
 const categoryLabel = isWindow ? "Windows" : "Doors";
 
 const howItOpens: Record<string, string> = {
-  awning: "Hinged at the top. The dashed lines meet at the hinge.",
-  casement: "Hinged at the side. The dashed lines point to the hinge.",
-  hung: "The arrows show each sash sliding up and down.",
-  slider: "The arrow shows the sash gliding sideways.",
-  fixed: "Fixed glass that doesn't open, for the most light and view.",
-  "tilt-turn": "Two sets of lines: it tilts in from the bottom hinge or swings in from the side.",
-  "french-casement": "Two sashes, each hinged on its outer side.",
-  "entry-door": "Hinged at the side. The dashed lines point to the hinge.",
-  "sliding-door": "The arrow shows the panel sliding across.",
-  "french-door": "Two leaves, each hinged on its outer side.",
-  "tilt-turn-door": "Tilts in from the bottom or swings in from the side, from one handle.",
-  "nhp-door": "A hinged steel door system built for high energy performance.",
+  awning: "Hinged at the top. The bottom swings outward.",
+  casement: "Hinged at the side. It cranks outward like a door.",
+  hung: "The bottom sash slides up. On a double-hung window the top sash slides down too.",
+  slider: "One sash slides sideways past the other.",
+  fixed: "Fixed glass. It doesn't open.",
+  "tilt-turn": "Tilts in at the top for air, or swings in from the side like a door.",
+  "french-casement": "Two sashes swing into the room from the middle.",
+  "entry-door": "Hinged at the side, swinging into your home.",
+  "sliding-door": "One panel slides across in front of the other.",
+  "french-door": "Two doors swing open from the middle.",
+  "tilt-turn-door": "Tilts in at the top for air, or swings in from the side.",
+  "nhp-door": "A hinged steel door that swings into your home.",
 };
 ---
 <Base title={product.seoTitle} description={product.seoDescription} image={product.image}>
