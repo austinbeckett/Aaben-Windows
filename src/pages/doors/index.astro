@@ -1,0 +1,81 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import StyleGrid from "../../components/StyleGrid.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Icon from "../../components/Icon.astro";
+import { partners } from "../../data/site";
+import { doors } from "../../data/products";
+import banner from "../../assets/scraped/Aaben-Doors-banner-scaled.jpg";
+import d1 from "../../assets/scraped/aaben-windows-doors-portfoilio_44.jpg";
+import d2 from "../../assets/scraped/aaben-windows-doors-portfoilio_6.jpg";
+import d3 from "../../assets/scraped/aaben-windows-doors-portfoilio_31.jpg";
+
+const makers = [partners.standard, partners.entryguard, partners.eurovinyl, partners.lepage, partners.novatech];
+---
+<Base
+  title="Door Replacement in Kingston | Aaben Windows & Doors"
+  description="Entry, patio, French and high-performance doors in Kingston from Aaben. Built for the climate and installed by our own carpenters."
+>
+  <PageHero
+    title="Doors that make a statement."
+    lede="Entry, patio, French and high-performance doors in a wide selection of styles, shapes and colours, all installed by our own carpenters."
+    image={banner}
+    imageAlt="Arched wooden double entry door with glass panels"
+  />
+
+  <section class="section hub">
+    <div class="wrap">
+      <h2 class="hub__title">Choose a style</h2>
+      <StyleGrid rows={[{ label: "Doors", href: "/doors/", items: doors }]} extras={[{ label: "Design your front door online", href: "/create-your-doors-online/" }]} />
+
+      <div class="hub__split">
+        <div class="hub__panel hub__designer glass glass--strong glass--gold glass--liquid">
+          <h2>See your new front door before you buy it.</h2>
+          <p class="lede">With the online entrance designer you can build a door in a few steps, see it from every angle, and preview it on a photo of your own home.</p>
+          <a class="btn" href="/create-your-doors-online/">Try the door designer <Icon name="arrow" /></a>
+        </div>
+        <div class="hub__panel glass glass--clear">
+          <h2>Our door manufacturers</h2>
+          <ul class="makers">
+            {makers.map((m) => (
+              <li><a href={m.url} rel="noopener" target="_blank">{m.name}<Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <ul class="hub__photos">
+        <li class="glass glass--clear"><Image src={d1} alt="Navy blue entry door with sidelights" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
+        <li class="glass glass--clear"><Image src={d2} alt="Bright yellow front door on a log home" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
+        <li class="glass glass--clear"><Image src={d3} alt="Red entry door with decorative glass in a brick porch" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand concern="Doors" />
+</Base>
+
+<style>
+  .hub { padding-top: var(--space-6); }
+  .hub__title { font-size: var(--step-2); margin-bottom: var(--space-5); }
+  .hub__split { margin-top: var(--space-7); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-5); }
+  .hub__panel { padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
+  .hub__panel h2 { font-size: var(--step-2); margin-bottom: var(--space-5); }
+  .hub__designer .lede { margin-bottom: var(--space-6); }
+  .makers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .makers a { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm); background: rgb(255 255 255 / 0.65); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.1); font-weight: 650; text-decoration: none; }
+  .makers a:hover { background: #fff; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--gold-400); }
+  .makers :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--green-700); }
+  .hub__photos { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .hub__photos li { padding: 8px; border-radius: 22px; }
+  .hub__photos :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 15px; }
+  @media (max-width: 60rem) {
+    .hub__split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 40rem) {
+    .hub__photos { grid-template-columns: 1fr 1fr; }
+    .hub__photos li:last-child { display: none; }
+  }
+</style>

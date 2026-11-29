@@ -1,0 +1,135 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import banner from "../assets/scraped/aaben-windows-doors-1-scaled.jpg";
+import p1 from "../assets/scraped/aaben-windows-doors-2-scaled.jpg";
+import p2 from "../assets/scraped/aaben-windows-doors-portfoilio_35.jpg";
+import p3 from "../assets/scraped/aaben-windows-doors-portfoilio_25.jpg";
+
+const reasons = [
+  { title: "Non-commissioned sales staff", text: "Our team helps you find the right solution, with options that work across a range of budgets." },
+  { title: "A team approach", text: "Everyone on our team can answer your questions at any stage of the project, not just your salesperson." },
+  { title: "Solutions for most budgets", text: "Whether it's a renovation or a new build, everyone gets the same installation and customer service." },
+  { title: "Full-time carpenters", text: "Our installers are long-time employees whose expertise is matched only by their attention to detail." },
+  { title: "Premium products", text: "We deal only with the finest manufacturers, and we stand behind every product we offer." },
+  { title: "The finishing touches", text: "Our installers clean up carefully, so all you have to do is enjoy your new windows or doors." },
+];
+---
+<Base
+  title="About Aaben Windows & Doors | Quality & Service Since 1980"
+  description="Since 1980, Aaben Windows and Doors has been one of Kingston's leading retailers and installers of windows and doors. Our story and service area."
+>
+  <PageHero
+    title="About Aaben Windows & Doors."
+    lede="Established in 1980, Aaben is one of Kingston's leading retailers and installers of the finest windows and doors available in North America."
+    crumbs={[{ label: "Why Aaben", href: "/about-aaben/" }]}
+    image={banner}
+    imageAlt="Brick home with new white windows throughout"
+  />
+
+  <section class="section">
+    <div class="wrap story">
+      <div class="story__text glass glass--gold">
+        <h2>Not all windows and doors are created equal.</h2>
+        <div class="prose">
+          <p>Our products come from leading manufacturers including Lepage Millwork, Rehau by Euro Vinyl, Standard Doors, Vinylbilt and Entryguard. Each offers different products, options and solutions, so we can put together the combination best suited to your project and budget.</p>
+          <p>We also bring decades of experience to the design of your new home or the renovation of your existing one. Open your mind and your imagination, and discover why we say <em>“Because You Deserve It.”</em></p>
+        </div>
+        <a class="btn btn--glass" href="/docs/aaben-brochure.pdf" download><Icon name="download" />Download our brochure (PDF)</a>
+      </div>
+      <div class="story__photos">
+        <div class="glass glass--clear ph ph--a"><Image src={p1} alt="New picture window framing a view of the lake" widths={[500, 800]} sizes="(max-width: 60rem) 92vw, 36vw" /></div>
+        <div class="glass glass--clear ph ph--b"><Image src={p2} alt="Two new windows in a stone wall" widths={[400, 700]} sizes="(max-width: 60rem) 46vw, 18vw" /></div>
+        <div class="glass glass--clear ph ph--c"><Image src={p3} alt="Rear of a stone home with new windows" widths={[400, 700]} sizes="(max-width: 60rem) 46vw, 18vw" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reasons-sec" aria-labelledby="reasons-title">
+    <div class="wrap">
+      <h2 id="reasons-title">Why choose Aaben? Because you deserve it.</h2>
+      <dl class="reasons glass glass--strong glass--gold">
+        {reasons.map((r) => (<div><dt><span class="tick"><Icon name="check" /></span>{r.title}</dt><dd>{r.text}</dd></div>))}
+      </dl>
+      <p class="reasons__links">
+        <a class="link-arrow" href="/why-we-never-subcontract/">Why we never subcontract <Icon name="arrow" /></a>
+        <a class="link-arrow" href="/the-aaben-order-experience/">The order experience <Icon name="arrow" /></a>
+        <a class="link-arrow" href="/testimonials/">What our customers say <Icon name="arrow" /></a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section area-sec" aria-labelledby="area-title">
+    <div class="wrap area">
+      <div class="area__text glass glass--gold">
+        <h2 id="area-title">Areas we serve</h2>
+        <p class="lede">You've likely seen one of our vehicles on the road somewhere from Belleville to Brockville and north to Perth.</p>
+        <ul class="towns">{site.serviceArea.towns.map((t) => <li>{t}</li>)}</ul>
+      </div>
+      <div class="area__visit glass glass--strong glass--gold">
+        <h2>Visit our showroom</h2>
+        <p><a href={site.address.mapUrl} rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</a></p>
+        <p><a class="tabular" href={site.phoneHref}>{site.phone}</a></p>
+        <dl>{site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} – {h.close}</dd></div>))}</dl>
+        <p class="area__note">{site.hours[1]!.note}.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; }
+  .story__text { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
+  .story__text h2 { margin-bottom: var(--space-5); }
+  .story__text .prose p { font-size: var(--step-1); }
+  .story__text .btn { margin-top: var(--space-6); }
+  .story__photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: var(--space-4); }
+  .ph { padding: 8px; border-radius: 22px; }
+  .ph :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
+  .ph--a { grid-column: 1 / -1; }
+  .ph--a :global(img) { aspect-ratio: 16 / 9; }
+  .ph--b :global(img), .ph--c :global(img) { aspect-ratio: 4 / 3; }
+
+  .reasons { margin: var(--space-6) 0 0; padding: var(--space-3); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .reasons div { padding: var(--space-5); }
+  .reasons div:nth-child(n + 4) { border-top: 1px solid rgb(173 156 103 / 0.4); }
+  .reasons div:not(:nth-child(3n + 1)) { border-left: 1px solid rgb(173 156 103 / 0.4); }
+  .reasons dt { display: flex; align-items: center; gap: var(--space-3); font-weight: 650; font-size: var(--step-1); color: var(--green-900); }
+  .reasons dd { margin: var(--space-3) 0 0; color: var(--ink-soft); font-size: 1rem; }
+  .tick { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: 0 0 0 1px var(--gold-400); }
+  .tick :global(svg) { width: 1rem; height: 1rem; }
+  .reasons__links { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); }
+
+  .area { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-5); }
+  .area__text, .area__visit { padding: clamp(1.75rem, 1rem + 3vw, 3rem); }
+  .area__text .lede { margin-top: var(--space-4); }
+  .towns { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .towns li { padding: 0.4rem 0.9rem; border-radius: 999px; background: rgb(255 255 255 / 0.7); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(173 156 103 / 0.45); font-size: 1rem; font-weight: 560; color: var(--green-950); }
+  .area__visit h2 { font-size: var(--step-2); margin-bottom: var(--space-4); }
+  .area__visit p + p { margin-top: var(--space-3); }
+  .area__visit dl { margin: var(--space-4) 0 0; display: grid; gap: var(--space-1); }
+  .area__visit dl div { display: grid; grid-template-columns: 10rem 1fr; }
+  .area__visit dt { color: var(--ink-soft); }
+  .area__visit dd { margin: 0; font-weight: 600; color: var(--green-900); }
+  .area__note { font-size: var(--step--1); color: var(--ink-soft); }
+
+  @media (max-width: 60rem) {
+    .story, .area { grid-template-columns: 1fr; }
+    .reasons { grid-template-columns: 1fr 1fr; }
+    .reasons div:nth-child(n) { border-left: 0; border-top: 1px solid rgb(173 156 103 / 0.4); }
+    .reasons div:nth-child(-n + 2) { border-top: 0; }
+    .reasons div:nth-child(even) { border-left: 1px solid rgb(173 156 103 / 0.4); }
+  }
+  @media (max-width: 40rem) {
+    .reasons { grid-template-columns: 1fr; }
+    .reasons div:nth-child(n) { border-left: 0; border-top: 1px solid rgb(173 156 103 / 0.4); }
+    .reasons div:first-child { border-top: 0; }
+    .area__visit dl div { grid-template-columns: 1fr; }
+  }
+</style>

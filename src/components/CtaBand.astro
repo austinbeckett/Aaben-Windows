@@ -1,0 +1,43 @@
+---
+// Closing call to action used at the foot of inner pages.
+import Icon from "./Icon.astro";
+import { site } from "../data/site";
+
+interface Props { title?: string; text?: string; concern?: string }
+const {
+  title = "Ready when you are.",
+  text = "Book a free in-home consultation. We'll listen, measure, and give you a detailed proposal in writing.",
+  concern,
+} = Astro.props;
+const href = concern ? `/free-in-home-estimate/?concern=${encodeURIComponent(concern)}` : "/free-in-home-estimate/";
+---
+<section class="cta section" aria-labelledby="cta-title">
+  <div class="wrap">
+    <div class="cta__panel glass glass--strong glass--gold glass--liquid">
+      <div>
+        <h2 id="cta-title">{title}</h2>
+        <p class="lede">{text}</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn" href={href}>Book a free estimate <Icon name="arrow" /></a>
+        <a class="btn btn--glass tabular" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { padding-bottom: 0; }
+  .cta__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-6);
+    align-items: center;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+  }
+  .cta__panel .lede { margin-top: var(--space-4); }
+  .cta__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  @media (max-width: 52rem) {
+    .cta__panel { grid-template-columns: 1fr; }
+  }
+</style>

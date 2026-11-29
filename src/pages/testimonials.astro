@@ -1,0 +1,65 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import { site } from "../data/site";
+import { reviews } from "../data/reviews";
+
+const formatDate = (iso?: string) =>
+  iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-CA", { month: "long", year: "numeric" }) : undefined;
+const sources = [
+  { label: "Google", href: site.reviewLinks.google },
+  { label: "Houzz", href: site.reviewLinks.houzz },
+  { label: "BBB", href: site.reviewLinks.bbb },
+];
+---
+<Base
+  title="Aaben Windows & Doors Reviews | Kingston Customer Testimonials"
+  description="Read what Kingston-area homeowners say about Aaben Windows & Doors: reviews from Google, Houzz and the BBB, quoted word for word."
+>
+  <PageHero
+    title="What our customers say."
+    lede="Reviews from Google, Houzz and the BBB, quoted word for word. Read them all at the source."
+    crumbs={[{ label: "Why Aaben", href: "/about-aaben/" }]}
+  >
+    <ul class="sources">
+      {sources.map((s) => (
+        <li><a class="btn btn--glass" href={s.href} rel="noopener" target="_blank">{s.label} reviews <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+      ))}
+    </ul>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="wall">
+        {reviews.map((r, i) => (
+          <li class:list={["review glass", i % 5 === 0 ? "glass--strong glass--gold review--big" : "glass--clear"]}>
+            <figure>
+              <blockquote><p>{r.quote}</p></blockquote>
+              <figcaption>
+                <span class="who">{r.author}</span>
+                <span class="src">{r.source} review{r.date && `, ${formatDate(r.date)}`}</span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Join your neighbours." />
+</Base>
+
+<style>
+  .sources { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .wall { list-style: none; margin: 0; padding: 0; columns: 3 20rem; column-gap: var(--space-5); }
+  .review { break-inside: avoid; margin: 0 0 var(--space-5); padding: var(--space-6); }
+  .review figure { margin: 0; }
+  .review blockquote { margin: 0; }
+  .review blockquote p { font-size: 1.0625rem; color: var(--ink); }
+  .review--big blockquote p { font-size: var(--step-1); line-height: 1.5; color: var(--green-900); }
+  .review figcaption { margin-top: var(--space-4); display: grid; font-size: var(--step--1); }
+  .who { font-weight: 650; color: var(--green-900); }
+  .src { color: var(--ink-soft); }
+</style>

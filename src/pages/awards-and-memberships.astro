@@ -1,0 +1,84 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { memberships, site } from "../data/site";
+import bestOf from "../assets/scraped/badges/badge_gold_T2zVht.png";
+import best3 from "../assets/scraped/badges/3-best-rated-2025.png";
+import houzz from "../assets/scraped/badges/IG_Feed_Service.png";
+import trusted from "../assets/scraped/badges/badge5-xl-g.png";
+import energyStar from "../assets/scraped/badges/logos_0008_Layer-2.jpg";
+import chamber from "../assets/scraped/badges/logos_0007_Layer-3.jpg";
+import khba from "../assets/scraped/badges/logos_0006_Layer-4.jpg";
+import wsib from "../assets/scraped/badges/HSEPBadges2026_DIGITAL_270x180_EN_Member_0.png";
+import bbb from "../assets/scraped/badges/BBB_ABSeal_H_7469_CA-4223x1974-baa03ee-scaled.png";
+import financeit from "../assets/scraped/badges/250x250-Payment-plans-available-A.png";
+
+const badges = [
+  { src: bestOf, alt: "Best of Kingston Area 2026, gold", href: "https://bestofkingstonarea.com/listings/home-garden/?cat=all&listings_badges=all&listings_campaign=T2zVht&search_by=aaben" },
+  { src: best3, alt: "Three Best Rated 2025" },
+  { src: houzz, alt: "Houzz service badge", href: "https://www.houzz.com/pro/michaelbraby/aaben-windows-and-doors-ltd" },
+  { src: trusted, alt: "Trusted Pros badge", href: "https://trustedpros.ca/company/aaben-windows-and-doors" },
+  { src: bbb, alt: "BBB accredited business", href: "https://www.bbb.org/ca/on/kingston/profile/window-installation/aaben-windows-and-doors-ltd-0117-3214" },
+  { src: wsib, alt: "WSIB Health and Safety Excellence member 2026", href: "https://www.wsib.ca/en/healthandsafety" },
+  { src: energyStar, alt: "Energy Star retailer", href: "https://natural-resources.canada.ca/energy-efficiency/energy-star/products/retailersdealers" },
+  { src: khba, alt: "Kingston Home Builders' Association", href: "https://www.khba.ca/" },
+  { src: chamber, alt: "Kingston Chamber of Commerce", href: "https://www.kingstonchamber.ca/" },
+  { src: financeit, alt: "Payment plans available through Financeit", href: site.financeitUrl },
+];
+---
+<Base
+  title="Awards & Memberships | Aaben Windows & Doors Kingston"
+  description="Aaben Windows & Doors has been honoured for customer service by Houzz, Trusted Pros, HomeStars and more, and belongs to the industry's professional associations."
+>
+  <PageHero
+    title="Awards and memberships."
+    lede="With over 40 years of experience, Aaben continues to be one of Kingston's leading retailers and installers of windows and doors."
+    crumbs={[{ label: "Why Aaben", href: "/about-aaben/" }]}
+  />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="panel glass glass--gold">
+        <h2>Awards</h2>
+        <p>We've worked hard in our community to build a track record of satisfied customers, and we've been honoured with customer service awards by Houzz, Trusted Pros, HomeStars and more.</p>
+        <p>We also say thank you to our community by sponsoring local charity events and children's sports teams.</p>
+      </div>
+      <div class="panel glass glass--strong glass--gold">
+        <h2>Memberships</h2>
+        <p>Aaben belongs to the professional associations that matter in our industry, including:</p>
+        <ul class="members">{memberships.map((m) => <li>{m}</li>)}</ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <ul class="badges glass glass--clear">
+        {badges.map((b) => (
+          <li>
+            {b.href ? (
+              <a href={b.href} rel="noopener" target="_blank"><Image src={b.src} alt={b.alt} height={96} densities={[1, 2]} /><span class="visually-hidden"> (opens in a new tab)</span></a>
+            ) : (
+              <span><Image src={b.src} alt={b.alt} height={96} densities={[1, 2]} /></span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: start; }
+  .panel { padding: clamp(1.75rem, 1rem + 3vw, 3rem); }
+  .panel h2 { font-size: var(--step-2); margin-bottom: var(--space-4); }
+  .members { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: 0; }
+  .members li { padding: 0.65rem 0; border-bottom: 1px solid rgb(173 156 103 / 0.35); font-weight: 560; color: var(--green-900); }
+  .members li:last-child { border-bottom: 0; }
+  .badges { list-style: none; margin: var(--space-5) 0 0; padding: var(--space-5); display: flex; flex-wrap: wrap; gap: var(--space-4); justify-content: center; align-items: center; }
+  .badges a, .badges span { display: block; padding: var(--space-3); background: rgb(255 255 255 / 0.92); border-radius: 14px; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(195 178 124 / 0.5); transition: transform 0.3s var(--ease-out); }
+  .badges a:hover { transform: translateY(-2px); }
+  .badges :global(img) { height: 72px; width: auto; }
+  @media (max-width: 56rem) { .split { grid-template-columns: 1fr; } }
+</style>

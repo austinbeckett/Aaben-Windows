@@ -1,0 +1,127 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "./PageHero.astro";
+import StyleGrid from "./StyleGrid.astro";
+import StyleDrawing from "./StyleDrawing.astro";
+import CtaBand from "./CtaBand.astro";
+import Icon from "./Icon.astro";
+import { partners } from "../data/site";
+import { windows, doors, type Product } from "../data/products";
+
+interface Props { product: Product }
+const { product } = Astro.props;
+const isWindow = product.category === "windows";
+const family = isWindow ? windows : doors;
+const categoryLabel = isWindow ? "Windows" : "Doors";
+
+const howItOpens: Record<string, string> = {
+  awning: "Hinged at the top. The dashed lines meet at the hinge.",
+  casement: "Hinged at the side. The dashed lines point to the hinge.",
+  hung: "The arrows show each sash sliding up and down.",
+  slider: "The arrow shows the sash gliding sideways.",
+  fixed: "Fixed glass that doesn't open, for the most light and view.",
+  "tilt-turn": "Two sets of lines: it tilts in from the bottom hinge or swings in from the side.",
+  "french-casement": "Two sashes, each hinged on its outer side.",
+  "entry-door": "Hinged at the side. The dashed lines point to the hinge.",
+  "sliding-door": "The arrow shows the panel sliding across.",
+  "french-door": "Two leaves, each hinged on its outer side.",
+  "tilt-turn-door": "Tilts in from the bottom or swings in from the side, from one handle.",
+  "nhp-door": "A hinged steel door system built for high energy performance.",
+};
+---
+<Base title={product.seoTitle} description={product.seoDescription} image={product.image}>
+  <PageHero
+    title={product.name}
+    lede={product.summary}
+    crumbs={[{ label: categoryLabel, href: `/${product.category}/` }]}
+    image={product.image}
+    imageAlt={product.imageAlt}
+  />
+
+  <section class="section product">
+    <div class="wrap product__inner">
+      <div class="product__body glass glass--gold">
+        <div class="prose">
+          {product.body.map((para) => <p>{para}</p>)}
+        </div>
+        {product.category === "doors" && product.slug === "entry-doors" && (
+          <a class="btn btn--glass product__designer" href="/create-your-doors-online/">Design your door online <Icon name="arrow" /></a>
+        )}
+        <h2 class="product__h">From our manufacturers</h2>
+        <ul class="product__links">
+          {product.learnMore.map((l) => (
+            <li><a href={l.href} rel="noopener" target="_blank">{l.label}<Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          ))}
+        </ul>
+      </div>
+
+      <aside class="product__aside">
+        <figure class="product__drawing glass glass--strong glass--gold">
+          <StyleDrawing type={product.diagram} />
+          <figcaption>
+            <strong>How it opens</strong>
+            {howItOpens[product.diagram]}
+          </figcaption>
+        </figure>
+        <div class="product__partners glass glass--clear">
+          <h2 class="product__h">Made by</h2>
+          <ul>{product.partners.map((k) => <li>{partners[k].name}</li>)}</ul>
+          <p>Every {isWindow ? "window" : "door"} is installed by Aaben's own carpenters and backed by our five-year written installation warranty.</p>
+          <a class="link-arrow" href="/warranty/">Our warranty <Icon name="arrow" /></a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section product-more" aria-labelledby="more-title">
+    <div class="wrap">
+      <h2 id="more-title" class="product-more__title">Other {isWindow ? "window" : "door"} styles</h2>
+      <StyleGrid rows={[{ label: categoryLabel, href: `/${product.category}/`, items: family }]} current={product.slug} />
+    </div>
+  </section>
+
+  <CtaBand concern={isWindow ? "Windows" : "Doors"} />
+</Base>
+
+<style>
+  .product { padding-top: var(--space-6); }
+  .product__inner { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .product__body { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
+  .product__body .prose p { font-size: var(--step-1); line-height: 1.6; color: var(--ink); }
+  .product__designer { margin-top: var(--space-6); }
+  .product__h { font-size: var(--step-1); margin-top: var(--space-7); margin-bottom: var(--space-4); }
+  .product__links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .product__links a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding: 0.9rem 1.1rem;
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.6);
+    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.1);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.25s, box-shadow 0.25s;
+  }
+  .product__links a:hover { background: #fff; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--gold-400); }
+  .product__links :global(svg) { width: 1.1rem; height: 1.1rem; flex: none; color: var(--green-700); }
+
+  .product__aside { display: grid; gap: var(--space-5); position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+  .product__drawing { margin: 0; padding: var(--space-6); display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-5); align-items: center; }
+  .product__drawing figcaption { font-size: 1rem; color: var(--ink-soft); }
+  .product__drawing strong { display: block; color: var(--green-900); font-size: var(--step-1); margin-bottom: var(--space-2); }
+  .product__partners { padding: var(--space-6); }
+  .product__partners .product__h { margin-top: 0; }
+  .product__partners ul { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .product__partners li { padding: 0.35rem 0.85rem; border-radius: 999px; background: rgb(255 255 255 / 0.75); box-shadow: 0 0 0 1px rgb(173 156 103 / 0.5); font-weight: 600; font-size: 1rem; color: var(--green-900); }
+  .product__partners p { font-size: 1rem; color: var(--ink-soft); margin-bottom: var(--space-4); }
+
+  .product-more { padding-top: 0; }
+  .product-more__title { font-size: var(--step-2); margin-bottom: var(--space-5); }
+
+  @media (max-width: 60rem) {
+    .product__inner { grid-template-columns: 1fr; }
+    .product__aside { position: static; }
+  }
+</style>

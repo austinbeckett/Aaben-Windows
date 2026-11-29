@@ -1,0 +1,104 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+
+// Warranty text verbatim from Aaben's installation warranty (2023 PDF).
+const covered = [
+  "The integrity of seal between the new frame and the rough opening.",
+  "The integrity of seals between the frame and sash, and between the sash and glass.",
+  "The secure mounting of the window or door without risk of deflection or movement, conditional on the structure also being secure (see Qualification B below).",
+  "Quality and durability of exterior surfaces of pre-finished cladding and flashing components.",
+  "Quality and fit of interior stops, trims and casings with surfaces prepared for paint or stain, according to the order.",
+  "Proper, pre-tested operation of handles, operators, latches and locks, free of binding and/or misalignment.",
+];
+const exclusions = [
+  { key: "A", text: "This warranty does not include the manufactured product, which is warranted by the supplier company, according to its individual terms and conditions. The customer should therefore ensure that those warranties are acceptable before concluding the purchase." },
+  { key: "B", text: "Deflection or movement of the structure cannot be the responsibility of AABEN, nor are the consequential damages of repair or replacement where such movement has occurred. Our installers will build in such tolerance as industry standards provide, but this is no guarantee that movement will not cause binding or breakage, beyond our control." },
+  { key: "C", text: "Consequential or special damages of any nature are excluded from this warranty. All other warranties, expressed or implied are also excluded. AABEN’S liability is limited to the correction of work related to installation, and excluding any finishing not originally done by AABEN." },
+];
+---
+<Base
+  title="Aaben Windows & Doors Warranty | Five-Year Installation Warranty"
+  description="Aaben's written five-year warranty on the installation of windows and doors, on top of each manufacturer's product warranty. Read the full terms."
+>
+  <PageHero
+    title="Our warranty, in writing."
+    lede="Every installation Aaben does carries our own five-year installation warranty. Each product also carries its manufacturer's warranty."
+  >
+    <div class="hero-actions">
+      <a class="btn" href="/docs/aaben-installation-warranty.pdf" download><Icon name="download" />Download the warranty (PDF)</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap doc-wrap">
+      <article class="doc glass glass--strong glass--gold glass--liquid" aria-labelledby="doc-title">
+        <h2 id="doc-title">Aaben Windows &amp; Doors warranty on the installation of windows and doors</h2>
+        <p>This document provides AABEN customers with the assurance of thorough, top-quality workmanship in the installation of windows and doors, and a commitment to complete satisfaction with the finished project.</p>
+        <p><strong>AABEN WINDOWS &amp; DOORS warrants to the original buyer that, except as provided below:</strong></p>
+        <p class="doc__clause">Any defect with regard to installation, whether in materials or workmanship, will be repaired or replaced at no charge for a five-year period beyond date of completion.</p>
+        <p>This includes but is not limited to…</p>
+        <ol class="doc__list">{covered.map((c) => <li>{c}</li>)}</ol>
+
+        <h3>Exclusions and qualifications</h3>
+        <dl class="doc__ex">
+          {exclusions.map((e) => (<div><dt>{e.key}</dt><dd>{e.text}</dd></div>))}
+        </dl>
+
+        <h3>Jurisdiction and warranty claims</h3>
+        <p>The transaction, including all documentation and these terms and conditions, shall be interpreted pursuant to the laws of the Province of Ontario and subject to the exclusive jurisdiction of the courts of Ontario. Warranty claims and on-site services related thereto are initiated and administered solely by AABEN WINDOWS &amp; DOORS.</p>
+      </article>
+
+      <aside class="doc-aside">
+        <div class="glass glass--clear doc-aside__panel">
+          <h2>Manufacturer warranties</h2>
+          <p>The products themselves are covered by each manufacturer's own warranty. Ask an Aaben representative, or see the manufacturer's site from any product page.</p>
+          <a class="link-arrow" href="/windows/">Windows <Icon name="arrow" /></a>
+          <a class="link-arrow" href="/doors/">Doors <Icon name="arrow" /></a>
+        </div>
+        <div class="glass glass--clear doc-aside__panel">
+          <h2>Need service?</h2>
+          <p>For after-sales service or a warranty question, email <a href="mailto:service@aaben.com">service@aaben.com</a> or call <a class="tabular" href="tel:+16133843163">(613) 384-3163</a>.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .hero-actions { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .doc-wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .doc { padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); max-width: 52rem; }
+  .doc h2 { font-size: var(--step-2); margin-bottom: var(--space-5); }
+  .doc h3 { font-size: var(--step-1); margin: var(--space-7) 0 var(--space-4); }
+  .doc p { max-width: 68ch; }
+  .doc p + p { margin-top: var(--space-4); }
+  .doc__clause {
+    margin-block: var(--space-5) !important;
+    padding: var(--space-5) var(--space-6);
+    border-radius: var(--radius);
+    background: rgb(147 214 242 / 0.3);
+    box-shadow: inset 0 0 0 1px rgb(173 156 103 / 0.5);
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--green-900);
+  }
+  .doc__list { margin: var(--space-4) 0 0; padding-left: 1.5em; display: grid; gap: var(--space-3); }
+  .doc__list li::marker { color: var(--green-800); font-weight: 700; }
+  .doc__ex { margin: 0; display: grid; gap: var(--space-4); }
+  .doc__ex div { display: grid; grid-template-columns: 2.25rem 1fr; gap: var(--space-3); }
+  .doc__ex dt { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--green-800); color: #fff; font-weight: 700; font-size: 0.9375rem; box-shadow: 0 0 0 1px var(--gold-400); }
+  .doc__ex dd { margin: 0; }
+  .doc-aside { display: grid; gap: var(--space-5); position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+  .doc-aside__panel { padding: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
+  .doc-aside__panel h2 { font-size: var(--step-1); }
+  .doc-aside__panel p { font-size: 1rem; color: var(--ink-soft); }
+  @media (max-width: 60rem) {
+    .doc-wrap { grid-template-columns: 1fr; }
+    .doc-aside { position: static; }
+  }
+</style>

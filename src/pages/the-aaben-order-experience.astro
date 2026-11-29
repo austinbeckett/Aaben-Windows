@@ -1,0 +1,95 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import banner from "../assets/scraped/Aaben-Types-of-Installation-banner-scaled.jpg";
+
+const before = [
+  { title: "Sign the installation contract", text: "You'll be asked to sign our installation contract." },
+  { title: "Place a 25% deposit", text: "By VISA, Mastercard, American Express, Interac, cash or cheque." },
+  { title: "Get your order confirmation", text: "It details all the work to be performed." },
+  { title: "Book your installation date", text: "When we reach your target date, we'll call to make an appointment, usually with a few days' notice, sometimes less. You don't need to be home; we just need to be let in." },
+  { title: "Prepare with our checklist", text: "We'll give you a pre-installation checklist: removing breakables, leaving room in the driveway for our cube van(s), arranging for pets, and so on." },
+];
+const day = [
+  "Our carpenters arrive to begin your renovation, and make every effort to minimize disruption in your home.",
+  "Feel free to talk with them. They're there for you.",
+  "They'll need access to power and a bathroom.",
+  "When they're done, they clean up thoroughly: a quick clean of the glass inside and out, vacuuming each unit, clearing debris outside and sweeping up sawdust.",
+];
+---
+<Base
+  title="The Aaben Order Experience | What Happens After You Order"
+  description="What to expect after you order windows or doors from Aaben: contract, deposit, scheduling, installation day, cleanup and invoice."
+>
+  <PageHero
+    title="The Aaben order experience."
+    lede="Once you've placed your order, what happens next? Here's every step, so nothing comes as a surprise."
+    crumbs={[{ label: "Why Aaben", href: "/about-aaben/" }]}
+    image={banner}
+    imageAlt="Aaben installer sealing a new window frame"
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="team glass glass--gold">
+        <h2>A team approach</h2>
+        <p class="lede">We're proud of our team approach. You don't have to wait for your salesperson: the whole Aaben team can help with your questions.</p>
+      </div>
+
+      <div class="flow">
+        <div class="phase glass glass--strong glass--gold">
+          <h2>Before installation day</h2>
+          <ol class="steps">
+            {before.map((s) => (<li><h3>{s.title}</h3><p>{s.text}</p></li>))}
+          </ol>
+        </div>
+        <div class="phase glass glass--strong glass--gold glass--liquid">
+          <h2>On installation day</h2>
+          <ul class="day">
+            {day.map((d) => (<li><span class="tick"><Icon name="check" /></span>{d}</li>))}
+          </ul>
+          <div class="phase__end">
+            <h3>Afterwards</h3>
+            <p>We'll send your invoice showing the amount due on receipt. There's no need to pay the carpenters.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="closing glass glass--clear">We hope you'll be so pleased with the result that you'll tell everyone Aaben's communication, quality and attention to detail are unrivalled.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .team { padding: clamp(1.75rem, 1rem + 3vw, 3rem); }
+  .team .lede { margin-top: var(--space-4); max-width: 60ch; }
+  .flow { margin-top: var(--space-5); display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: start; }
+  .phase { padding: clamp(1.75rem, 1rem + 3vw, 3rem); }
+  .phase > h2 { font-size: var(--step-2); margin-bottom: var(--space-6); }
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+  .steps li { counter-increment: s; position: relative; padding-left: 3.25rem; }
+  .steps li::before {
+    content: counter(s);
+    position: absolute; left: 0; top: 0;
+    display: grid; place-items: center;
+    width: 2.2rem; height: 2.2rem; border-radius: 50%;
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.25), transparent 50%), var(--green-800);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 0 0 1px var(--gold-400);
+    color: #fff; font-weight: 650; font-size: 1rem;
+  }
+  .steps li:not(:last-child)::after { content: ""; position: absolute; left: 1.08rem; top: 2.6rem; bottom: calc(-1 * var(--space-5) + 0.4rem); width: 2px; background: linear-gradient(var(--gold-400), rgb(173 156 103 / 0.15)); }
+  .steps h3 { font-size: var(--step-1); }
+  .steps p { margin-top: var(--space-2); color: var(--ink-soft); font-size: 1rem; }
+  .day { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .day li { display: grid; grid-template-columns: 1.9rem 1fr; gap: var(--space-3); }
+  .tick { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: 0 0 0 1px var(--gold-400); }
+  .tick :global(svg) { width: 1rem; height: 1rem; }
+  .phase__end { margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid rgb(173 156 103 / 0.45); }
+  .phase__end h3 { font-size: var(--step-1); margin-bottom: var(--space-2); }
+  .closing { margin-top: var(--space-5); padding: var(--space-6); font-size: var(--step-1); color: var(--green-950); }
+  @media (max-width: 56rem) { .flow { grid-template-columns: 1fr; } }
+</style>

@@ -1,0 +1,106 @@
+---
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import PageHero from "../components/PageHero.astro";
+import CtaBand from "../components/CtaBand.astro";
+import Icon from "../components/Icon.astro";
+import banner from "../assets/scraped/Aaben-Types-of-Installation-banner-scaled.jpg";
+import truck from "../assets/scraped/aaben-windows-doors-4-scaled.jpg";
+
+const competition = [
+  "They pay subcontractors by the opening, so it pays to be quick rather than careful.",
+  "Subcontractors supply their own installation materials, so it pays to use the cheapest materials available.",
+  "Less responsibility for a job poorly done.",
+  "Lower costs: no WSIB coverage, no employee benefits, no ongoing safety training.",
+  "Less quality control.",
+  "No commitment to employees, and no continuity.",
+];
+const aaben = [
+  "We are committed to our employees and their families.",
+  "We are committed to the longevity and continuity of our staff.",
+  "We are committed to our installation jobs from start to finish.",
+  "We are committed to the responsibility of a job well done.",
+  "We are committed to safety in the workplace and the community.",
+  "We are committed to further education for our employees.",
+  "We are committed to complete client satisfaction. We are committed to you.",
+];
+---
+<Base
+  title="Why We Never Subcontract | Aaben's Commitment to Quality"
+  description="Aaben never subcontracts window and door installation. Our carpenters are our own employees, paid by the hour and never by the opening."
+>
+  <PageHero
+    title="Why we never subcontract."
+    lede="Unlike most of our competition, we never subcontract our installations. Our installers are our own employees, paid by the hour and never by the opening."
+    crumbs={[{ label: "Why Aaben", href: "/about-aaben/" }]}
+    image={banner}
+    imageAlt="Aaben installer sealing a new window frame"
+  />
+
+  <section class="section intro">
+    <div class="wrap">
+      <div class="intro__panel glass glass--gold">
+        <p class="lede intro__lede">We know it takes time to do the job right. Paying by the hour means our carpenters take all the time they need to finish your installation to your satisfaction. They use quality building materials and never cut corners to save money.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section compare-sec" aria-labelledby="compare-title">
+    <div class="wrap">
+      <h2 id="compare-title" class="visually-hidden">How the competition does it, and how Aaben doesn't</h2>
+      <div class="sides">
+        <div class="side side--them glass glass--clear">
+          <h3>How and why the competition does it</h3>
+          <ul>{competition.map((c) => <li><span class="mark mark--x" aria-hidden="true"></span>{c}</li>)}</ul>
+          <p class="side__warn"><strong>One more point.</strong> If a subcontractor isn't covered by WSIB or personal disability insurance and is hurt on the job installing your window, who is held liable for their injuries? You.</p>
+        </div>
+        <div class="side side--us glass glass--strong glass--gold glass--liquid">
+          <h3>How and why Aaben doesn't</h3>
+          <ul>{aaben.map((c) => <li><span class="mark"><Icon name="check" /></span>{c}</li>)}</ul>
+          <a class="btn" href="/warranty/">See our warranty <Icon name="arrow" /></a>
+        </div>
+      </div>
+      <p class="footnote">Finish masonry and electrical work are subcontracted trades employed by Aaben.</p>
+    </div>
+  </section>
+
+  <section class="section photo-sec">
+    <div class="wrap">
+      <figure class="photo glass glass--clear glass--gold">
+        <Image src={truck} alt="An Aaben cube van parked beside a home with a new sunroom of windows" widths={[600, 1000, 1600]} sizes="(max-width: 82rem) 92vw, 80rem" />
+        <figcaption>Our own trucks, our own crews.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <CtaBand title="Meet the people who'll do the work." />
+</Base>
+
+<style>
+  .intro { padding-block: var(--space-6) 0; }
+  .intro__panel { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
+  .intro__lede { max-width: 60ch; color: var(--green-950); font-size: var(--step-2); line-height: 1.45; }
+  .sides { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: stretch; }
+  .side { padding: clamp(1.75rem, 1rem + 3vw, 3rem); }
+  .side h3 { font-size: var(--step-2); margin-bottom: var(--space-5); }
+  .side ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+  .side li { display: grid; grid-template-columns: 1.75rem 1fr; gap: var(--space-3); align-items: start; }
+  .side--them { color: var(--ink-soft); }
+  .side--them h3 { color: var(--ink-soft); }
+  .mark { display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--green-800); color: #fff; margin-top: 0.1rem; box-shadow: 0 0 0 1px var(--gold-400); }
+  .mark :global(svg) { width: 0.95rem; height: 0.95rem; }
+  .mark--x { background: rgb(255 255 255 / 0.7); box-shadow: inset 0 0 0 1px rgb(51 71 60 / 0.35); position: relative; }
+  .mark--x::before, .mark--x::after { content: ""; position: absolute; width: 0.7rem; height: 1.5px; background: var(--ink-soft); rotate: 45deg; }
+  .mark--x::after { rotate: -45deg; }
+  .side__warn { margin-top: var(--space-6); padding: var(--space-4) var(--space-5); border-radius: var(--radius); background: rgb(255 255 255 / 0.6); color: var(--ink); }
+  .side--us .btn { margin-top: var(--space-6); }
+  .footnote { margin-top: var(--space-5); font-size: var(--step--1); color: var(--green-950); }
+  .photo-sec { padding-top: 0; }
+  .photo { margin: 0; padding: 12px; }
+  .photo :global(img) { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; border-radius: 18px; }
+  .photo figcaption { padding: var(--space-4) var(--space-3) var(--space-2); font-weight: 600; color: var(--green-900); }
+  @media (max-width: 56rem) {
+    .sides { grid-template-columns: 1fr; }
+    .photo :global(img) { aspect-ratio: 4 / 3; }
+  }
+</style>

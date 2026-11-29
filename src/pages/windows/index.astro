@@ -1,0 +1,96 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import PageHero from "../../components/PageHero.astro";
+import StyleGrid from "../../components/StyleGrid.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import Icon from "../../components/Icon.astro";
+import { partners } from "../../data/site";
+import { windows } from "../../data/products";
+import banner from "../../assets/scraped/Aaben-Windows-banner-scaled.jpg";
+import w1 from "../../assets/scraped/aaben-windows-doors-portfoilio_34.jpg";
+import w2 from "../../assets/scraped/aaben-windows-doors-portfoilio_33.jpg";
+import w3 from "../../assets/scraped/aaben-windows-doors-portfoilio_12.jpg";
+
+const materials = [
+  { name: "uPVC", text: "Low-maintenance vinyl frames that won't rot, peel or need painting." },
+  { name: "Wood", text: "Warm natural wood inside and out, ready to paint or stain." },
+  { name: "Aluminum-clad wood", text: "Wood inside, with a durable pre-finished aluminum exterior." },
+  { name: "Aluminum-clad uPVC", text: "Vinyl frames with an aluminum exterior cladding." },
+];
+const makers = [partners.lepage, partners.eurovinyl, partners.vinylbilt];
+---
+<Base
+  title="Window Replacement in Kingston | Aaben Windows & Doors"
+  description="Replace your windows in Kingston with Aaben. Seven window styles in uPVC, wood and aluminum-clad wood, installed by our own carpenters."
+>
+  <PageHero
+    title="Window styles for everyone."
+    lede="A wide selection of styles, shapes and colours from the finest manufacturers in North America, all installed by our own carpenters."
+    crumbs={[]}
+    image={banner}
+    imageAlt="Kitchen windows above a sink with plants on the sill"
+  />
+
+  <section class="section hub">
+    <div class="wrap">
+      <h2 class="hub__title">Choose a style</h2>
+      <StyleGrid rows={[{ label: "Windows", href: "/windows/", items: windows }]} />
+
+      <div class="hub__split">
+        <div class="hub__panel glass glass--gold">
+          <h2>Four frame materials</h2>
+          <dl class="materials">
+            {materials.map((m) => (<div><dt>{m.name}</dt><dd>{m.text}</dd></div>))}
+          </dl>
+        </div>
+        <div class="hub__panel glass glass--clear">
+          <h2>Our window manufacturers</h2>
+          <ul class="makers">
+            {makers.map((m) => (
+              <li><a href={m.url} rel="noopener" target="_blank">{m.name}<Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            ))}
+          </ul>
+          <p class="hub__note">Each manufacturer offers different products and options, so we can match the right window to your home and budget. Every window is backed by its manufacturer's warranty plus our own <a href="/warranty/">five-year installation warranty</a>.</p>
+        </div>
+      </div>
+
+      <ul class="hub__photos">
+        <li class="glass glass--clear"><Image src={w1} alt="White casement windows set in a limestone wall" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
+        <li class="glass glass--clear"><Image src={w2} alt="Bay of double-hung windows in a living room" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
+        <li class="glass glass--clear"><Image src={w3} alt="Bow window with wood interior trim" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand concern="Windows" title="Not sure which window is right?" text="That's what the free in-home consultation is for. We'll look at each opening with you and recommend what fits your home and budget." />
+</Base>
+
+<style>
+  .hub { padding-top: var(--space-6); }
+  .hub__title { font-size: var(--step-2); margin-bottom: var(--space-5); }
+  .hub__split { margin-top: var(--space-7); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-5); }
+  .hub__panel { padding: clamp(1.5rem, 1rem + 2.5vw, 3rem); }
+  .hub__panel h2 { font-size: var(--step-2); margin-bottom: var(--space-5); }
+  .materials { margin: 0; display: grid; gap: var(--space-4); }
+  .materials div { display: grid; grid-template-columns: 12rem 1fr; gap: var(--space-4); padding-bottom: var(--space-4); border-bottom: 1px solid rgb(173 156 103 / 0.35); }
+  .materials div:last-child { border-bottom: 0; padding-bottom: 0; }
+  .materials dt { font-weight: 650; color: var(--green-900); }
+  .materials dd { margin: 0; color: var(--ink-soft); }
+  .makers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .makers a { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm); background: rgb(255 255 255 / 0.65); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.1); font-weight: 650; text-decoration: none; }
+  .makers a:hover { background: #fff; box-shadow: inset 0 1px 0 #fff, 0 0 0 1px var(--gold-400); }
+  .makers :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--green-700); }
+  .hub__note { margin-top: var(--space-5); font-size: 1rem; color: var(--ink-soft); }
+  .hub__photos { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+  .hub__photos li { padding: 8px; border-radius: 22px; }
+  .hub__photos :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 15px; }
+  @media (max-width: 60rem) {
+    .hub__split { grid-template-columns: 1fr; }
+    .hub__photos { grid-template-columns: 1fr 1fr; }
+    .hub__photos li:last-child { display: none; }
+  }
+  @media (max-width: 40rem) {
+    .materials div { grid-template-columns: 1fr; gap: var(--space-1); }
+  }
+</style>
