@@ -14,18 +14,18 @@ const reasons = [
   { title: "Non-commissioned sales staff", text: "Our team helps you find the right solution, with options that work across a range of budgets." },
   { title: "A team approach", text: "Everyone on our team can answer your questions at any stage of the project, not just your salesperson." },
   { title: "Solutions for most budgets", text: "Whether it's a renovation or a new build, everyone gets the same installation and customer service." },
-  { title: "Full-time carpenters", text: "Our installers are long-time employees whose expertise is matched only by their attention to detail." },
-  { title: "Premium products", text: "We deal only with the finest manufacturers, and we stand behind every product we offer." },
+  { title: "Full-time carpenters", text: "Our installers are long-time Aaben employees, never subcontractors." },
+  { title: "Quality products", text: "We work with manufacturers we trust, and we stand behind every product we sell." },
   { title: "The finishing touches", text: "Our installers clean up carefully, so all you have to do is enjoy your new windows or doors." },
 ];
 ---
 <Base
   title="About Aaben Windows & Doors | Quality & Service Since 1980"
-  description="Since 1980, Aaben Windows and Doors has been one of Kingston's leading retailers and installers of windows and doors. Our story and service area."
+  description="Aaben Windows and Doors has sold and installed windows and doors in Kingston since 1980. Who we are and where we work."
 >
   <PageHero
     title="About Aaben Windows & Doors."
-    lede="Established in 1980, Aaben is one of Kingston's leading retailers and installers of the finest windows and doors available in North America."
+    lede="Since 1980, Aaben has sold and installed windows and doors in Kingston and the surrounding area, with our own carpenters doing every installation."
     crumbs={[{ label: "Why Aaben", href: "/about-aaben/" }]}
     image={banner}
     imageAlt="Brick home with new white windows throughout"
@@ -34,10 +34,10 @@ const reasons = [
   <section class="section">
     <div class="wrap story">
       <div class="story__text glass">
-        <h2>Not all windows and doors are created equal.</h2>
+        <h2>Several manufacturers, one team of installers.</h2>
         <div class="prose">
           <p>Our products come from leading manufacturers including Lepage Millwork, Rehau by Euro Vinyl, Standard Doors, Vinylbilt and Entryguard. Each offers different products, options and solutions, so we can put together the combination best suited to your project and budget.</p>
-          <p>We also bring decades of experience to the design of your new home or the renovation of your existing one. Open your mind and your imagination, and discover why we say <em>“Because You Deserve It.”</em></p>
+          <p>We also have decades of experience helping customers plan new homes and renovations, and we can help with yours. Our motto is <em>“Because You Deserve It.”</em></p>
         </div>
         <a class="btn btn--glass" href="/docs/aaben-brochure.pdf" download><Icon name="download" />Download our brochure (PDF)</a>
       </div>
@@ -74,7 +74,7 @@ const reasons = [
         <h2>Visit our showroom</h2>
         <p><a href={site.address.mapUrl} rel="noopener">{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</a></p>
         <p><a class="tabular" href={site.phoneHref}>{site.phone}</a></p>
-        <dl>{site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} – {h.close}</dd></div>))}</dl>
+        <dl>{site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} to {h.close}</dd></div>))}</dl>
         <p class="area__note">{site.hours[1]!.note}.</p>
       </div>
     </div>

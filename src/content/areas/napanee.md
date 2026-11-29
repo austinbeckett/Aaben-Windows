@@ -2,20 +2,19 @@
 title: "Windows and doors in Napanee, Ontario"
 town: "Napanee"
 seoTitle: "Windows & Doors in Napanee | Aaben Windows & Doors"
-description: "Looking for replacement windows or doors in Napanee? Aaben Windows & Doors supplies and installs premium window and door systems."
+description: "Replacement windows and doors in Napanee, supplied and installed by Aaben's own carpenters. Free in-home estimates and a five-year written warranty."
 ---
 
-Looking for replacement windows or doors in Napanee? Aaben Windows & Doors supplies and installs premium window and door systems for renovations, replacements and new construction projects throughout Napanee and the surrounding area.
+Aaben Windows & Doors supplies and installs windows and doors for renovations, replacements and new builds in Napanee and the surrounding area.
 
-Choose from uPVC, wood, aluminum-clad wood and aluminum-clad uPVC windows, along with entry, patio, sliding, garden and high-performance doors from leading manufacturers. From product selection to installation, you’ll work with the Aaben team, including non-commissioned sales staff and our own experienced installers.
+Choose uPVC, wood, aluminum-clad wood or aluminum-clad uPVC windows, and entry, patio, sliding, garden or high-performance doors. From choosing the product to finishing the installation, you'll deal with the Aaben team: non-commissioned sales staff and our own installers.
 
-## Window Replacement in Napanee
+## Window replacement in Napanee
 
-Aaben supplies and installs [replacement windows](/windows/) in a wide selection of materials, configurations, colours and finishes. Our window manufacturers include Rehau by Euro Vinyl, Vinylbilt and Lepage Millwork, giving you options across different styles, performance requirements and budgets.
+We supply and install [replacement windows](/windows/) in a wide choice of materials, configurations, colours and finishes. Our window manufacturers are Rehau by Euro Vinyl, Vinylbilt and Lepage Millwork, which gives you options across styles, performance levels and budgets.
 
-### Window Styles and Materials
+### Window styles
 
-Choose from uPVC, wood, aluminum-clad wood and aluminum-clad uPVC windows in styles including:
 - Awning windows
 - Casement windows
 - Hung windows
@@ -24,70 +23,54 @@ Choose from uPVC, wood, aluminum-clad wood and aluminum-clad uPVC windows in sty
 - Tilt-and-turn windows
 - French casement windows
 
-Our non-commissioned sales team can help you compare your options and find the right combination of product, style and price for your Napanee home.
+Our sales team can help you compare them and find the right product, style and price for your home.
 
-### VELUX Skylights and Sun Tunnels
+### VELUX skylights and sun tunnels
 
-Looking to add natural light somewhere a traditional window isn’t an option? Aaben also supplies and installs [VELUX skylights and sun tunnels](/skylightssun-tunnels/).
+Need daylight somewhere a regular window won't work? We also supply and install [VELUX skylights and sun tunnels](/skylightssun-tunnels/), for large living spaces as well as hallways, bathrooms and other interior rooms. We'll help you choose the right product and plan the installation.
 
-Choose from solutions for larger living spaces as well as compact areas such as hallways, bathrooms and other interior rooms. Our team can help you select the right VELUX product and plan the installation for your home.
+## Exterior doors in Napanee
 
-## Exterior Doors in Napanee
+We supply and install [exterior doors](/doors/) for front, side and back entrances, patios and other openings, in a wide range of styles, shapes, colours, glass options and configurations. Our door manufacturers are Standard Doors, Entryguard Doors, Rehau by Euro Vinyl and Lepage Millwork.
 
-Aaben supplies and installs [exterior doors](/doors/) for front, side, and rear entrances, patios, and other exterior openings. Our doors are available in a wide range of styles, shapes, colours, glass options and configurations from manufacturers including Standard Doors, Entryguard Doors, Rehau by Euro Vinyl and Lepage Millwork.
+### Entry and high-performance doors
 
-### Entry and High-Performance Doors
+Choose the door style, glass, colour and finishing details that suit your home, from traditional and contemporary entry doors to Novatech High Performance (NHP) steel doors, which bring European-inspired performance to Canadian conditions. Want to see it first? Try the [entrance door designer](/create-your-doors-online/) to preview door designs on your home.
 
-Create an entrance that suits your home with your choice of door style, glass, colour and finishing details. Our selection includes traditional and contemporary entry doors as well as Novatech High Performance (NHP) steel doors, designed with European-inspired performance for Canadian conditions.
+### Patio, sliding and garden doors
 
-Want to see your options before you decide? Use the [entrance door designer](/create-your-doors-online/) to explore different door designs and visualize how they could look on your home.
+We also offer sliding, tilt-and-turn, French, terrace and garden doors. Whether you're replacing a patio door or planning a new opening, we'll help you compare what's available.
 
-### Patio, Sliding and Garden Doors
+## Custom windows and doors
 
-Aaben also offers sliding, tilt-and-turn, French, terrace and garden doors. Whether you’re replacing an existing patio door or planning a new opening, we’ll help you compare the configurations and products available for your project.
+Your project doesn't have to fit a standard opening. We work with custom window shapes and non-standard sizes, and we can change an existing window or door opening. Our carpenters handle the [installation work](/installation/), including modifying openings in brick, siding and limestone, so you can choose the window or door you want instead of the one that fits the old hole.
 
-## Custom Window and Door Installations
+## Installation by our own carpenters
 
-Your project doesn’t have to fit a standard opening. Aaben can work with custom window shapes, non-standard sizes, and renovations that require changing an existing window or door opening.
+A new window or door only performs as well as it's installed. Our own carpenters do every installation, and we [never subcontract it to outside companies](/why-we-never-subcontract/). Our sales staff recommend options for your project and budget, and our installers finish the work to Aaben's standards, so you know who you're dealing with at each stage.
 
-Our experienced carpenters can handle the [installation work](/installation/) involved in modifying openings and working with exterior finishes such as brick, siding and limestone. This gives you more flexibility to choose the window or door you want without limiting the project to the size or shape that’s already there.
+We're fully insured and WSIB compliant, and our installation work comes with a written five-year [warranty](/warranty/), on top of the manufacturers' product warranties.
 
-## Professional Window and Door Installation
+## Serving Napanee from our Kingston showroom
 
-The performance of a new window or door depends on how well it’s installed. At Aaben, installation work is completed by our own skilled carpenters and is [never subcontracted to outside installation companies](/why-we-never-subcontract/).
+Napanee homeowners are served by our team and showroom at 700 Progress Avenue in Kingston. Visit to see products in person, compare materials, colours and styles, and talk through your project. Because we carry several manufacturers, we can compare options at different price points for you.
 
-Our team handles the project from product selection through installation, so you know who you’re working with at each stage. Our non-commissioned sales staff can recommend options based on your project and budget, while our installers focus on completing the work to Aaben’s standards.
+Can't make it to the showroom? [Book a free in-home estimate in Napanee](/free-in-home-estimate/) and we'll come to you. [Financing](/financing/) through Financeit can also help with larger projects.
 
-Aaben is fully insured and WSIB compliant. Our installation work is also backed by a written five-year warranty, in addition to the applicable warranties provided by our product manufacturers.
+## Napanee window and door FAQs
 
-## Serving Napanee From Our Kingston Showroom
+### What windows does Aaben install in Napanee?
 
-Napanee homeowners are served by Aaben’s Kingston team and showroom at 700 Progress Avenue in Kingston.
+uPVC, wood, aluminum-clad wood and aluminum-clad uPVC windows, in casement, awning, hung, sliding, fixed, tilt-and-turn and French casement styles. We'll help you compare materials and manufacturers for your home, budget and taste.
 
-Visit us to see window and door products in person, compare materials, colours and styles, and speak with our non-commissioned sales staff about your project. With products from multiple manufacturers, we can help you compare solutions across different price points, rather than limiting your project to a single product line.
+### Can Aaben change an existing window or door opening?
 
-Can’t make it to the showroom? Book a free in-home estimate in Napanee, and we’ll come to you.
+Yes. Our carpenters handle many custom and non-standard installations, including modified openings. We'll look at the opening, the structure around it and the exterior finish before recommending how to do it.
 
-[Financing](/financing/) is also available through Financeit, with options designed to make larger window and door projects easier to manage.
+### Does Aaben use subcontractors for installation?
 
-## Get a Free In-Home Estimate in Napanee
-
-Ready to start your window or door project? Talk to the Aaben team about your options, get recommendations for your home and receive a quote for your project.
-
-## Napanee Window and Door FAQs
-
-### What types of windows does Aaben install in Napanee?
-
-Aaben installs uPVC, wood, aluminum-clad wood and aluminum-clad uPVC windows in a wide range of styles, including casement, awning, hung, sliding, fixed, tilt-and-turn and French casement windows. Our team can help you compare materials and manufacturers based on your home, budget and design preferences.
-
-### Can Aaben replace or change an existing window or door opening?
-
-Yes. Our carpenters can accommodate many custom and non-standard installations, including projects where an existing opening needs to be modified. We’ll assess the opening, surrounding structure and exterior materials before recommending the right approach.
-
-### Does Aaben use subcontractors for window and door installation?
-
-No. Aaben does not subcontract its installation work. Our installers are Aaben employees, allowing us to maintain consistent standards from the initial consultation through to the completed installation.
+No. Our installers are Aaben employees, so the same standards apply from the first consultation to the finished installation. The only trades we subcontract are finish masonry and electrical work.
 
 ### Does Aaben offer financing?
 
-Yes. [Financing for window and door projects](/financing/) is available through Financeit, with flexible payment options available to qualified customers.
+Yes. [Financing](/financing/) is available through Financeit, with flexible payment options for qualified customers.

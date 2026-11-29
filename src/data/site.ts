@@ -23,7 +23,7 @@ export const site = {
   },
   // Most pages list 5:00 pm; the old contact page said 5:30 pm. Confirm with client.
   hours: [
-    { days: "Monday to Friday", short: "Mon–Fri", open: "7:30 am", close: "5:00 pm", note: "" },
+    { days: "Monday to Friday", short: "Mon to Fri", open: "7:30 am", close: "5:00 pm", note: "" },
     { days: "Saturday", short: "Sat", open: "10:00 am", close: "2:00 pm", note: "Closed Saturdays of holiday weekends" },
   ],
   serviceArea: {

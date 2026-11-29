@@ -26,7 +26,7 @@ const emails = [
           <a class="big tabular" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
           <a class="addr" href={site.address.mapUrl} rel="noopener"><Icon name="pin" /><span>{site.legalName}<br />{site.address.street}<br />{site.address.city}, {site.address.region} {site.address.postal}</span></a>
           <dl class="hours">
-            {site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} – {h.close}</dd></div>))}
+            {site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} to {h.close}</dd></div>))}
           </dl>
           <p class="note">{site.hours[1]!.note}.</p>
         </div>

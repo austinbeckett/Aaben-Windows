@@ -119,18 +119,24 @@ const inGroup = (item: { children?: { href: string }[] }) => item.children?.some
     z-index: 50;
     padding-top: 0.75rem;
   }
+  /* A rounded rectangle, not a pill: the logo's flat base and square corners
+     sit parallel to straight edges instead of inside a semicircle. The logo,
+     CTA and menu button share one height so every inner corner is concentric
+     (inner radius = bar radius - inset). */
   .bar {
+    --bar-r: 24px;
+    --bar-pad: 10px;
+    --inner-h: 52px;
     display: flex;
     align-items: center;
     gap: var(--space-5);
-    min-height: var(--header-h);
-    padding: 0.5rem 0.6rem 0.5rem 1.1rem;
-    border-radius: 999px;
+    padding: var(--bar-pad) var(--bar-pad) var(--bar-pad) 18px;
+    border-radius: var(--bar-r);
     transition: box-shadow 0.4s var(--ease-out);
   }
   .header--scrolled .bar { box-shadow: var(--glass-shadow-lift); }
-  .bar__logo { flex: none; display: block; border-radius: 8px; }
-  .bar__logo :global(img) { width: 104px; height: auto; }
+  .bar__logo { flex: none; display: block; border-radius: 6px; }
+  .bar__logo :global(img) { display: block; height: var(--inner-h); width: auto; }
 
   .nav { flex: 1; }
   .nav__list { display: flex; gap: 0.125rem; list-style: none; margin: 0; padding: 0; justify-content: center; }
@@ -190,13 +196,13 @@ const inGroup = (item: { children?: { href: string }[] }) => item.children?.some
   }
   .bar__phone :global(svg) { width: 1.15rem; height: 1.15rem; color: var(--green-700); }
   .bar__phone:hover { background: rgb(255 255 255 / 0.7); color: var(--green-950); }
-  .bar__cta { min-height: 3rem; }
+  .bar__cta { min-height: var(--inner-h); border-radius: calc(var(--bar-r) - var(--bar-pad)); }
   .bar__burger {
     display: none;
-    width: 3rem; height: 3rem;
+    width: var(--inner-h); height: var(--inner-h);
     place-items: center;
     border: 0;
-    border-radius: 999px;
+    border-radius: calc(var(--bar-r) - var(--bar-pad));
     background: rgb(255 255 255 / 0.75);
     box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.12);
     color: var(--green-800);
@@ -236,8 +242,7 @@ const inGroup = (item: { children?: { href: string }[] }) => item.children?.some
   }
   @media (max-width: 40rem) {
     .bar__cta { display: none; }
-    .bar { min-height: 4rem; }
-    .bar__logo :global(img) { width: 88px; }
+    .bar { --inner-h: 46px; }
   }
   @media (min-width: 66.01rem) {
     .mobile { display: none !important; }

@@ -32,7 +32,7 @@ const steps = [
     <div class="wrap est">
       <div class="form glass glass--strong glass--liquid">
         {result === "sent" && (
-          <div class="banner banner--ok" role="status"><Icon name="check" /><p><strong>Thanks, we got your request.</strong> We'll contact you within 24–48 business hours to book your visit.</p></div>
+          <div class="banner banner--ok" role="status"><Icon name="check" /><p><strong>Thanks, we got your request.</strong> We'll contact you within 24 to 48 business hours to book your visit.</p></div>
         )}
         {result === "invalid" && (
           <div class="banner banner--err" role="alert"><p><strong>We need a little more.</strong> Please enter your name and a phone number or email so we can reach you.</p></div>
@@ -46,12 +46,12 @@ const steps = [
         <div class="glass glass--clear card">
           <h2>What happens next</h2>
           <ol class="steps">{steps.map((s) => <li>{s}</li>)}</ol>
-          <p class="muted">We'll contact you within 24–48 business hours to schedule the visit.</p>
+          <p class="muted">We'll contact you within 24 to 48 business hours to schedule the visit.</p>
         </div>
         <div class="glass glass--clear card">
           <h2>Rather talk now?</h2>
           <a class="btn btn--glass tabular" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
-          <p class="muted">{site.hours[0]!.short} {site.hours[0]!.open}–{site.hours[0]!.close} · {site.hours[1]!.short} {site.hours[1]!.open}–{site.hours[1]!.close}</p>
+          <p class="muted">{site.hours[0]!.short} {site.hours[0]!.open} to {site.hours[0]!.close} · {site.hours[1]!.short} {site.hours[1]!.open} to {site.hours[1]!.close}</p>
         </div>
       </aside>
     </div>

@@ -34,7 +34,7 @@ const year = new Date().getFullYear();
       </address>
       <dl class="footer__hours">
         {site.hours.map((h) => (
-          <div><dt>{h.days}</dt><dd class="tabular">{h.open} – {h.close}{h.note && <span>{h.note}</span>}</dd></div>
+          <div><dt>{h.days}</dt><dd class="tabular">{h.open} to {h.close}{h.note && <span>{h.note}</span>}</dd></div>
         ))}
       </dl>
     </div>

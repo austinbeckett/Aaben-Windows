@@ -149,7 +149,7 @@ const formatDate = (iso?: string) =>
   <section class="section warranty" aria-labelledby="warranty-title">
     <div class="wrap warranty__inner">
       <div class="warranty__intro">
-        <h2 id="warranty-title">A warranty that means something. In writing.</h2>
+        <h2 id="warranty-title">A warranty that means something, in writing.</h2>
         <p class="lede">Every Aaben installation carries our own five-year warranty, on top of the manufacturer's warranty on the product itself.</p>
         <a class="btn btn--glass warranty__btn" href="/warranty/">Read the full warranty <Icon name="arrow" /></a>
       </div>
@@ -229,7 +229,7 @@ const formatDate = (iso?: string) =>
     <div class="wrap">
       <div class="split-head">
         <h2 id="gallery-title">Limestone, brick or siding.</h2>
-        <p class="lede">Historic homes, modified openings and custom shapes. For more than 40 years our carpenters have fitted windows and doors to every kind of Kingston house.</p>
+        <p class="lede">For more than 40 years our carpenters have fitted windows and doors to every kind of Kingston house, including historic homes, modified openings and custom shapes.</p>
       </div>
       <ul class="gallery__grid">
         {gallery.map((g) => (
@@ -258,7 +258,7 @@ const formatDate = (iso?: string) =>
           <h3>Visit the showroom</h3>
           <p><a href={site.address.mapUrl} rel="noopener">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}</a></p>
           <dl>
-            {site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} – {h.close}</dd></div>))}
+            {site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} to {h.close}</dd></div>))}
           </dl>
           <p class="area__fin">Payment plans available through Financeit. <a href="/financing/">See financing</a></p>
         </div>

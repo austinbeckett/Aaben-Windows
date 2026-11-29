@@ -6,52 +6,45 @@ category: "before-you-buy"
 image: "./images/blog-renovations-1.jpg"
 ---
 
-Sky-rocketing values, more time indoors, and ‘do we or don’t we’ renovate, are issues many homeowners are dealing with these days.
+Rising home values, more time spent indoors, and the question of whether to renovate at all: many homeowners are weighing all three right now.
 
-Our home has always been one of our biggest investments. It makes sense that we take care of that investment. This is truer than ever with home prices going up by double digits in many parts of the country.
+A home is one of the biggest investments most of us make, and with prices up by double digits in many parts of the country, it makes sense to look after it.
 
-Over the last few years, many of us have spent more time than ever in our homes…working from home, participating in online schooling, and just spending additional time at home as we learned to live with a pandemic.
+Over the last few years we've spent more time at home than ever, working, doing online school and living through a pandemic. Many Canadians realized their homes needed work, to sell for more but also to live in more comfortably: better separation between work and home, more room for family, a bigger bathroom, more natural light, upgrades that lower energy costs, a finished basement, a better outdoor space.
 
-This led many Canadians to realize that our homes could use some renovations, not just to increase sales potential but to make them more livable for the current situation. Better separation for work/home life, more room for family, a larger bathroom, more natural light, eco-upgrades to reduce costs, a finished basement, improved outdoor space, the list goes on and on.
-
-Many of these upgrades will increase the value of your home while increasing the personal use and enjoyment of your home. A 2021 list of best home improvements for resale lists kitchen, bathroom, and finishing basement as the top 3 with eco-upgrades (replacing windows, furnace, air-conditioning, etc) as #4 on the list.
+Many of these upgrades add value to your home as well as making it more enjoyable. One 2021 ranking of the best home improvements for resale put the kitchen, the bathroom and a finished basement in the top three, with eco-upgrades (new windows, furnace, air conditioning and so on) fourth.
 
 ## A smart investment
 
-Replacing windows (and doors) is a smart investment in your home. Apart from any incentives, eco-upgrades can be advertised while selling your home. Things like newer windows can reduce the cost of energy. Besides, replacing these items would mean that the new buyer doesn’t have to deal with any of those issues in the foreseeable future. On top of that, your home inspection report will come back cleaner as any home inspector would inspect all these items as part of a standard home inspection.
+New windows and doors are a smart investment. Eco-upgrades can be advertised when you sell, newer windows can lower energy costs, and a buyer won't have to deal with old windows for years. Your home inspection report will also come back cleaner, since inspectors check windows and doors as standard.
 
-If you stay in your home, you will enjoy the comfort that the new windows (and doors) bring, and the lower energy bills! Check for Government incentives, in addition to the fact that they add value to your home for resale.
+If you stay, you get the comfort and the lower energy bills. Check for government incentives too.
 
-Plus there is the added benefit of the natural light. Did you know there are many health benefits of sunshine? Getting enough exposure to sunlight every day is key to enhanced mood, better brain function, sleep quality, heart health, stress relief and even cancer prevention! Read more in this fascinating blog on The Health Benefits of Daylight. At Aaben Windows and Doors, we are big believers in increasing the amount of natural daylight in our homes and are happy to share ideas on how you can do this.
+New windows also bring in more natural light, and daily sunlight is linked to better mood, sleep, heart health and stress relief. We're big believers in bringing more daylight into a home, and we're happy to share ideas on how to do it.
 
-## So is now the right time to renovate?
+## So is now the right time?
 
-According to over half of Canadians surveyed, yes.
+Many Canadians think so. In most of the surveys* we looked at, almost one in two Canadians had renovated recently or planned to soon, mostly because of pandemic living, higher home values, or both.
 
-In most of the surveys* we looked at, respondents stated almost 1 in 2 Canadians have already done or are planning to do home renovations in the near future. Canadians are still making renovation decisions based on pandemic living and/or the higher values of home prices as their main motivation for renovating.
+The renovation industry has been busier than ever for the last couple of years, and that doesn't look like changing soon. People are split on whether they renovate for their own enjoyment or to raise the sale price, but home prices are at an all-time high: the typical price of a home in Canada had risen 26.6 per cent as of December 2021.
 
-Over the last couple of years, the renovation industry is busier than ever, and this trend doesn’t look like it is going to slow down anytime soon.
+Whatever your reason, plan carefully. On top of finding a reputable contractor and setting a budget, today's market brings its own challenges.
 
-And while people seem split on whether they are doing these renovations for their own personal use and enjoyment of their homes or to increase the sale value, there is no denying that sales prices of homes are at an all time high. The typical price of a home across the country rose 26.6 per cent in Canada as of December 2021.
+## Tips for a smooth renovation in 2022
 
-No matter why you choose to renovate, planning is essential. There are challenges homeowners face in today’s marketplace in addition to finding reputable contractors and setting a budget.
+**Don't rush.** The market may be harder now, but the basics haven't changed. Resist hiring the first contractor who's available, and do your homework. Finding the right contractor and materials may take longer, and a well-done renovation is worth the wait.
 
-## Here are a few tips to help renovations go smoothly in 2022:
+**Choose a verified, qualified contractor.** Compare quotes and pick a professional with fair prices and a good reputation. Check their warranties and ask for references. Ask who will actually work on your project: do they subcontract installations? Do they follow up once the job is done? Make sure you're happy with the answers.
 
-**Don’t rush the process.** The home renovation market may be more challenging now, but the principles for success remain the same. Resist the temptation to hire the first contractor who becomes available – don’t skip the due diligence. Finding the right contractor and obtaining the best materials for the job may take longer these days. Now more than ever, your home is your sanctuary, and a well-executed remodel is worth the wait.
+**Plan ahead.** Many contractors are still working through projects signed last year, after lockdowns and supply-chain delays. You may need to book in winter for a summer or fall project.
 
-**Find a verified and qualified contractor.** Compare quotes and choose a professional based on fair pricing and a good reputation. Hiring the right contractor is the key to success in this renovation market. Check out their warranties. Look for references. Ask who will be working on your project – for example, do they subcontract out installations? Do they follow up after the project is completed? Ask questions and make sure you are happy with the answers you get.
+**Stay flexible.** The pandemic hit the supply of building materials hard, and factory closures and production delays have made some products scarce. A reputable contractor will be upfront about what's available. Delivery may take longer, or you may need to pick a different brand or product, so have a second choice in mind.
 
-**Plan Ahead:** Many contractors are still working on projects signed last year, playing catch-up after a series of lockdowns and supply chain disruptions. Booking during Winter months may be necessary for a Summer or Fall project. Planning your project ahead is important to the success and timelines of your project.
+Aaben can help with your renovation. If you want more natural light from new windows, skylights or sun tunnels, or you're replacing windows, patio doors or other doors, [contact us for a free quote](/contact-us/).
 
-**Flexibility**: Some materials may be scarce. The supply chain for building materials and products was heavily impacted by the pandemic. Factory closures and production delays limited the availability of some products and materials. A reputable contractor will be honest and upfront with availability of products. Delivery times may be variable. You may have to wait longer for delivery or choose a different brand/product. Successful home renovators will have second option in mind in case delivery of your first choice is unavailable.
+References:
 
-**Aaben Windows and Doors** can help you with your renovation project. If you are looking to add more natural light into your home with new windows, skylights or sun tunnels, patio doors or replace existing windows or doors, [contact us for a hassle-free quote today](/contact-us/).
+\* [Abacus Data: Home renovations and COVID-19](https://abacusdata.ca/home-renovations-covid-19/)
 
-References/Sources:
-
-*[https://abacusdata.ca/home-renovations-covid-19/](https://abacusdata.ca/home-renovations-covid-19/)
-
-• [https://www.businesswire.com/news/home/20211014005035/en/Canadians-Increasingly-Investing-in-Home-Renovation-Projects-Even-After-the-Pandemic-Simply-Group-Data-Reveals](https://www.businesswire.com/news/home/20211014005035/en/Canadians-Increasingly-Investing-in-Home-Renovation-Projects-Even-After-the-Pandemic-Simply-Group-Data-Reveals)
-
-• [https://blog.remax.ca/canadian-real-estate-renovation-trends/](https://blog.remax.ca/canadian-real-estate-renovation-trends/)
+- [Business Wire: Canadians increasingly investing in home renovation projects](https://www.businesswire.com/news/home/20211014005035/en/Canadians-Increasingly-Investing-in-Home-Renovation-Projects-Even-After-the-Pandemic-Simply-Group-Data-Reveals)
+- [RE/MAX: Canadian real estate renovation trends](https://blog.remax.ca/canadian-real-estate-renovation-trends/)

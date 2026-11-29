@@ -198,7 +198,7 @@ export const doors: Product[] = [
     diagram: "entry-door",
     summary: "Steel, fiberglass, wood or aluminum-clad wood front doors, with the latest colours, glass and hardware.",
     body: [
-      "Make a great first impression and add curb appeal with a new entry door system. We carry the latest colours, hardware and styles to give your home the distinction it deserves.",
+      "Make a great first impression and add curb appeal with a new entry door system. We carry the latest colours, hardware and styles, so you can find one that suits your home.",
       "Want to see it first? Design your door online with the entrance door designer, then bring your idea to us for a free estimate.",
     ],
     image: entryDoorPic,
@@ -284,8 +284,7 @@ export const doors: Product[] = [
     diagram: "nhp-door",
     summary: "The Novatech NHP steel door system: inspired by European design, built for the Canadian winter.",
     body: [
-      "A new generation of steel doors. The Novatech High Performance (NHP) door system, from our partners at Novatech and Entryguard, takes its cue from European design and is built for the harsh Canadian winter and higher energy-performance ratings.",
-      "Aaben is excited to carry it.",
+      "The Novatech High Performance (NHP) door system is a new generation of steel door from our partners at Novatech and Entryguard. It takes its cue from European design and is built for harsh Canadian winters and higher energy-performance ratings.",
     ],
     image: nhpDoorPic,
     imageAlt: "Novatech NHP high-performance entry door",

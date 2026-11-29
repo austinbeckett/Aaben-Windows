@@ -51,7 +51,7 @@ const href = (p: (typeof posts)[number]) => `/${p.data.category}/${p.id}/`;
 <style>
   .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-6); align-items: center; --pad: 12px; padding: var(--pad); color: inherit; text-decoration: none; transition: box-shadow 0.4s var(--ease-out); }
   .lead:hover { box-shadow: var(--glass-shadow-lift); }
-  .lead__img :global(img) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
+  .lead__img :global(img) { width: 100%; height: auto; border-radius: calc(var(--radius-lg) - var(--pad)); }
   .lead__text { padding: var(--space-5) var(--space-6) var(--space-5) 0; }
   .lead__text h2 { margin: var(--space-3) 0 var(--space-4); }
   .lead__text p:not(.meta) { color: var(--ink-soft); margin-bottom: var(--space-5); }
@@ -59,7 +59,7 @@ const href = (p: (typeof posts)[number]) => `/${p.data.category}/${p.id}/`;
   .posts { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: var(--space-5); }
   .post { display: grid; gap: var(--space-3); align-content: start; height: 100%; --pad: 10px; padding: var(--pad) var(--pad) var(--space-5); color: inherit; text-decoration: none; transition: box-shadow 0.4s var(--ease-out), translate 0.4s var(--ease-out); }
   .post:hover { box-shadow: var(--glass-shadow-lift); translate: 0 -2px; }
-  .post__img :global(img) { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: calc(var(--radius-lg) - var(--pad)); }
+  .post__img :global(img) { width: 100%; height: auto; border-radius: calc(var(--radius-lg) - var(--pad)); }
   .post .meta, .post h3, .post__desc { padding-inline: var(--space-3); }
   .post h3 { font-size: var(--step-1); }
   .post__desc { font-size: 1rem; color: var(--ink-soft); }
