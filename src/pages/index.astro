@@ -18,10 +18,13 @@ import Icon from "../components/Icon.astro";
 import { site } from "../data/site";
 import { windows, doors } from "../data/products";
 
-import heroLake from "../assets/scraped/aaben-windows-doors-3-scaled.jpg";
-import heroLakeWindow from "../assets/scraped/aaben-windows-doors-portfoilio_7.jpg";
-import heroStone from "../assets/scraped/aaben-windows-doors-portfoilio_34.jpg";
-import heroHouse from "../assets/scraped/aaben-windows-doors-portfoilio_9.jpg";
+import heroBay from "../assets/scraped/aaben-windows-doors-portfoilio_31.jpg";
+import heroRedDoor from "../assets/scraped/aaben-windows-doors-portfoilio_30.jpg";
+import heroLimestone from "../assets/scraped/aaben-windows-doors-portfoilio_27.jpg";
+import heroWhiteDoor from "../assets/scraped/aaben-windows-doors-portfoilio.jpg";
+import heroFrench from "../assets/scraped/aaben-windows-doors-portfoilio_17.jpg";
+import heroYellow from "../assets/scraped/aaben-windows-doors-portfoilio_6.jpg";
+import heroModern from "../assets/scraped/aaben-windows-doors-portfoilio_23.jpg";
 import crewTruck from "../assets/scraped/aaben-windows-doors-4-scaled.jpg";
 import g1 from "../assets/scraped/aaben-windows-doors-portfoilio_41.jpg";
 import g2 from "../assets/scraped/aaben-windows-doors-portfoilio_17.jpg";
@@ -31,10 +34,13 @@ import g5 from "../assets/scraped/aaben-windows-doors-portfoilio_14.jpg";
 import g6 from "../assets/scraped/aaben-windows-doors-portfoilio_22.jpg";
 
 const slides = [
-  { src: heroLake, alt: "Wall of new sliding windows looking out over Lake Ontario", position: "50% 50%" },
-  { src: heroLakeWindow, alt: "New picture window and arched window framing a lake view", position: "35% 50%" },
-  { src: heroStone, alt: "New white casement windows set in a limestone wall", position: "50% 50%" },
-  { src: heroHouse, alt: "Brick two-storey home with new white windows throughout", position: "50% 50%" },
+  { src: heroBay, alt: "Bay windows on a bright stucco home under a blue sky", position: "50% 55%" },
+  { src: heroRedDoor, alt: "Red entry door with decorative glass in a brick porch", position: "50% 45%" },
+  { src: heroLimestone, alt: "Dark-framed casement window set in a limestone wall", position: "50% 50%" },
+  { src: heroWhiteDoor, alt: "White craftsman entry door with glass sidelights", position: "50% 45%" },
+  { src: heroFrench, alt: "Red French door with a transom of windows above", position: "50% 50%" },
+  { src: heroYellow, alt: "Bright yellow front door on a log home", position: "50% 45%" },
+  { src: heroModern, alt: "Modern black entry door with a tall glass sidelight", position: "50% 50%" },
 ];
 
 const makers = [
@@ -317,20 +323,6 @@ const gallery = [
     overflow: hidden;
     background: var(--sky-200);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
-  }
-  .arch::before {
-    /* centre muntin, like the arch in the Aaben logo */
-    content: "";
-    position: absolute;
-    z-index: 2;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 6px;
-    translate: -50% 0;
-    background: linear-gradient(90deg, rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.95) 50%, rgb(255 255 255 / 0.5));
-    box-shadow: 0 0 0 0.5px rgb(173 156 103 / 0.6), 0 4px 10px rgb(13 42 29 / 0.25);
-    pointer-events: none;
   }
   .arch::after {
     /* reflection across the glass */
