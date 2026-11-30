@@ -20,7 +20,7 @@ const isPairs = (row: Row) => {
   {rows.map((row, r) => (
     <div class="mullion__row">
       <h3 class="mullion__label"><a href={row.href}>{row.label} <Icon name="arrow" /></a></h3>
-      <ul class:list={["mullion__panes", { "mullion__panes--pairs": isPairs(row) }]}>
+      <ul class:list={["mullion__panes", { "mullion__panes--pairs": isPairs(row) }]} data-reveal-stagger>
         {(limit ? row.items.slice(0, limit) : row.items).map((p) => {
           const href = `/${p.category}/${p.slug}/`;
           return (

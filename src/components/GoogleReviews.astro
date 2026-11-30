@@ -49,7 +49,7 @@ const tint = (name: string) => colors[[...name].reduce((a, c) => a + c.charCodeA
     </div>
 
     <div class="greviews__viewport">
-      <ul class="greviews__track" data-track tabindex="0" aria-label="Customer reviews">
+      <ul class="greviews__track" data-track data-reveal-stagger tabindex="0" aria-label="Customer reviews">
         {list.map((r) => (
           <li class="card glass glass--strong">
             <span class="card__src" title={`${r.source} review`}>{r.source === "Google" ? <GoogleMarks mark="google" /> : <span class="card__srctxt">{r.source}</span>}</span>

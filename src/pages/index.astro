@@ -179,7 +179,7 @@ const gallery = [
       </div>
       <div class="gallery__grid">
         {[gallery.slice(0, 3), gallery.slice(3, 7), gallery.slice(7)].map((row) => (
-          <ul class="gallery__row">
+          <ul class="gallery__row" data-reveal-stagger>
             {row.map((g) => (
               <li class="glass glass--clear" style={`--ar:${(g.src.width / g.src.height).toFixed(3)}`}><Image src={g.src} alt={g.alt} widths={[360, 560, 800]} sizes="(max-width: 40rem) 46vw, 40vw" /></li>
             ))}
