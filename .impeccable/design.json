@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-29T21:29:30+00:00",
+  "generatedAt": "2026-11-30T04:17:24+00:00",
   "title": "Design System: Aaben Windows and Doors",
   "extensions": {
     "colorMeta": {
@@ -398,6 +398,11 @@
         "purpose": "The two sky cloud layers."
       },
       {
+        "name": "scroll-reveal",
+        "value": "opacity 0.6s and translate 8px to 0 over 0.8s, ease-out; 40ms stagger capped at 5 steps",
+        "purpose": "Content entering the viewport on scroll (scripts/reveal.ts); off under reduced motion."
+      },
+      {
         "name": "reduced-motion",
         "value": "all animation and transition durations 0.01ms; pointer sheen disabled",
         "purpose": "prefers-reduced-motion: reduce."
@@ -551,6 +556,7 @@
       "Do show photos at their own proportions and choose the banner, side or portrait page-header layout the image supports.",
       "Do draw window and door styles partly open with the sky visible through the gap.",
       "Do use the exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) with slow durations (0.35s for controls, up to 1.8s for photo crossfades), and stop all motion under reduced motion.",
+      "Do keep scroll motion barely there: content fades in with an 8px lift over 0.6s as it enters, lists stagger 40ms (capped at six), nothing already on screen animates, and none of it runs under reduced motion.",
       "Do keep text on the sky in green-950 so it holds contrast over blue."
     ],
     "donts": [
