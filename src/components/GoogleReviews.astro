@@ -12,7 +12,7 @@ import googleLogo from "../assets/logos/google.svg";
 
 interface Props { heading?: string; intro?: string; featuredOnly?: boolean; id?: string }
 const {
-  heading = "What our customers wrote",
+  heading = "Don't just take our word for it.",
   intro = "Reviews left on Google, Houzz and the Better Business Bureau.",
   featuredOnly = true,
   id = "reviews",
@@ -125,7 +125,11 @@ const tint = (name: string) => colors[[...name].reduce((a, c) => a + c.charCodeA
   .greviews__track {
     list-style: none;
     margin: 0;
-    padding: 16px var(--edge) 36px;
+    /* A scroller clips its overflow, so the bottom padding must clear the
+       card shadow (24px offset + 48px blur - 24px spread = 48px) with room
+       to fade; the negative margin keeps the nav buttons where they were. */
+    padding: 16px var(--edge) 72px;
+    margin-bottom: -36px;
     scroll-padding-inline: var(--edge);
     display: grid;
     grid-auto-flow: column;
@@ -151,7 +155,7 @@ const tint = (name: string) => colors[[...name].reduce((a, c) => a + c.charCodeA
   .card__name { display: block; font-weight: 650; color: var(--green-900); }
   .card__date { display: block; font-size: var(--step--1); color: var(--ink-soft); }
 
-  .greviews__nav { display: flex; justify-content: flex-end; gap: var(--space-2); margin: 0 var(--edge); }
+  .greviews__nav { position: relative; display: flex; justify-content: flex-end; gap: var(--space-2); margin: 0 var(--edge); }
   .navbtn { display: grid; place-items: center; width: 3rem; height: 3rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / 0.85); box-shadow: var(--glass-shadow); color: var(--green-900); cursor: pointer; transition: background-color 0.2s, opacity 0.2s; }
   .navbtn:hover { background: #fff; }
   .navbtn:disabled { opacity: 0.4; cursor: default; }
