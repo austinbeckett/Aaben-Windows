@@ -1,5 +1,5 @@
-// Panes arrive on scroll: each glass pane rises out of the sky and catches
-// the light (see the Reveal block in global.css). Content is visible unless
+// Content fades in with a small lift as it scrolls into view (see the
+// Reveal block in global.css). Content is visible unless
 // this script runs, and nothing moves under reduced motion.
 //
 // Opacity only ever lands on a glass pane itself or on something with no glass
@@ -75,15 +75,32 @@ export function initReveal() {
 
   document.documentElement.classList.add("reveal-ready");
 
+  const left = new Set(pending);
+  const reveal = (el: Element) => {
+    show(el);
+    io.unobserve(el);
+    left.delete(el);
+    if (!left.size) window.removeEventListener("scroll", onScroll);
+  };
+
   const io = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        show(entry.target);
-        io.unobserve(entry.target);
-      }
+      for (const entry of entries) if (entry.isIntersecting) reveal(entry.target);
     },
     { rootMargin: "0px 0px -6% 0px" },
   );
   pending.forEach((el) => io.observe(el));
+
+  // A fast fling or a jump to the bottom can carry an element past the
+  // observer without it ever intersecting. Once scrolling settles, show
+  // anything that is above the bottom of the screen.
+  let settle = 0;
+  function onScroll() {
+    clearTimeout(settle);
+    settle = window.setTimeout(() => {
+      const vh = window.innerHeight;
+      left.forEach((el) => { if (el.getBoundingClientRect().top < vh) reveal(el); });
+    }, 150);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
 }

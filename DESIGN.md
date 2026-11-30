@@ -287,7 +287,7 @@ The homepage hero: a clear-glass arch bezel with the gold rim, the photo set ins
 - **Do** show photos at their own proportions and choose the banner, side or portrait page-header layout the image supports.
 - **Do** draw window and door styles partly open with the sky visible through the gap.
 - **Do** use the exponential ease-out (cubic-bezier(0.16, 1, 0.3, 1)) with slow durations (0.35s for controls, up to 1.8s for photo crossfades), and stop all motion under reduced motion.
-- **Do** let panes arrive on scroll: a 20px rise and fade over 0.7s with one pass of sunlight across the glass, lists staggered 70ms and capped at six steps, nothing already on screen animating, and none of it under reduced motion.
+- **Do** keep scroll motion barely there: content fades in with an 8px lift over 0.6s as it enters, lists stagger 40ms (capped at six), nothing already on screen animates, and none of it runs under reduced motion.
 - **Do** keep text on the sky in green-950 so it holds contrast over blue.
 
 ### Don't:
