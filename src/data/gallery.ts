@@ -1,5 +1,8 @@
 // Aaben project photos (from the aaben.com photo gallery).
 import type { ImageMetadata } from "astro";
+import bathroom from "../assets/scraped/bathroom-windows-1-e1698779131631.jpg";
+import kitchen from "../assets/scraped/kitchen-windows-doors-1-e1685479097147.jpg";
+import dining from "../assets/scraped/kitchen-windows-doors-2-1-e1698779101558.jpg";
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/scraped/aaben-windows-doors-portfoilio*.jpg", { eager: true });
 const alts: Record<string, string> = {
   "aaben-windows-doors-portfoilio.jpg": "White entry door with sidelights and decorative glass",
@@ -50,8 +53,17 @@ const alts: Record<string, string> = {
   "aaben-windows-doors-portfoilio_46.jpg": "Kitchen with new windows"
 };
 const order = ["aaben-windows-doors-portfoilio.jpg", "aaben-windows-doors-portfoilio_2.jpg", "aaben-windows-doors-portfoilio_3.jpg", "aaben-windows-doors-portfoilio_4.jpg", "aaben-windows-doors-portfoilio_5.jpg", "aaben-windows-doors-portfoilio_6.jpg", "aaben-windows-doors-portfoilio_7.jpg", "aaben-windows-doors-portfoilio_8.jpg", "aaben-windows-doors-portfoilio_9.jpg", "aaben-windows-doors-portfoilio_10.jpg", "aaben-windows-doors-portfoilio_11.jpg", "aaben-windows-doors-portfoilio_12.jpg", "aaben-windows-doors-portfoilio_13.jpg", "aaben-windows-doors-portfoilio_14.jpg", "aaben-windows-doors-portfoilio_15.jpg", "aaben-windows-doors-portfoilio_16.jpg", "aaben-windows-doors-portfoilio_17.jpg", "aaben-windows-doors-portfoilio_18.jpg", "aaben-windows-doors-portfoilio_19.jpg", "aaben-windows-doors-portfoilio_20.jpg", "aaben-windows-doors-portfoilio_21.jpg", "aaben-windows-doors-portfoilio_22.jpg", "aaben-windows-doors-portfoilio_23.jpg", "aaben-windows-doors-portfoilio_24.jpg", "aaben-windows-doors-portfoilio_25.jpg", "aaben-windows-doors-portfoilio_26.jpg", "aaben-windows-doors-portfoilio_27.jpg", "aaben-windows-doors-portfoilio_28.jpg", "aaben-windows-doors-portfoilio_29.jpg", "aaben-windows-doors-portfoilio_30.jpg", "aaben-windows-doors-portfoilio_31.jpg", "aaben-windows-doors-portfoilio_32.jpg", "aaben-windows-doors-portfoilio_33.jpg", "aaben-windows-doors-portfoilio_34.jpg", "aaben-windows-doors-portfoilio_35.jpg", "aaben-windows-doors-portfoilio_36.jpg", "aaben-windows-doors-portfoilio_37.jpg", "aaben-windows-doors-portfoilio_38.jpg", "aaben-windows-doors-portfoilio_39.jpg", "aaben-windows-doors-portfoilio_40.jpg", "aaben-windows-doors-portfoilio_41.jpg", "aaben-windows-doors-portfoilio_42.jpg", "aaben-windows-doors-portfoilio_43.jpg", "aaben-windows-doors-portfoilio_44.jpg", "aaben-windows-doors-portfoilio_45.jpg", "aaben-windows-doors-portfoilio_46.jpg"];
-export const projectPhotos = order.map((name) => {
-  const mod = files[`../assets/scraped/${name}`];
-  if (!mod) throw new Error(`Missing gallery photo ${name}`);
-  return { src: mod.default, alt: alts[name] ?? "Aaben window and door project" };
-});
+// The three "Inspiration" photos from the old aaben.com homepage slider.
+const inspiration = [
+  { src: bathroom, alt: "Bathroom with a clawfoot tub, a skylight and black-framed windows" },
+  { src: kitchen, alt: "Kitchen with skylights in a wood ceiling and a wide picture window" },
+  { src: dining, alt: "Bright dining area opening through French doors onto a deck" },
+];
+export const projectPhotos = [
+  ...order.map((name) => {
+    const mod = files[`../assets/scraped/${name}`];
+    if (!mod) throw new Error(`Missing gallery photo ${name}`);
+    return { src: mod.default, alt: alts[name] ?? "Aaben window and door project" };
+  }),
+  ...inspiration,
+];
