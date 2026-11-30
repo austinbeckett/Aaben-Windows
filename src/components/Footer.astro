@@ -9,7 +9,7 @@ import khba from "../assets/scraped/badges/logos_0006_Layer-4.jpg";
 import wsib from "../assets/scraped/badges/HSEPBadges2026_DIGITAL_270x180_EN_Member_0.png";
 import bestOf from "../assets/scraped/badges/badge_gold_T2zVht.png";
 import bbb from "../assets/scraped/badges/BBB_ABSeal_H_7469_CA-4223x1974-baa03ee-scaled.png";
-import financeit from "../assets/scraped/badges/250x250-Payment-plans-available-A.png";
+import financeit from "../assets/logos/financeit.png";
 
 const badges = [
   { src: energyStar, alt: "Energy Star retailer", href: "https://natural-resources.canada.ca/energy-efficiency/energy-star/products/retailersdealers" },
@@ -18,7 +18,7 @@ const badges = [
   { src: khba, alt: "Kingston Home Builders' Association member", href: "https://www.khba.ca/" },
   { src: chamber, alt: "Kingston Chamber of Commerce member", href: "https://www.kingstonchamber.ca/" },
   { src: bestOf, alt: "Best of Kingston Area 2026", href: "https://bestofkingstonarea.com/listings/home-garden/?cat=all&listings_badges=all&listings_campaign=T2zVht&search_by=aaben" },
-  { src: financeit, alt: "Payment plans available through Financeit", href: site.financeitUrl },
+  { src: financeit, alt: "Payment plans available through Financeit", href: site.financeitUrl, h: 22 },
 ];
 const year = new Date().getFullYear();
 ---
@@ -49,7 +49,7 @@ const year = new Date().getFullYear();
   <div class="wrap footer__badges">
     <ul>
       {badges.map((b) => (
-        <li><a href={b.href} rel="noopener"><Image src={b.src} alt={b.alt} height={64} densities={[1, 2]} /></a></li>
+        <li><a href={b.href} rel="noopener" style={b.h ? `--h:${b.h}px` : undefined}><Image src={b.src} alt={b.alt} height={b.h ? b.h * 2 : 64} densities={[1, 2]} /></a></li>
       ))}
     </ul>
   </div>
@@ -104,9 +104,9 @@ const year = new Date().getFullYear();
 
   .footer__badges { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid rgb(255 255 255 / 0.12); }
   .footer__badges ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
-  .footer__badges a { display: block; padding: var(--space-2) var(--space-3); background: rgb(255 255 255 / 0.92); border-radius: var(--radius-sm); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.14); transition: transform 0.3s var(--ease-out); }
+  .footer__badges a { display: flex; align-items: center; min-height: calc(48px + 2 * var(--space-2)); padding: var(--space-2) var(--space-3); background: rgb(255 255 255 / 0.92); border-radius: var(--radius-sm); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.14); transition: transform 0.3s var(--ease-out); }
   .footer__badges a:hover { transform: translateY(-2px); }
-  .footer__badges :global(img) { height: 48px; width: auto; }
+  .footer__badges :global(img) { height: var(--h, 48px); width: auto; }
 
   .footer__bottom {
     display: flex;
