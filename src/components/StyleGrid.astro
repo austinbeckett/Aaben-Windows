@@ -8,12 +8,19 @@ type Row = { label: string; href: string; items: Product[]; more?: string };
 // `limit` shows the first N styles per row, with a link to the full family.
 interface Props { rows: Row[]; current?: string; extras?: { label: string; href: string }[]; limit?: number }
 const { rows, current, extras = [], limit } = Astro.props;
+// On phones the panes sit three across; a count that would strand one pane on
+// its own row (4 doors, say) goes two across instead.
+const isPairs = (row: Row) => {
+  const shown = limit ? Math.min(limit, row.items.length) : row.items.length;
+  const n = shown + (limit && row.items.length > limit ? 1 : 0);
+  return n % 3 !== 0 && n % 2 === 0;
+};
 ---
 <div class="mullion glass glass--strong">
   {rows.map((row, r) => (
     <div class="mullion__row">
       <h3 class="mullion__label"><a href={row.href}>{row.label} <Icon name="arrow" /></a></h3>
-      <ul class="mullion__panes">
+      <ul class:list={["mullion__panes", { "mullion__panes--pairs": isPairs(row) }]}>
         {(limit ? row.items.slice(0, limit) : row.items).map((p) => {
           const href = `/${p.category}/${p.slug}/`;
           return (
@@ -89,5 +96,9 @@ const { rows, current, extras = [], limit } = Astro.props;
     .mullion__panes > li:nth-child(3n + 1) { border-left: 0; }
     .mullion__panes > li:nth-child(-n + 3) { border-top: 0; }
     .mullion__extra { grid-column: 1 / -1; }
+    .mullion__panes--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mullion__panes--pairs > li:nth-child(n) { border-left: 1px solid rgb(29 79 55 / 0.12); border-top: 1px solid rgb(29 79 55 / 0.12); }
+    .mullion__panes--pairs > li:nth-child(2n + 1) { border-left: 0; }
+    .mullion__panes--pairs > li:nth-child(-n + 2) { border-top: 0; }
   }
 </style>

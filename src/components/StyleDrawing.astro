@@ -1,83 +1,191 @@
 ---
 // Each window and door style drawn partly open, seen from inside the house:
-// the frame, the sky outside showing through the gap, and the sash or door
-// in its open position (swung, slid or tilted). Sashes that open outward
-// look smaller (they move away); ones that open inward look larger.
+// the frame and sill, the sky outside showing through the gap, and the sash
+// or door in its open position (swung, slid or tilted). Sashes that open
+// outward look smaller (they move away); ones that open inward look larger.
+//
+// Every leaf is a quad (top-left, top-right, bottom-right, bottom-left).
+// A glazed sash is drawn as a white profile with glass inset by its rail
+// widths; a solid door is a white slab with lights and panels placed in the
+// leaf's own (u, v) space so they follow its perspective.
 import type { Diagram } from "../data/products";
 
 interface Props { type: Diagram; class?: string }
 const { type, class: className } = Astro.props;
 
-type R = [number, number, number, number];
-type Pane = { pts?: string; rect?: R; glass?: boolean };
-type Shape = { frame: R; opening: R; panes: Pane[]; handle?: [number, number]; glint?: boolean; door?: boolean };
+type P = [number, number];
+type Quad = [P, P, P, P];
+type R = [number, number, number, number]; // x, y, w, h
+type UV = [number, number, number, number]; // u0, v0, u1, v1
+type Leaf = {
+  quad: Quad;
+  inset?: [number, number, number, number]; // rail widths: top, right, bottom, left
+  solid?: { lights?: UV[]; panels?: UV[] };
+  handle?: { at: [number, number]; dir: "v" | "h" };
+};
+type Shape = { frame: R; opening: R; sill: R; leaves: Leaf[] };
 
-const W: R = [10, 10, 80, 120]; // window frame
-const WO: R = [17, 17, 66, 106]; // window opening
-const D: R = [22, 4, 56, 132]; // single door frame
-const DO: R = [28, 10, 44, 128]; // single door opening
-const DD: R = [8, 4, 84, 132]; // double door frame
-const DDO: R = [14, 10, 72, 128]; // double door opening
+const rect = (x: number, y: number, w: number, h: number): Quad => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]];
+
+// Windows: frame 10..90 x 10..130 with a sill under it.
+const W: R = [10, 10, 80, 120];
+const WO: R = [17, 17, 66, 106];
+const WS: R = [5, 129, 90, 6];
+const WIN = [5, 5, 5, 5] as [number, number, number, number];
+// Doors: frame down to a threshold; doors carry a deeper bottom rail.
+const D: R = [22, 6, 56, 128];
+const DO: R = [28, 12, 44, 120];
+const DD: R = [8, 6, 84, 128];
+const DDO: R = [14, 12, 72, 120];
+const DOOR = [5, 4, 9, 4] as [number, number, number, number];
 
 const shapes: Record<Diagram, Shape> = {
   // hinged at the top, bottom pushed outward
-  awning: { frame: W, opening: WO, panes: [{ pts: "17,17 83,17 77,96 23,96" }], handle: [50, 92] },
+  awning: { frame: W, opening: WO, sill: WS, leaves: [
+    { quad: [[17, 17], [83, 17], [77, 96], [23, 96]], inset: WIN, handle: { at: [0.5, 0.97], dir: "h" } },
+  ] },
   // hinged at the left, swung outward
-  casement: { frame: W, opening: WO, panes: [{ pts: "17,17 61,28 61,112 17,123" }], handle: [57, 70] },
+  casement: { frame: W, opening: WO, sill: WS, leaves: [
+    { quad: [[17, 17], [61, 28], [61, 112], [17, 123]], inset: WIN, handle: { at: [0.94, 0.5], dir: "v" } },
+  ] },
   // lower sash raised in front of the upper one
-  hung: { frame: W, opening: WO, panes: [{ rect: [17, 17, 66, 53] }, { rect: [17, 44, 66, 52] }], handle: [50, 94] },
+  hung: { frame: W, opening: WO, sill: WS, leaves: [
+    { quad: rect(17, 17, 66, 53), inset: WIN },
+    { quad: rect(17, 44, 66, 52), inset: WIN, handle: { at: [0.5, 0.05], dir: "h" } },
+  ] },
   // left sash slid to the right, in front of the right sash
-  slider: { frame: W, opening: WO, panes: [{ rect: [50, 17, 33, 106] }, { rect: [38, 17, 33, 106] }], handle: [41, 70] },
-  // fixed glass, closed
-  fixed: { frame: W, opening: WO, panes: [{ rect: [17, 17, 66, 106] }], glint: true },
+  slider: { frame: W, opening: WO, sill: WS, leaves: [
+    { quad: rect(50, 17, 33, 106), inset: WIN },
+    { quad: rect(38, 17, 33, 106), inset: WIN, handle: { at: [0.08, 0.5], dir: "v" } },
+  ] },
+  // fixed glass, closed: glazed straight into the frame
+  fixed: { frame: W, opening: WO, sill: WS, leaves: [{ quad: rect(17, 17, 66, 106), inset: [0, 0, 0, 0] }] },
   // tilted in at the top, toward the room
-  "tilt-turn": { frame: W, opening: WO, panes: [{ pts: "11,34 89,34 83,123 17,123" }], handle: [50, 40] },
+  "tilt-turn": { frame: W, opening: WO, sill: WS, leaves: [
+    { quad: [[12, 34], [88, 34], [83, 123], [17, 123]], inset: WIN, handle: { at: [0.94, 0.5], dir: "v" } },
+  ] },
   // two sashes swung into the room from the middle
-  "french-casement": { frame: W, opening: WO, panes: [{ pts: "17,17 38,9 38,131 17,123" }, { pts: "83,17 62,9 62,131 83,123" }] },
+  "french-casement": { frame: W, opening: WO, sill: WS, leaves: [
+    { quad: [[17, 17], [38, 12], [38, 128], [17, 123]], inset: [5, 4, 5, 4], handle: { at: [0.82, 0.5], dir: "v" } },
+    { quad: [[62, 12], [83, 17], [83, 123], [62, 128]], inset: [5, 4, 5, 4], handle: { at: [0.18, 0.5], dir: "v" } },
+  ] },
   // door swung into the home on its left hinges
-  "entry-door": { door: true, frame: D, opening: DO, panes: [{ pts: "28,10 58,1 58,139 28,138" }, { pts: "34,18 52,13 52,47 34,50", glass: true }], handle: [54, 78] },
+  "entry-door": { frame: D, opening: DO, sill: [18, 132, 64, 4], leaves: [
+    { quad: [[28, 12], [56, 7], [56, 135], [28, 132]], handle: { at: [0.84, 0.52], dir: "v" },
+      solid: { lights: [[0.2, 0.07, 0.8, 0.33]], panels: [[0.2, 0.42, 0.8, 0.64], [0.2, 0.71, 0.8, 0.93]] } },
+  ] },
   // left panel slid across in front of the right panel
-  "sliding-door": { door: true, frame: DD, opening: DDO, panes: [{ rect: [50, 10, 36, 128] }, { rect: [36, 10, 36, 128] }], handle: [39, 76] },
+  "sliding-door": { frame: DD, opening: DDO, sill: [4, 132, 92, 4], leaves: [
+    { quad: rect(50, 12, 36, 120), inset: DOOR },
+    { quad: rect(36, 12, 36, 120), inset: DOOR, handle: { at: [0.06, 0.5], dir: "v" } },
+  ] },
   // two doors swung into the room from the middle
-  "french-door": { door: true, frame: DD, opening: DDO, panes: [{ pts: "14,10 36,3 36,137 14,138" }, { pts: "86,10 64,3 64,137 86,138" }] },
+  "french-door": { frame: DD, opening: DDO, sill: [4, 132, 92, 4], leaves: [
+    { quad: [[14, 12], [36, 7], [36, 135], [14, 132]], inset: DOOR, handle: { at: [0.84, 0.52], dir: "v" } },
+    { quad: [[64, 7], [86, 12], [86, 132], [64, 135]], inset: DOOR, handle: { at: [0.16, 0.52], dir: "v" } },
+  ] },
   // tilted in at the top
-  "tilt-turn-door": { door: true, frame: D, opening: DO, panes: [{ pts: "23,30 77,30 72,138 28,138" }], handle: [50, 36] },
+  "tilt-turn-door": { frame: D, opening: DO, sill: [18, 132, 64, 4], leaves: [
+    { quad: [[25, 30], [75, 30], [72, 132], [28, 132]], inset: DOOR, handle: { at: [0.92, 0.5], dir: "v" } },
+  ] },
   // insulated steel door swung in, with a tall glass light
-  "nhp-door": { door: true, frame: D, opening: DO, panes: [{ pts: "28,10 58,1 58,139 28,138" }, { pts: "35,20 40,19 40,118 35,119", glass: true }], handle: [54, 78] },
+  "nhp-door": { frame: D, opening: DO, sill: [18, 132, 64, 4], leaves: [
+    { quad: [[28, 12], [56, 7], [56, 135], [28, 132]], handle: { at: [0.84, 0.52], dir: "v" },
+      solid: { lights: [[0.2, 0.07, 0.44, 0.92]] } },
+  ] },
 };
 
+// Point in a quad from (u, v) in the unit square, bilinear.
+const at = (q: Quad, u: number, v: number): P => {
+  const top: P = [q[0][0] + (q[1][0] - q[0][0]) * u, q[0][1] + (q[1][1] - q[0][1]) * u];
+  const bot: P = [q[3][0] + (q[2][0] - q[3][0]) * u, q[3][1] + (q[2][1] - q[3][1]) * u];
+  return [top[0] + (bot[0] - top[0]) * v, top[1] + (bot[1] - top[1]) * v];
+};
+const sub = (q: Quad, [u0, v0, u1, v1]: UV): Quad => [at(q, u0, v0), at(q, u1, v0), at(q, u1, v1), at(q, u0, v1)];
+
+// Shrink a clockwise quad by a different width on each edge.
+const inset = (q: Quad, d: [number, number, number, number]): Quad => {
+  const lines = q.map((p, i) => {
+    const n = q[(i + 1) % 4];
+    const len = Math.hypot(n[0] - p[0], n[1] - p[1]);
+    const dx = (n[0] - p[0]) / len, dy = (n[1] - p[1]) / len;
+    return { p: [p[0] - dy * d[i], p[1] + dx * d[i]] as P, d: [dx, dy] as P };
+  });
+  return q.map((_, i) => {
+    const a = lines[(i + 3) % 4], b = lines[i];
+    const den = a.d[0] * b.d[1] - a.d[1] * b.d[0];
+    const t = ((b.p[0] - a.p[0]) * b.d[1] - (b.p[1] - a.p[1]) * b.d[0]) / den;
+    return [a.p[0] + a.d[0] * t, a.p[1] + a.d[1] * t] as P;
+  }) as Quad;
+};
+
+const pts = (q: Quad) => q.map((p) => p.map((n) => +n.toFixed(2)).join(",")).join(" ");
+const line = (a: P, b: P) => `M${a[0].toFixed(2)} ${a[1].toFixed(2)}L${b[0].toFixed(2)} ${b[1].toFixed(2)}`;
+// Two diagonal reflections across a pane of glass.
+const width = (g: Quad) => Math.min(g[1][0] - g[0][0], g[2][0] - g[3][0]);
+const glint = (g: Quad) => line(at(g, 0.16, 0.42), at(g, 0.62, 0.14)) + line(at(g, 0.16, 0.6), at(g, 0.86, 0.17));
+
 const s = shapes[type];
+const uid = `sd${Math.random().toString(36).slice(2, 8)}`;
 const [fx, fy, fw, fh] = s.frame;
 const [ox, oy, ow, oh] = s.opening;
-const solidDoor = s.door && (type === "entry-door" || type === "nhp-door");
+const [sx, sy, sw, sh] = s.sill;
+
+const leaves = s.leaves.map((l) => {
+  const glass = l.inset ? [inset(l.quad, l.inset)] : [];
+  const lights = l.solid?.lights?.map((uv) => sub(l.quad, uv)) ?? [];
+  const panels = l.solid?.panels?.map((uv) => sub(l.quad, uv)) ?? [];
+  let lever: string | undefined;
+  if (l.handle) {
+    const [u, v] = l.handle.at;
+    const h = at(l.quad, u, v);
+    lever = l.handle.dir === "v" ? line(h, [h[0], h[1] + 6]) : line([h[0] - 3, h[1]], [h[0] + 3, h[1]]);
+  }
+  return { outer: l.quad, glass, lights, panels, lever };
+});
 ---
 <svg class:list={["style-drawing", className]} viewBox="0 0 100 140" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${uid}-sky`} x1="0" y1="0" x2="0" y2="1">
+      <stop class="sd-sky-top" offset="0" />
+      <stop class="sd-sky-bottom" offset="1" />
+    </linearGradient>
+    <linearGradient id={`${uid}-glass`} x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f4fbfe" />
+      <stop offset="1" stop-color="#d4eefa" />
+    </linearGradient>
+  </defs>
+  <rect class="sd-sill" x={sx} y={sy} width={sw} height={sh} rx="1" />
   <rect class="sd-frame" x={fx} y={fy} width={fw} height={fh} rx="1.5" />
-  <rect class="sd-outside" x={ox} y={oy} width={ow} height={oh} />
-  {s.panes.map((p, i) => {
-    const cls = solidDoor && i === 0 ? "sd-slab" : p.glass ? "sd-light" : "sd-sash";
-    return p.rect
-      ? <rect class={cls} x={p.rect[0]} y={p.rect[1]} width={p.rect[2]} height={p.rect[3]} />
-      : <polygon class={cls} points={p.pts} />;
-  })}
-  {s.glint && <path class="sd-glint" d="M30 50 L48 32 M30 68 L64 34" />}
-  {s.handle && <circle class="sd-handle" cx={s.handle[0]} cy={s.handle[1]} r="2" />}
+  <rect class="sd-opening" x={ox} y={oy} width={ow} height={oh} fill={`url(#${uid}-sky)`} />
+  {leaves.map((l) => (
+    <g>
+      <polygon class="sd-leaf" points={pts(l.outer)} />
+      {[...l.glass, ...l.lights].map((g) => (
+        <>
+          <polygon class="sd-glass" points={pts(g)} fill={`url(#${uid}-glass)`} />
+          {width(g) >= 18 && <path class="sd-glint" d={glint(g)} />}
+        </>
+      ))}
+      {l.panels.map((p) => <polygon class="sd-panel" points={pts(p)} />)}
+      {l.lever && <path class="sd-handle" d={l.lever} />}
+    </g>
+  ))}
 </svg>
 
 <style>
   .style-drawing { width: 100%; height: auto; overflow: visible; }
-  .sd-frame { fill: var(--white); stroke: var(--green-800); stroke-width: 2.25; }
-  .sd-outside { fill: var(--sky-400); transition: fill 0.4s var(--ease-out); }
-  .sd-sash {
-    fill: #eaf7fd;
-    stroke: var(--green-800);
-    stroke-width: 1.75;
-    stroke-linejoin: round;
-  }
-  .sd-slab { fill: var(--white); stroke: var(--green-800); stroke-width: 1.75; stroke-linejoin: round; }
-  .sd-light { fill: var(--sky-200); stroke: var(--green-800); stroke-width: 1.25; }
-  .sd-glint { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; opacity: 0.9; }
-  .sd-handle { fill: var(--green-800); }
-  :global(.style-link:hover) .sd-outside,
-  :global(.style-link:focus-visible) .sd-outside { fill: var(--sky-500); }
+  .style-drawing * { stroke-linejoin: round; }
+  .sd-frame, .sd-sill, .sd-leaf { fill: var(--white); stroke: var(--green-800); stroke-width: 1.75; }
+  .sd-opening { stroke: var(--green-800); stroke-width: 1.1; }
+  .sd-glass { stroke: var(--green-800); stroke-width: 1.1; }
+  .sd-panel { fill: none; stroke: var(--green-800); stroke-width: 1.1; opacity: 0.55; }
+  .sd-glint { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; opacity: 0.95; }
+  .sd-handle { fill: none; stroke: var(--green-800); stroke-width: 2.25; stroke-linecap: round; }
+  .sd-sky-top { stop-color: var(--sky-300); transition: stop-color 0.4s var(--ease-out); }
+  .sd-sky-bottom { stop-color: var(--sky-400); transition: stop-color 0.4s var(--ease-out); }
+  :global(.style-link:hover) .sd-sky-top,
+  :global(.style-link:focus-visible) .sd-sky-top { stop-color: var(--sky-400); }
+  :global(.style-link:hover) .sd-sky-bottom,
+  :global(.style-link:focus-visible) .sd-sky-bottom { stop-color: var(--sky-500); }
 </style>
