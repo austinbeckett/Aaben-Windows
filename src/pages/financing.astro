@@ -28,18 +28,22 @@ const perks = [
     imageAlt="Sunny room with new windows looking out on the garden"
   />
 
-  <section class="section">
-    <div class="wrap split">
-      <div class="panel glass glass--strong glass--liquid">
-        <h2>With Financeit you'll enjoy</h2>
+  <section class="section" aria-labelledby="financeit-title">
+    <div class="wrap">
+      <div class="finance glass glass--strong glass--liquid">
+        <div class="finance__head">
+          <div class="finance__intro">
+            <Image src={badge} alt="Financeit" width={200} densities={[1, 2]} class="finance__logo" />
+            <h2 id="financeit-title">Fast, flexible and secure.</h2>
+            <p>Complete Financeit's secure pre-approval credit application online. Credit decisions take just minutes, so you can start your project sooner.</p>
+          </div>
+          <div class="finance__act">
+            <a class="btn" href={site.financeitUrl} rel="noopener" target="_blank">Apply with Financeit <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a>
+            <p class="muted">Financing is provided by Financeit and subject to credit approval.</p>
+          </div>
+        </div>
+        <h3 class="visually-hidden">With Financeit you'll enjoy</h3>
         <ul class="perks">{perks.map((p) => <li><span class="tick"><Icon name="check" /></span>{p}</li>)}</ul>
-        <a class="btn" href={site.financeitUrl} rel="noopener" target="_blank">Apply with Financeit <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a>
-      </div>
-      <div class="panel glass glass--clear">
-        <Image src={badge} alt="Financeit" width={200} densities={[1, 2]} class="badge" />
-        <h2>Fast, flexible and secure</h2>
-        <p>Complete Financeit's secure pre-approval credit application online. Credit decisions take just minutes, so you can start your project sooner.</p>
-        <p class="muted">Financing is provided by Financeit and subject to credit approval.</p>
       </div>
     </div>
   </section>
@@ -48,14 +52,47 @@ const perks = [
 </Base>
 
 <style>
-  .split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-5); align-items: start; }
-  .panel { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
-  .panel h2 { font-size: var(--step-2); margin-bottom: var(--space-5); }
-  .perks { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-3); }
-  .perks li { display: grid; grid-template-columns: 1.9rem 1fr; gap: var(--space-3); align-items: center; font-size: var(--step-1); }
-  .tick { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); }
+  /* One window: the pitch across the top sash, the perks as panes below,
+     divided by green hairline mullions rather than separate cards. */
+  .finance { --line: 1px solid rgb(29 79 55 / 0.12); padding: 0; overflow: hidden; }
+  .finance__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: var(--space-6);
+    align-items: end;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.25rem);
+  }
+  .finance__intro h2 { font-size: var(--step-2); margin-bottom: var(--space-4); }
+  .finance__intro p { max-width: 52ch; font-size: var(--step-1); line-height: 1.5; color: var(--ink-soft); }
+  .finance__intro :global(.finance__logo) { width: 168px; height: auto; margin-bottom: var(--space-5); }
+  .finance__act { justify-self: end; display: grid; gap: var(--space-3); justify-items: start; max-width: 22rem; }
+  .muted { font-size: var(--step--1); color: var(--ink-soft); }
+
+  .perks { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: var(--line); }
+  .perks li {
+    display: grid;
+    grid-template-columns: 1.75rem 1fr;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-5) clamp(1.25rem, 0.75rem + 1.5vw, 2rem);
+    font-size: 1.0625rem;
+    line-height: 1.45;
+    color: var(--green-950);
+  }
+  .perks li:not(:nth-child(3n + 1)) { border-left: var(--line); }
+  .perks li:nth-child(n + 4) { border-top: var(--line); }
+  .tick { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin-top: -0.1rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); }
   .tick :global(svg) { width: 1rem; height: 1rem; }
-  .panel :global(.badge) { width: 180px; height: auto; margin-bottom: var(--space-5); }
-  .muted { margin-top: var(--space-4); font-size: var(--step--1); color: var(--ink-soft); }
-  @media (max-width: 56rem) { .split { grid-template-columns: 1fr; } }
+
+  @media (max-width: 56rem) {
+    .finance__head { grid-template-columns: 1fr; align-items: start; }
+    .finance__act { justify-self: start; }
+    .perks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .perks li:nth-child(n) { border-left: 0; border-top: var(--line); }
+    .perks li:nth-child(2n) { border-left: var(--line); }
+  }
+  @media (max-width: 36rem) {
+    .perks { grid-template-columns: 1fr; }
+    .perks li:nth-child(2n) { border-left: 0; }
+  }
 </style>
