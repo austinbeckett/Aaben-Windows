@@ -2,7 +2,8 @@
 // Header for inner pages: breadcrumbs, title and lede on a glass pane, with
 // an optional photo. The layout follows the photo's own proportions so it is
 // never cropped to a slice and enlarged:
-//   banner    wide, high-resolution images run full width under the text
+//   banner    wide, high-resolution images run full width under the text; the
+//             text pane splits into heading | lede so it fills its width
 //   side      landscape photos sit beside the text at their natural aspect
 //   portrait  tall photos sit in a narrow column, no wider than the source allows
 import { Picture } from "astro:assets";
@@ -15,8 +16,10 @@ interface Props {
   crumbs?: Crumb[];
   image?: ImageMetadata;
   imageAlt?: string;
+  /** object-position for the banner crop, e.g. "30% 50%". */
+  imagePosition?: string;
 }
-const { title, lede, crumbs = [], image, imageAlt = "" } = Astro.props;
+const { title, lede, crumbs = [], image, imageAlt = "", imagePosition = "50% 50%" } = Astro.props;
 const trail: Crumb[] = [{ label: "Home", href: "/" }, ...crumbs, { label: title.replace(/[.!?]$/, "") }];
 const crumbLd = {
   "@context": "https://schema.org",
@@ -51,11 +54,13 @@ const maxWidth = image ? `${Math.round(image.width / 1.25)}px` : undefined;
         </ol>
       </nav>
       <h1>{title}</h1>
-      {lede && <p class="lede page-hero__lede">{lede}</p>}
-      <slot />
+      <div class="page-hero__body">
+        {lede && <p class="lede page-hero__lede">{lede}</p>}
+        <slot />
+      </div>
     </div>
     {image && (
-      <div class="page-hero__media glass glass--clear" style={`--ratio:${image.width} / ${image.height}; --max-w:${maxWidth}`}>
+      <div class="page-hero__media glass glass--clear" style={`--ratio:${image.width} / ${image.height}; --max-w:${maxWidth}; --pos:${imagePosition}`}>
         <Picture
           src={image}
           alt={imageAlt}
@@ -76,6 +81,21 @@ const maxWidth = image ? `${Math.round(image.width / 1.25)}px` : undefined;
   .page-hero__inner { display: grid; gap: var(--space-5); align-items: center; }
   .page-hero--side .page-hero__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-6); }
   .page-hero--portrait .page-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); gap: var(--space-6); }
+  /* Banner: heading on the left, lede and actions on the right, so the pane
+     has no dead half; the full-width photo sits close beneath as its pair. */
+  .page-hero--banner .page-hero__inner { gap: var(--space-3); }
+  .page-hero--banner .page-hero__media { max-width: none; }
+  .page-hero--banner .page-hero__media :global(img) { object-position: var(--pos); }
+  .page-hero--banner .page-hero__panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+    column-gap: clamp(2rem, 1rem + 4vw, 5rem);
+  }
+  .page-hero--banner .crumbs { grid-column: 1; grid-row: 1; align-self: end; }
+  .page-hero--banner .page-hero__panel h1 { grid-column: 1; grid-row: 2; margin: 0; }
+  .page-hero--banner .page-hero__body { grid-column: 2; grid-row: 1 / 3; align-self: end; }
+  .page-hero--banner .page-hero__body > :first-child { margin-top: 0; }
 
   .page-hero__panel { padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); }
   .page-hero--text .page-hero__panel { max-width: 56rem; }
@@ -99,6 +119,9 @@ const maxWidth = image ? `${Math.round(image.width / 1.25)}px` : undefined;
   .crumbs a:hover { text-decoration: underline; }
 
   @media (max-width: 60rem) {
+    .page-hero--banner .page-hero__panel { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .page-hero--banner .crumbs, .page-hero--banner .page-hero__panel h1, .page-hero--banner .page-hero__body { grid-column: 1; grid-row: auto; }
+    .page-hero--banner .page-hero__body { margin-top: var(--space-5); }
     .page-hero--side .page-hero__inner, .page-hero--portrait .page-hero__inner { grid-template-columns: 1fr; }
     .page-hero--portrait .page-hero__media { max-width: min(var(--max-w), 20rem); }
   }

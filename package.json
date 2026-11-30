@@ -16,6 +16,7 @@
     "@astrojs/vercel": "^11.0.22",
     "@beckettsystems/leads": "https://codeload.github.com/austinbeckett/beckett-leads/tar.gz/refs/tags/v1.0.0",
     "@fontsource-variable/hanken-grotesk": "^5.3.0",
+    "@lucide/astro": "1.73.0",
     "astro": "^7.4.13",
     "leaflet": "^1.9.4"
   },

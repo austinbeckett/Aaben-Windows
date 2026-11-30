@@ -14,7 +14,7 @@ import vinylbiltLogo from "../assets/logos/vinylbilt.svg";
 import standardLogo from "../assets/logos/standard-doors.png";
 import entryguardLogo from "../assets/logos/entryguard.png";
 import veluxLogo from "../assets/logos/velux.svg";
-import Icon from "../components/Icon.astro";
+import Icon, { type IconName } from "../components/Icon.astro";
 import { site, mapTowns } from "../data/site";
 import { windows, doors } from "../data/products";
 
@@ -57,11 +57,11 @@ const makers = [
   { src: entryguardLogo, alt: "Entryguard Doors", href: "https://entryguarddoors.com/", h: 32 },
   { src: veluxLogo, alt: "VELUX", href: "https://velux.ca", h: 24 },
 ];
-const reasons = [
-  { title: `Serving Kingston since ${site.founded}`, text: "A 100% Canadian, family-owned company with over 45 years in the Kingston area." },
-  { title: "Non-commissioned sales staff", text: "No pressure to buy. We recommend what suits your home and budget." },
-  { title: "A five-year written warranty", text: "On every installation, on top of each manufacturer's product warranty.", href: "/warranty/", link: "Read the warranty" },
-  { title: "A team approach", text: "Anyone on our team can answer your questions at any stage of your project." },
+const reasons: { icon: IconName; title: string; text: string; href?: string; link?: string }[] = [
+  { icon: "home", title: `Serving Kingston since ${site.founded}`, text: "A 100% Canadian, family-owned company with over 45 years in the Kingston area." },
+  { icon: "handshake", title: "Non-commissioned sales staff", text: "No pressure to buy. We recommend what suits your home and budget." },
+  { icon: "shield", title: "A five-year written warranty", text: "On every installation, on top of each manufacturer's product warranty.", href: "/warranty/", link: "Read the warranty" },
+  { icon: "team", title: "A team approach", text: "Anyone on our team can answer your questions at any stage of your project." },
 ];
 // Own carpenters vs subcontracted installs, from /why-we-never-subcontract/.
 const crewUs = [
@@ -191,7 +191,7 @@ const gallery = [
         <h2 id="why-title">Why Kingston chooses Aaben.</h2>
         <dl class="why__list">
           {reasons.map((r) => (
-            <div><dt><span class="tick"><Icon name="check" /></span>{r.title}</dt><dd>{r.text}{r.href && <> <a href={r.href}>{r.link}</a></>}</dd></div>
+            <div><dt><Icon name={r.icon} class="why__icon" />{r.title}</dt><dd>{r.text}{r.href && <> <a href={r.href}>{r.link}</a></>}</dd></div>
           ))}
         </dl>
       </div>
@@ -517,7 +517,8 @@ const gallery = [
   .why__list { margin: var(--space-6) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
   .why__list div { padding: var(--space-5); }
   .why__list div + div { border-left: 1px solid rgb(29 79 55 / 0.12); }
-  .why__list dt { display: flex; align-items: center; gap: var(--space-3); font-weight: 650; font-size: var(--step-1); color: var(--green-900); }
+  .why__list dt { display: flex; align-items: flex-start; gap: var(--space-3); font-weight: 650; font-size: var(--step-1); color: var(--green-900); }
+  .why__list :global(.why__icon) { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1em; color: var(--green-800); }
   .why__list dd { margin: var(--space-3) 0 0; color: var(--ink-soft); }
 
   /* ---------- Warranty ---------- */

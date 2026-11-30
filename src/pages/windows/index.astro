@@ -5,7 +5,7 @@ import PageHero from "../../components/PageHero.astro";
 import StyleGrid from "../../components/StyleGrid.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import Icon from "../../components/Icon.astro";
-import { partners } from "../../data/site";
+import { partners, site } from "../../data/site";
 import { windows } from "../../data/products";
 import banner from "../../assets/scraped/Aaben-Windows-banner-scaled.jpg";
 import w1 from "../../assets/scraped/aaben-windows-doors-portfoilio_34.jpg";
@@ -30,7 +30,12 @@ const makers = [partners.lepage, partners.eurovinyl, partners.vinylbilt];
     crumbs={[]}
     image={banner}
     imageAlt="Kitchen windows above a sink with plants on the sill"
-  />
+  >
+    <div class="hero-actions">
+      <a class="btn" href="/free-in-home-estimate/">Book a free estimate <Icon name="arrow" /></a>
+      <a class="btn btn--glass tabular" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
+    </div>
+  </PageHero>
 
   <section class="section hub">
     <div class="wrap">
@@ -67,6 +72,7 @@ const makers = [partners.lepage, partners.eurovinyl, partners.vinylbilt];
 </Base>
 
 <style>
+  .hero-actions { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .hub { padding-top: var(--space-6); }
   .hub__title { font-size: var(--step-2); margin-bottom: var(--space-5); }
   .hub__split { margin-top: var(--space-7); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-5); }
