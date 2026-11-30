@@ -4,7 +4,7 @@ import Base from "../layouts/Base.astro";
 import LeadForm from "../components/LeadForm.astro";
 import StyleGrid from "../components/StyleGrid.astro";
 import ServiceAreaMap from "../components/ServiceAreaMap.astro";
-import TrustAwards from "../components/TrustAwards.astro";
+import WhyAaben from "../components/WhyAaben.astro";
 import GoogleReviews from "../components/GoogleReviews.astro";
 import GoogleMarks from "../components/GoogleMarks.astro";
 import { googleReviews } from "../data/reviews";
@@ -14,7 +14,7 @@ import vinylbiltLogo from "../assets/logos/vinylbilt.svg";
 import standardLogo from "../assets/logos/standard-doors.png";
 import entryguardLogo from "../assets/logos/entryguard.png";
 import veluxLogo from "../assets/logos/velux.svg";
-import Icon, { type IconName } from "../components/Icon.astro";
+import Icon from "../components/Icon.astro";
 import { site, mapTowns } from "../data/site";
 import { windows, doors } from "../data/products";
 
@@ -30,12 +30,17 @@ import heroBayToile from "../assets/scraped/aaben-windows-doors-portfoilio_33.jp
 import heroYellow from "../assets/scraped/aaben-windows-doors-portfoilio_6.jpg";
 import heroModern from "../assets/scraped/aaben-windows-doors-portfoilio_23.jpg";
 import crewTruck from "../assets/scraped/aaben-windows-doors-4-scaled.jpg";
-import g1 from "../assets/scraped/aaben-windows-doors-portfoilio_41.jpg";
-import g2 from "../assets/scraped/aaben-windows-doors-portfoilio_17.jpg";
-import g3 from "../assets/scraped/aaben-windows-doors-portfoilio_33.jpg";
-import g4 from "../assets/scraped/aaben-windows-doors-portfoilio_44.jpg";
-import g5 from "../assets/scraped/aaben-windows-doors-portfoilio_14.jpg";
-import g6 from "../assets/scraped/aaben-windows-doors-portfoilio_22.jpg";
+import g1 from "../assets/scraped/aaben-windows-doors-portfoilio.jpg";
+import g2 from "../assets/scraped/aaben-windows-doors-portfoilio_26.jpg";
+import g3 from "../assets/scraped/aaben-windows-doors-3-scaled.jpg";
+import g4 from "../assets/scraped/aaben-windows-doors-portfoilio_27.jpg";
+import g5 from "../assets/scraped/aaben-windows-doors-portfoilio_37.jpg";
+import g6 from "../assets/scraped/aaben-windows-doors-portfoilio_20.jpg";
+import g7 from "../assets/scraped/aaben-windows-doors-portfoilio_23.jpg";
+import g8 from "../assets/scraped/aaben-windows-doors-portfoilio_32.jpg";
+import g9 from "../assets/scraped/aaben-windows-doors-portfoilio_30.jpg";
+import g10 from "../assets/scraped/aaben-windows-doors-portfoilio_7.jpg";
+import g11 from "../assets/scraped/aaben-windows-doors-portfoilio_6.jpg";
 
 const slides = [
   { src: heroBay, alt: "Bay windows on a bright stucco home under a blue sky", position: "50% 55%" },
@@ -58,12 +63,6 @@ const makers = [
   { src: entryguardLogo, alt: "Entryguard Doors", href: "https://entryguarddoors.com/", h: 32 },
   { src: veluxLogo, alt: "VELUX", href: "https://velux.ca", h: 24 },
 ];
-const reasons: { icon: IconName; title: string; text: string; href?: string; link?: string }[] = [
-  { icon: "home", title: `Serving Kingston since ${site.founded}`, text: "A 100% Canadian, family-owned company with over 45 years in the Kingston area." },
-  { icon: "handshake", title: "Non-commissioned sales staff", text: "No pressure to buy. We recommend what suits your home and budget." },
-  { icon: "shield", title: "A five-year written warranty", text: "On every installation, on top of each manufacturer's product warranty.", href: "/warranty/", link: "Read the warranty" },
-  { icon: "team", title: "A team approach", text: "Anyone on our team can answer your questions at any stage of your project." },
-];
 // Own carpenters vs subcontracted installs, from /why-we-never-subcontract/
 // (the full explanation lives there). Each row is one matched pair.
 // Each pair answers the same question in the same words, so the rows read across.
@@ -79,12 +78,17 @@ const nextSteps = [
   { title: "Installed by our own carpenters", text: "We book the date with you in advance. The carpenters clean up afterwards, and you never pay them directly." },
 ];
 const gallery = [
-  { src: g1, alt: "Bay of new windows in a red brick house" },
-  { src: g2, alt: "Red French door with transom windows" },
-  { src: g3, alt: "Three new double-hung windows in a sunny living room" },
-  { src: g4, alt: "Navy blue entry door with decorative glass" },
-  { src: g5, alt: "Wood entry door in a brick doorway" },
-  { src: g6, alt: "Large sliding windows in a cedar-clad wall" },
+  { src: g1, alt: "White craftsman entry door with two leaded-glass sidelights" },
+  { src: g2, alt: "Inswing casement window in a panelled window bay, looking out on snow" },
+  { src: g3, alt: "Wall of sliding patio doors opening onto a deck above the lake" },
+  { src: g4, alt: "Dark casement window set in a limestone wall" },
+  { src: g5, alt: "Large picture window and a side window in a corner breakfast nook" },
+  { src: g6, alt: "Stone-and-shingle turret with new windows on both floors" },
+  { src: g7, alt: "Black entry door with a narrow glass insert, on a cedar porch" },
+  { src: g8, alt: "Stucco bay with tall grilled double-hung windows" },
+  { src: g9, alt: "Red entry door with decorative glass and sidelights in a brick porch" },
+  { src: g10, alt: "Picture window and arched-top window over a window seat, facing the water" },
+  { src: g11, alt: "Yellow craftsman door with a glass lite in a dark log wall" },
 ];
 ---
 <Base
@@ -95,7 +99,7 @@ const gallery = [
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero__inner">
       <div class="hero__panel glass glass--liquid">
-        <h1 id="hero-title">Windows &amp; Doors in Kingston</h1>
+        <h1 id="hero-title">Premium Windows &amp; Doors in Kingston</h1>
         <p class="hero__sub">A different renovation experience.</p>
         <p class="hero__proof">
           <span class="hero__proof-item"><GoogleMarks mark="google" /><strong class="tabular">{googleReviews.rating.toFixed(1)}</strong><GoogleMarks mark="stars" rating={googleReviews.rating} /><span class="visually-hidden">on Google</span></span>
@@ -134,7 +138,56 @@ const gallery = [
     </div>
   </section>
 
-  <TrustAwards />
+  <WhyAaben />
+
+  <!-- Styles -->
+  <section class="section styles" aria-labelledby="styles-title">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 id="styles-title">Find your style.</h2>
+        <p class="lede">Windows in uPVC, wood and aluminum-clad wood from Lepage Millwork, Rehau by Euro Vinyl and Vinylbilt. Doors from Standard Doors, Entryguard, Euro Vinyl, Lepage and Novatech.</p>
+      </div>
+
+      <StyleGrid
+        rows={[
+          { label: "Windows", href: "/windows/", items: windows },
+          { label: "Doors", href: "/doors/", items: doors },
+        ]}
+        extras={[
+          { label: "Design your front door online", href: "/create-your-doors-online/" },
+          { label: "Skylights and sun tunnels", href: "/skylightssun-tunnels/" },
+        ]}
+      />
+      <div class="makers">
+        <p class="makers__label">Windows and doors from</p>
+        <ul>
+          {makers.map((m) => (
+            <li style={`--h:${m.h}px`}><span><Image src={m.src} alt={m.alt} height={m.h} densities={[1, 2]} /></span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="section gallery" aria-labelledby="gallery-title">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 id="gallery-title">Limestone, brick or siding.</h2>
+        <p class="lede">For more than 40 years our carpenters have fitted windows and doors to every kind of Kingston house, including historic homes, modified openings and custom shapes.</p>
+      </div>
+      <div class="gallery__grid">
+        {[gallery.slice(0, 3), gallery.slice(3, 7), gallery.slice(7)].map((row) => (
+          <ul class="gallery__row">
+            {row.map((g) => (
+              <li class="glass glass--clear" style={`--ar:${(g.src.width / g.src.height).toFixed(3)}`}><Image src={g.src} alt={g.alt} widths={[360, 560, 800]} sizes="(max-width: 40rem) 46vw, 40vw" /></li>
+            ))}
+          </ul>
+        ))}
+      </div>
+      <a class="btn btn--glass" href="/all-products/">See the photo gallery <Icon name="arrow" /></a>
+    </div>
+  </section>
 
   <!-- Own carpenters: the differentiator, as one mullioned pane -->
   <section class="section crew" aria-labelledby="crew-title">
@@ -184,20 +237,6 @@ const gallery = [
     </figure>
   </section>
 
-  <!-- Why Aaben -->
-  <section class="section why" aria-labelledby="why-title">
-    <div class="wrap">
-      <div class="why__panel glass">
-        <h2 id="why-title">Why Kingston chooses Aaben.</h2>
-        <dl class="why__list">
-          {reasons.map((r) => (
-            <div><dt><Icon name={r.icon} class="why__icon" />{r.title}</dt><dd>{r.text}{r.href && <> <a href={r.href}>{r.link}</a></>}</dd></div>
-          ))}
-        </dl>
-      </div>
-    </div>
-  </section>
-
   <!-- Warranty -->
   <section class="section warranty" aria-labelledby="warranty-title">
     <div class="wrap warranty__inner">
@@ -239,55 +278,6 @@ const gallery = [
       <div class="estimate__form glass glass--strong glass--liquid">
         <LeadForm variant="full" id="home-lead" heading="Book your free in-home estimate" />
       </div>
-    </div>
-  </section>
-
-  <!-- Styles -->
-  <section class="section styles" aria-labelledby="styles-title">
-    <div class="wrap">
-      <div class="split-head">
-        <h2 id="styles-title">Find your style.</h2>
-        <p class="lede">Windows in uPVC, wood and aluminum-clad wood from Lepage Millwork, Rehau by Euro Vinyl and Vinylbilt. Doors from Standard Doors, Entryguard, Euro Vinyl, Lepage and Novatech.</p>
-      </div>
-
-      <StyleGrid
-        rows={[
-          { label: "Windows", href: "/windows/", items: windows },
-          { label: "Doors", href: "/doors/", items: doors },
-        ]}
-        extras={[
-          { label: "Design your front door online", href: "/create-your-doors-online/" },
-          { label: "Skylights and sun tunnels", href: "/skylightssun-tunnels/" },
-        ]}
-      />
-      <div class="makers">
-        <p class="makers__label">Windows and doors from</p>
-        <ul>
-          {makers.map((m) => (
-            <li style={`--h:${m.h}px`}><span><Image src={m.src} alt={m.alt} height={m.h} densities={[1, 2]} /></span></li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- Gallery -->
-  <section class="section gallery" aria-labelledby="gallery-title">
-    <div class="wrap">
-      <div class="split-head">
-        <h2 id="gallery-title">Limestone, brick or siding.</h2>
-        <p class="lede">For more than 40 years our carpenters have fitted windows and doors to every kind of Kingston house, including historic homes, modified openings and custom shapes.</p>
-      </div>
-      <div class="gallery__grid">
-        {[gallery.slice(0, 3), gallery.slice(3)].map((row) => (
-          <ul class="gallery__row">
-            {row.map((g) => (
-              <li class="glass glass--clear" style={`--ar:${(g.src.width / g.src.height).toFixed(3)}`}><Image src={g.src} alt={g.alt} widths={[360, 560, 800]} sizes="(max-width: 40rem) 46vw, 40vw" /></li>
-            ))}
-          </ul>
-        ))}
-      </div>
-      <a class="btn btn--glass" href="/all-products/">See the photo gallery <Icon name="arrow" /></a>
     </div>
   </section>
 
@@ -502,15 +492,6 @@ const gallery = [
   .legacy__card h2 { font-size: var(--step-3); }
   .legacy__card p { margin: var(--space-3) 0 var(--space-4); color: var(--ink-soft); }
 
-  /* ---------- Why Aaben ---------- */
-  .why__panel { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
-  .why__list { margin: var(--space-6) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-  .why__list div { padding: var(--space-5); }
-  .why__list div + div { border-left: 1px solid rgb(29 79 55 / 0.12); }
-  .why__list dt { display: flex; align-items: flex-start; gap: var(--space-3); font-weight: 650; font-size: var(--step-1); color: var(--green-900); }
-  .why__list :global(.why__icon) { flex: none; width: 1.5rem; height: 1.5rem; margin-top: 0.1em; color: var(--green-800); }
-  .why__list dd { margin: var(--space-3) 0 0; color: var(--ink-soft); }
-
   /* ---------- Warranty ---------- */
   .warranty__inner { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
   .warranty__intro .lede { margin-top: var(--space-5); color: var(--green-950); }
@@ -602,10 +583,6 @@ const gallery = [
     .area__showroom dl div { grid-template-columns: 1fr; }
   }
   @media (max-width: 60rem) {
-    .why__list { grid-template-columns: 1fr 1fr; }
-    .why__list div + div { border-left: 0; }
-    .why__list div:nth-child(even) { border-left: 1px solid rgb(29 79 55 / 0.12); }
-    .why__list div:nth-child(n + 3) { border-top: 1px solid rgb(29 79 55 / 0.12); }
     .legacy__card { position: static; max-width: none; margin-top: var(--pad); }
     .hero__inner, .warranty__inner, .estimate__inner, .area__inner, .split-head, .crew__head { grid-template-columns: 1fr; gap: var(--space-6); }
     .crew__head { gap: var(--space-4); }
@@ -625,10 +602,11 @@ const gallery = [
     .crew__compare tr { grid-template-columns: 1fr; }
     .crew__compare td { padding-block: var(--space-1); }
     .crew__compare .them { padding-left: 0; font-size: var(--step--1); }
+    .gallery__row { display: grid; grid-template-columns: 1fr 1fr; }
+    .gallery__row li:only-child, .gallery__row li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+    .gallery__grid :global(img) { aspect-ratio: 3 / 4; object-fit: cover; }
+    .gallery__row li:last-child:nth-child(odd) :global(img) { aspect-ratio: 16 / 10; }
     .crew__photo { aspect-ratio: 16 / 9; object-fit: cover; object-position: 60% 50%; }
-    .why__list { grid-template-columns: 1fr; }
-    .why__list div:nth-child(n) { border-left: 0; }
-    .why__list div + div { border-top: 1px solid rgb(29 79 55 / 0.12); }
     .hero__panel h1 { font-size: 2.25rem; }
     .hero__lede { font-size: 1.0625rem; margin-top: var(--space-4); }
     .hero__form { margin-top: var(--space-5); }
