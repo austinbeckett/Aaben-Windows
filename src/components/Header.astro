@@ -79,9 +79,23 @@ const inGroup = (item: { children?: { href: string }[] }) => item.children?.some
     m.panel.hidden = !open;
   };
   for (const m of menus) {
-    m.toggle.addEventListener("click", () => {
-      const open = m.toggle.getAttribute("aria-expanded") !== "true";
+    m.toggle.addEventListener("click", (e) => {
+      // A mouse click lands after hover has already opened the menu: keep it open.
+      const mouse = (e as PointerEvent).pointerType === "mouse";
+      const open = mouse || m.toggle.getAttribute("aria-expanded") !== "true";
       menus.forEach((other) => setMenu(other, other === m && open));
+    });
+    // Hover opens the menu for mouse users; a short delay on leave lets the
+    // pointer cross the gap to the panel. Touch and keyboard keep the click toggle.
+    let leaveTimer: number | undefined;
+    m.root.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      window.clearTimeout(leaveTimer);
+      menus.forEach((other) => setMenu(other, other === m));
+    });
+    m.root.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      leaveTimer = window.setTimeout(() => setMenu(m, false), 180);
     });
     m.panel.addEventListener("focusout", (e) => {
       if (!m.root.contains(e.relatedTarget as Node)) setMenu(m, false);
@@ -168,6 +182,9 @@ const inGroup = (item: { children?: { href: string }[] }) => item.children?.some
     padding: var(--space-2);
     list-style: none;
     border-radius: 20px;
+    /* Nested inside the bar's own backdrop filter, the panel can't blur the
+       page behind it, so it carries a near-solid fill to stay readable. */
+    background: linear-gradient(140deg, rgb(255 255 255 / 0.97), rgb(240 249 253 / 0.95));
   }
   .nav__sub a {
     display: block;

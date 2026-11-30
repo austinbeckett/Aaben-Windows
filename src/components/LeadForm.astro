@@ -39,7 +39,7 @@ const buildTime = String(Date.now() - 60_000);
     </div>
     <div class="field">
       <label for={f("phone")}>Phone</label>
-      <input id={f("phone")} name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby={f("phone-error")} />
+      <input id={f("phone")} name="phone" type="tel" required={variant === "compact"} autocomplete="tel" inputmode="tel" maxlength="40" aria-describedby={f("phone-error")} />
       <p class="field__error" id={f("phone-error")} data-error-for="phone" hidden></p>
     </div>
 

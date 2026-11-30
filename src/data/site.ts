@@ -60,7 +60,6 @@ export const nav: NavItem[] = [
       { label: "Skylights and sun tunnels", href: "/skylightssun-tunnels/" },
       { label: "Design your door online", href: "/create-your-doors-online/" },
       { label: "Financing", href: "/financing/" },
-      { label: "Free in-home estimate", href: "/free-in-home-estimate/" },
     ],
   },
   { label: "Service areas", href: "/service-areas/" },

@@ -7,7 +7,7 @@ import ServiceAreaMap from "../components/ServiceAreaMap.astro";
 import TrustAwards from "../components/TrustAwards.astro";
 import GoogleReviews from "../components/GoogleReviews.astro";
 import GoogleMarks from "../components/GoogleMarks.astro";
-import { googleReviews } from "../data/reviews";
+import { googleReviews, reviews } from "../data/reviews";
 import lepageLogo from "../assets/logos/lepage.png";
 import euroLogo from "../assets/logos/eurovinyl.png";
 import vinylbiltLogo from "../assets/logos/vinylbilt.svg";
@@ -15,7 +15,7 @@ import standardLogo from "../assets/logos/standard-doors.png";
 import entryguardLogo from "../assets/logos/entryguard.png";
 import veluxLogo from "../assets/logos/velux.svg";
 import Icon from "../components/Icon.astro";
-import { site } from "../data/site";
+import { site, mapTowns } from "../data/site";
 import { windows, doors } from "../data/products";
 
 import heroBay from "../assets/scraped/aaben-windows-doors-portfoilio_31.jpg";
@@ -59,11 +59,27 @@ const makers = [
 ];
 const reasons = [
   { title: `Serving Kingston since ${site.founded}`, text: "A 100% Canadian, family-owned company with over 45 years in the Kingston area." },
-  { title: "Our own carpenters", text: "Every installer is a long-time Aaben employee, paid by the hour, so the job is never rushed.", href: "/why-we-never-subcontract/", link: "Why we never subcontract" },
   { title: "Non-commissioned sales staff", text: "No pressure to buy. We recommend what suits your home and budget." },
   { title: "A five-year written warranty", text: "On every installation, on top of each manufacturer's product warranty.", href: "/warranty/", link: "Read the warranty" },
   { title: "A team approach", text: "Anyone on our team can answer your questions at any stage of your project." },
-  { title: "A free in-home consultation", text: "We measure, talk through your options and give you a detailed proposal in writing." },
+];
+// Own carpenters vs subcontracted installs, from /why-we-never-subcontract/.
+const crewUs = [
+  "Every installer is a long-time Aaben employee, paid by the hour, so the job is never rushed.",
+  "We see every installation through from start to finish.",
+  "We take responsibility for doing the job well.",
+];
+const crewThem = [
+  "They pay subcontractors by the opening, so it pays to be quick rather than careful.",
+  "Subcontractors supply their own installation materials, so it pays to use the cheapest materials available.",
+  "Less responsibility for a job poorly done.",
+];
+// Names the installers; not the first card in the carousel below.
+const crewReview = reviews.find((r) => r.author === "S. Davis");
+const nextSteps = [
+  { title: "Free in‑home consultation", text: "An Aaben expert visits, listens to your ideas, suggests options and takes measurements, at no charge." },
+  { title: "A detailed proposal, in writing", text: "Tailored to you and your home, so you know exactly what's being done." },
+  { title: "Installed by our own carpenters", text: "We book the date with you in advance. The carpenters clean up afterwards, and you never pay them directly." },
 ];
 const gallery = [
   { src: g1, alt: "Bay of new windows in a red brick house" },
@@ -86,7 +102,7 @@ const gallery = [
         <p class="hero__sub">A different renovation experience.</p>
         <p class="hero__proof">
           <span class="hero__proof-item"><GoogleMarks mark="google" /><strong class="tabular">{googleReviews.rating.toFixed(1)}</strong><GoogleMarks mark="stars" rating={googleReviews.rating} /><span class="visually-hidden">on Google</span></span>
-          <span>Serving Kingston since <strong class="tabular">{site.founded}</strong></span>
+          <span class="hero__proof-since">Serving Kingston since <strong class="tabular">{site.founded}</strong></span>
         </p>
         <p class="lede hero__lede">Right from the start you will notice that dealing with Aaben Windows and Doors is unlike many other home renovation experiences. We are one of Kingston’s leading retailers and installers of the finest windows and doors available in North America.</p>
         <div class="hero__form">
@@ -111,19 +127,48 @@ const gallery = [
               />
             ))}
           </div>
+          <button class="arch__toggle glass glass--strong" type="button" data-slides-toggle aria-pressed="false" hidden>
+            <span class="arch__toggle-pause"><Icon name="pause" /></span>
+            <span class="arch__toggle-play"><Icon name="play" /></span>
+            <span class="visually-hidden">Pause the photo slideshow</span>
+          </button>
         </div>
-        <p class="tag tag--reviews glass glass--strong">
-          <span class="tag__row"><GoogleMarks mark="google" /><strong class="tag__score tabular">{googleReviews.rating.toFixed(1)}</strong><GoogleMarks mark="stars" rating={googleReviews.rating} /></span>
-          Rated {googleReviews.rating.toFixed(1)} out of 5 on Google
-        </p>
-        <p class="tag tag--since glass glass--strong">
-          Serving Kingston since <strong class="tabular">{site.founded}</strong>
-        </p>
       </div>
     </div>
   </section>
 
   <TrustAwards />
+
+  <!-- Own carpenters: the differentiator, as one mullioned pane -->
+  <section class="section crew" aria-labelledby="crew-title">
+    <div class="wrap">
+      <div class="crew__panel glass glass--strong">
+        <div class="crew__head">
+          <h2 id="crew-title">Our own carpenters. Never subcontractors.</h2>
+          <p class="lede">Unlike most of our competition, we never subcontract our installations. Our installers are our own employees, paid by the hour and never by the opening.</p>
+        </div>
+        <div class="crew__compare">
+          <div class="crew__side crew__side--us">
+            <h3>How Aaben installs</h3>
+            <ul>{crewUs.map((c) => <li><span class="tick" aria-hidden="true"><Icon name="check" /></span>{c}</li>)}</ul>
+          </div>
+          <div class="crew__side crew__side--them">
+            <h3>How a subcontracted install works</h3>
+            <ul>{crewThem.map((c) => <li><span class="cross" aria-hidden="true"></span>{c}</li>)}</ul>
+          </div>
+        </div>
+        <div class="crew__foot">
+          {crewReview && (
+            <blockquote class="crew__quote">
+              <p>“{crewReview.quote}”</p>
+              <footer>{crewReview.author}, {crewReview.source} review</footer>
+            </blockquote>
+          )}
+          <a class="btn btn--glass" href="/why-we-never-subcontract/">Why we never subcontract <Icon name="arrow" /></a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <GoogleReviews />
 
@@ -132,40 +177,11 @@ const gallery = [
     <figure class="legacy__frame glass glass--clear">
       <Image src={crewTruck} alt="An Aaben truck, with the Aaben logo and phone number on its side, parked at a home with a new sunroom of windows" widths={[800, 1200, 1600, 2400]} sizes="(max-width: 100rem) 96vw, 1600px" class="legacy__img" />
       <figcaption class="legacy__card glass glass--strong">
-        <h2 id="legacy-title">Serving Kingston since {site.founded}.</h2>
+        <h2 id="legacy-title">Our own trucks, our own crews.</h2>
         <p>For over 45 years, Kingston-area homeowners have trusted Aaben with their windows and doors. Every one is installed by our own carpenters, from Belleville to Brockville and north to Perth.</p>
         <a class="link-arrow" href="/about-aaben/">About Aaben <Icon name="arrow" /></a>
       </figcaption>
     </figure>
-  </section>
-
-  <!-- Styles -->
-  <section class="section styles" aria-labelledby="styles-title">
-    <div class="wrap">
-      <div class="split-head">
-        <h2 id="styles-title">Find your style.</h2>
-        <p class="lede">Windows in uPVC, wood and aluminum-clad wood from Lepage Millwork, Rehau by Euro Vinyl and Vinylbilt. Doors from Standard Doors, Entryguard, Euro Vinyl, Lepage and Novatech.</p>
-      </div>
-
-      <StyleGrid
-        rows={[
-          { label: "Windows", href: "/windows/", items: windows },
-          { label: "Doors", href: "/doors/", items: doors },
-        ]}
-        extras={[
-          { label: "Design your front door online", href: "/create-your-doors-online/" },
-          { label: "Skylights and sun tunnels", href: "/skylightssun-tunnels/" },
-        ]}
-      />
-      <div class="makers">
-        <p class="makers__label">Windows and doors from</p>
-        <ul>
-          {makers.map((m) => (
-            <li style={`--h:${m.h}px`}><a href={m.href} rel="noopener" target="_blank"><Image src={m.src} alt={m.alt} height={m.h} densities={[1, 2]} /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-          ))}
-        </ul>
-      </div>
-    </div>
   </section>
 
   <!-- Why Aaben -->
@@ -207,34 +223,51 @@ const gallery = [
     </div>
   </section>
 
-  <!-- Process -->
-  <section class="section process" aria-labelledby="process-title">
-    <div class="wrap">
-      <div class="process__panel glass">
-        <h2 id="process-title">How it works.</h2>
-        <ol class="process__steps">
-          <li>
-            <h3>Free in‑home consultation</h3>
-            <p>An Aaben expert visits, listens to your ideas, suggests options and takes measurements, at no charge.</p>
-          </li>
-          <li>
-            <h3>A detailed proposal, in writing</h3>
-            <p>Tailored to you and your home, so you know exactly what's being done.</p>
-          </li>
-          <li>
-            <h3>Contract and deposit</h3>
-            <p>Sign the installation contract with a 25% deposit, and get an order confirmation detailing the work.</p>
-          </li>
-          <li>
-            <h3>Installation day</h3>
-            <p>We book the date with you in advance. Our carpenters keep disruption to a minimum, and you don't need to be home.</p>
-          </li>
-          <li>
-            <h3>Cleanup, then the invoice</h3>
-            <p>The carpenters clean the site, the glass and the units. The invoice comes afterwards, and you never pay the carpenters directly.</p>
-          </li>
+  <!-- Estimate: what happens next, beside the full form -->
+  <section class="section estimate" aria-labelledby="estimate-title" id="estimate">
+    <div class="wrap estimate__inner">
+      <div class="estimate__next">
+        <h2 id="estimate-title">What happens next.</h2>
+        <ol class="estimate__steps">
+          {nextSteps.map((s) => (
+            <li><h3>{s.title}</h3><p>{s.text}</p></li>
+          ))}
         </ol>
-        <a class="link-arrow" href="/the-aaben-order-experience/">The full order experience <Icon name="arrow" /></a>
+        <p class="estimate__assure"><span class="tick" aria-hidden="true"><Icon name="check" /></span>Our sales staff aren't on commission, so there is no pressure to buy.</p>
+        <p class="estimate__links"><a class="link-arrow" href="/the-aaben-order-experience/">The full order experience <Icon name="arrow" /></a> <a href="/privacy-policy-2/">How we handle your details</a></p>
+      </div>
+      <div class="estimate__form glass glass--strong glass--liquid">
+        <LeadForm variant="full" id="home-lead" heading="Book your free in-home estimate" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Styles -->
+  <section class="section styles" aria-labelledby="styles-title">
+    <div class="wrap">
+      <div class="split-head">
+        <h2 id="styles-title">Find your style.</h2>
+        <p class="lede">Windows in uPVC, wood and aluminum-clad wood from Lepage Millwork, Rehau by Euro Vinyl and Vinylbilt. Doors from Standard Doors, Entryguard, Euro Vinyl, Lepage and Novatech.</p>
+      </div>
+
+      <StyleGrid
+        limit={4}
+        rows={[
+          { label: "Windows", href: "/windows/", items: windows, more: "All window styles" },
+          { label: "Doors", href: "/doors/", items: doors, more: "All door styles" },
+        ]}
+        extras={[
+          { label: "Design your front door online", href: "/create-your-doors-online/" },
+          { label: "Skylights and sun tunnels", href: "/skylightssun-tunnels/" },
+        ]}
+      />
+      <div class="makers">
+        <p class="makers__label">Windows and doors from</p>
+        <ul>
+          {makers.map((m) => (
+            <li style={`--h:${m.h}px`}><span><Image src={m.src} alt={m.alt} height={m.h} densities={[1, 2]} /></span></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
@@ -246,40 +279,45 @@ const gallery = [
         <h2 id="gallery-title">Limestone, brick or siding.</h2>
         <p class="lede">For more than 40 years our carpenters have fitted windows and doors to every kind of Kingston house, including historic homes, modified openings and custom shapes.</p>
       </div>
-      <ul class="gallery__grid">
-        {gallery.map((g) => (
-          <li class="glass glass--clear"><Image src={g.src} alt={g.alt} widths={[360, 560, 800]} sizes="(max-width: 40rem) 46vw, 30vw" /></li>
+      <div class="gallery__grid">
+        {[gallery.slice(0, 3), gallery.slice(3)].map((row) => (
+          <ul class="gallery__row">
+            {row.map((g) => (
+              <li class="glass glass--clear" style={`--ar:${(g.src.width / g.src.height).toFixed(3)}`}><Image src={g.src} alt={g.alt} widths={[360, 560, 800]} sizes="(max-width: 40rem) 46vw, 40vw" /></li>
+            ))}
+          </ul>
         ))}
-      </ul>
+      </div>
       <a class="btn btn--glass" href="/all-products/">See the photo gallery <Icon name="arrow" /></a>
     </div>
   </section>
 
-  <!-- Area + estimate -->
-  <section class="section area" aria-labelledby="area-title" id="estimate">
+  <!-- Area + showroom -->
+  <section class="section area" aria-labelledby="area-title">
     <div class="wrap split-head">
       <h2 id="area-title">From Belleville to Brockville, north to Perth.</h2>
       <p class="lede">You've likely seen our trucks on the road. Every job in this area is installed by our own carpenters, out of our Kingston showroom.</p>
     </div>
-    <div class="wrap area__map">
-      <ServiceAreaMap height="min(60vh, 30rem)" />
-      <a class="link-arrow area__all" href="/service-areas/">All service areas <Icon name="arrow" /></a>
-    </div>
     <div class="wrap area__inner">
-      <div class="area__info">
-        <h3 class="area__h">Towns we serve</h3>
-        <ul class="area__towns">{site.serviceArea.towns.map((t) => <li class="glass glass--clear">{t}</li>)}</ul>
-        <div class="area__showroom glass">
-          <h3>Visit the showroom</h3>
-          <p><a href={site.address.mapUrl} rel="noopener">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}</a></p>
-          <dl>
-            {site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} to {h.close}</dd></div>))}
-          </dl>
-          <p class="area__fin">Payment plans available through Financeit. <a href="/financing/">See financing</a></p>
-        </div>
+      <div class="area__map">
+        <ServiceAreaMap height="clamp(18rem, 45vh, 30rem)" />
+        <p class="area__towns">
+          <span class="area__towns-h">Towns we serve:</span>{" "}
+          {site.serviceArea.towns.map((t, i) => {
+            const page = mapTowns.find((m) => m.name === t)?.href;
+            return <>{page ? <a href={page}>{t}</a> : t}{i < site.serviceArea.towns.length - 1 ? ", " : "."}</>;
+          })}
+          {" "}<a class="link-arrow" href="/service-areas/">All service areas <Icon name="arrow" /></a>
+        </p>
       </div>
-      <div class="area__form glass glass--strong glass--liquid">
-        <LeadForm variant="full" id="home-lead" heading="Book your free in-home estimate" />
+      <div class="area__showroom glass">
+        <h3>Visit the showroom</h3>
+        <p><a href={site.address.mapUrl} rel="noopener">{site.address.street}, {site.address.city}, {site.address.region} {site.address.postal}</a></p>
+        <dl>
+          {site.hours.map((h) => (<div><dt>{h.days}</dt><dd class="tabular">{h.open} to {h.close}</dd></div>))}
+        </dl>
+        <p class="area__fin">Payment plans available through Financeit. <a href="/financing/">See financing</a></p>
+        <a class="btn area__cta" href="#estimate">Book your free estimate <Icon name="arrow" /></a>
       </div>
     </div>
   </section>
@@ -287,14 +325,32 @@ const gallery = [
 
 <script>
   // Hero: slow crossfade through real installs. Off under reduced motion and
-  // while the tab is hidden; the first photo is visible by default.
+  // while the tab is hidden; the first photo is visible by default. A pause
+  // control (WCAG 2.2.2) stops it for good; hover and focus in the hero form
+  // hold it while someone is reading or typing.
   const frame = document.querySelector<HTMLElement>("[data-slides]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-slides-toggle]");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (frame && !reduce.matches) {
+  if (frame && toggle && !reduce.matches) {
     const imgs = [...frame.querySelectorAll<HTMLElement>(".arch__img")];
+    const label = toggle.querySelector(".visually-hidden")!;
+    const hold = new Set<string>();
+    let paused = false;
     let i = 0;
+    toggle.hidden = false;
+    toggle.addEventListener("click", () => {
+      paused = !paused;
+      toggle.setAttribute("aria-pressed", String(paused));
+      label.textContent = paused ? "Play the photo slideshow" : "Pause the photo slideshow";
+    });
+    const holdWhile = (el: Element | null, key: string, on: string, off: string) => {
+      el?.addEventListener(on, () => hold.add(key));
+      el?.addEventListener(off, () => hold.delete(key));
+    };
+    holdWhile(frame.closest(".hero__window"), "hover", "pointerenter", "pointerleave");
+    holdWhile(document.querySelector(".hero__form"), "focus", "focusin", "focusout");
     window.setInterval(() => {
-      if (document.hidden) return;
+      if (document.hidden || paused || hold.size) return;
       imgs[i]!.classList.remove("is-active");
       i = (i + 1) % imgs.length;
       imgs[i]!.classList.add("is-active");
@@ -322,14 +378,24 @@ const gallery = [
     line-height: 1.2;
     color: var(--green-700);
   }
-  .hero__proof { display: none; }
+  /* Proof row: Google rating and the founding year, under the tagline. */
+  .hero__proof {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-4);
+    font-size: var(--step-0);
+    font-weight: 600;
+    color: var(--green-950);
+  }
   .hero__proof-item { display: inline-flex; align-items: center; gap: 0.4rem; }
   .hero__proof-item strong { color: var(--green-900); }
   .hero__lede { margin-top: var(--space-4); max-width: 46ch; }
   .hero__form { margin-top: var(--space-6); }
 
   .hero__window { position: relative; justify-self: center; width: min(100%, 29rem); }
-  .bezel { --pad: 14px; --bezel-r: 26px; padding: var(--pad); border-radius: 999px 999px var(--bezel-r) var(--bezel-r); }
+  .bezel { --pad: 14px; --bezel-r: 26px; position: relative; padding: var(--pad); border-radius: 999px 999px var(--bezel-r) var(--bezel-r); }
   .arch {
     position: relative;
     aspect-ratio: 4 / 5.1;
@@ -352,27 +418,89 @@ const gallery = [
   .arch :global(.arch__img) { opacity: 0; scale: 1.05; transition: opacity 1.8s var(--ease-out), scale 8s linear; }
   .arch :global(.arch__img.is-active) { opacity: 1; scale: 1; }
 
-  .tag {
+  /* Pause control: a small glass pill sitting in the bezel's lower corner. */
+  .arch__toggle {
     position: absolute;
     z-index: 3;
-    margin: 0;
-    padding: 0.7rem 1.1rem;
-    border-radius: 18px;
-    font-size: 0.9375rem;
-    line-height: 1.3;
+    right: calc(var(--pad) + 0.75rem);
+    bottom: calc(var(--pad) + 0.75rem);
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
     color: var(--green-900);
+    cursor: pointer;
+    transition: box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
   }
-  .tag strong { display: block; font-size: 1.5rem; font-weight: 680; letter-spacing: -0.02em; color: var(--green-800); }
-  .tag--reviews { left: -2.5rem; bottom: 3.5rem; }
-  .tag__row { display: flex; align-items: center; gap: 0.4rem; margin-bottom: 0.2rem; }
-  .tag .tag__score { display: inline; font-size: 1.125rem; letter-spacing: 0; color: var(--green-900); }
-  .tag--since { right: -1.75rem; top: 32%; text-align: center; }
+  .arch__toggle:hover { box-shadow: var(--glass-shadow-lift); transform: translateY(-1px); }
+  .arch__toggle :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .arch__toggle-play :global(svg) { fill: currentColor; }
+  .arch__toggle-pause, .arch__toggle[aria-pressed="true"] .arch__toggle-play { display: flex; }
+  .arch__toggle-play, .arch__toggle[aria-pressed="true"] .arch__toggle-pause { display: none; }
 
+
+  /* ---------- Shared ---------- */
+  .tick { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); }
+  .tick :global(svg) { width: 1rem; height: 1rem; }
+  .split-head {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: var(--space-7);
+    align-items: end;
+    margin-bottom: var(--space-7);
+  }
+  .split-head .lede { color: var(--green-950); }
+
+  /* ---------- Own carpenters ---------- */
+  .crew { padding-top: var(--space-7); }
+  .crew__panel { padding: 0; overflow: hidden; }
+  .crew__head {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+    gap: var(--space-6) var(--space-7);
+    align-items: end;
+    padding: clamp(1.75rem, 1rem + 3vw, 3.25rem);
+  }
+  .crew__head h2 { max-width: 14ch; }
+  .crew__head .lede { color: var(--green-950); }
+  /* The two sides are panes of one window, split by a white mullion. */
+  .crew__compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 6px solid rgb(255 255 255 / 0.85);
+    box-shadow: 0 -1px 0 rgb(29 79 55 / 0.12);
+  }
+  .crew__side { padding: clamp(1.5rem, 1rem + 2vw, 2.75rem) clamp(1.75rem, 1rem + 3vw, 3.25rem); }
+  .crew__side h3 { font-size: var(--step-1); }
+  .crew__side--them { border-left: 6px solid rgb(255 255 255 / 0.85); background: rgb(255 255 255 / 0.22); }
+  .crew__side--them h3 { color: var(--ink-soft); }
+  .crew__side ul { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+  .crew__side li { display: grid; grid-template-columns: 1.75rem 1fr; gap: var(--space-3); align-items: start; color: var(--ink); }
+  .crew__side--them li { color: var(--ink-soft); }
+  .cross { position: relative; width: 1.75rem; height: 1.75rem; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgb(29 79 55 / 0.35); }
+  .cross::before, .cross::after { content: ""; position: absolute; left: 50%; top: 50%; width: 0.75rem; height: 1.5px; background: var(--ink-soft); translate: -50% -50%; rotate: 45deg; }
+  .cross::after { rotate: -45deg; }
+  .crew__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5) var(--space-7);
+    padding: var(--space-6) clamp(1.75rem, 1rem + 3vw, 3.25rem);
+    border-top: 6px solid rgb(255 255 255 / 0.85);
+    box-shadow: 0 -1px 0 rgb(29 79 55 / 0.12);
+  }
+  .crew__quote { margin: 0; max-width: 60ch; }
+  .crew__quote p { font-size: var(--step-0); line-height: 1.5; font-weight: 500; color: var(--green-900); }
+  .crew__quote footer { margin-top: var(--space-2); font-size: var(--step--1); color: var(--ink-soft); }
 
   /* ---------- Legacy band ---------- */
   .legacy { padding-block: var(--section) 0; }
-  .legacy__frame { --pad: 12px; position: relative; width: min(100% - 2 * var(--gutter), 100rem); margin: 0 auto; padding: var(--pad); border-radius: 32px; }
-  .legacy__frame :global(.legacy__img) { display: block; width: 100%; height: auto; border-radius: calc(32px - var(--pad)); }
+  .legacy__frame { --pad: 12px; position: relative; width: min(100% - 2 * var(--gutter), 100rem); margin: 0 auto; padding: var(--pad); border-radius: var(--radius-lg); }
+  .legacy__frame :global(.legacy__img) { display: block; width: 100%; height: auto; border-radius: calc(var(--radius-lg) - var(--pad)); }
   .legacy__card {
     position: absolute;
     left: calc(var(--pad) + clamp(1rem, 3vw, 3rem));
@@ -384,44 +512,13 @@ const gallery = [
   .legacy__card h2 { font-size: var(--step-3); }
   .legacy__card p { margin: var(--space-3) 0 var(--space-4); color: var(--ink-soft); }
 
-  /* ---------- Manufacturers ---------- */
-  .makers { margin-top: var(--space-6); text-align: center; }
-  .makers__label { font-size: var(--step--1); font-weight: 650; color: var(--green-950); margin-bottom: var(--space-4); }
-  .makers ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
-  .makers a {
-    display: grid;
-    place-items: center;
-    height: 4.5rem;
-    min-width: 9rem;
-    padding: 0 1.25rem;
-    border-radius: 16px;
-    background: rgb(255 255 255 / 0.9);
-    box-shadow: inset 0 1px 0 #fff, 0 6px 16px -10px rgb(13 42 29 / 0.35);
-    transition: transform 0.3s var(--ease-out);
-  }
-  .makers a:hover { transform: translateY(-2px); }
-  .makers :global(img) { display: block; height: var(--h); width: auto; max-width: 9.5rem; object-fit: contain; }
-
   /* ---------- Why Aaben ---------- */
   .why__panel { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
-  .why__list { margin: var(--space-6) 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
-  .why__list div { padding: var(--space-5); border-top: 1px solid rgb(29 79 55 / 0.12); }
-  .why__list div:nth-child(-n + 3) { border-top: 0; }
-  .why__list div:not(:nth-child(3n + 1)) { border-left: 1px solid rgb(29 79 55 / 0.12); }
+  .why__list { margin: var(--space-6) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+  .why__list div { padding: var(--space-5); }
+  .why__list div + div { border-left: 1px solid rgb(29 79 55 / 0.12); }
   .why__list dt { display: flex; align-items: center; gap: var(--space-3); font-weight: 650; font-size: var(--step-1); color: var(--green-900); }
-  .why__list dd { margin: var(--space-3) 0 0; color: var(--ink-soft); font-size: 1rem; }
-  .tick { display: grid; place-items: center; flex: none; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); }
-  .tick :global(svg) { width: 1rem; height: 1rem; }
-
-  /* ---------- Shared ---------- */
-  .split-head {
-    display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
-    gap: var(--space-7);
-    align-items: end;
-    margin-bottom: var(--space-7);
-  }
-  .split-head .lede { color: var(--green-950); }
+  .why__list dd { margin: var(--space-3) 0 0; color: var(--ink-soft); }
 
   /* ---------- Warranty ---------- */
   .warranty__inner { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: var(--space-8); align-items: center; }
@@ -432,35 +529,18 @@ const gallery = [
   .warranty__doc blockquote p { font-size: var(--step-2); line-height: 1.35; color: var(--green-900); font-weight: 560; letter-spacing: -0.015em; }
   .warranty__doc figcaption { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid rgb(29 79 55 / 0.12); font-size: var(--step--1); color: var(--ink-soft); }
   .warranty__doc ul { list-style: none; margin: var(--space-3) 0 0; padding: 0; display: grid; gap: var(--space-2); }
-  .warranty__doc li { display: grid; grid-template-columns: 1.25rem 1fr; gap: var(--space-3); font-size: 1rem; }
+  .warranty__doc li { display: grid; grid-template-columns: 1.25rem 1fr; gap: var(--space-3); }
   .warranty__doc li :global(svg) { width: 1.2rem; height: 1.2rem; margin-top: 0.2rem; color: var(--green-700); }
 
-  /* ---------- Process ---------- */
-  .process__panel { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
-  .process__steps {
-    list-style: none;
-    counter-reset: step;
-    margin: var(--space-7) 0 var(--space-6);
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: var(--space-5);
-  }
-  .process__steps li { counter-increment: step; position: relative; padding-top: var(--space-7); }
-  .process__steps li::after {
-    content: "";
-    position: absolute;
-    top: 1.05rem;
-    left: 2.6rem;
-    right: calc(-1 * var(--space-5));
-    height: 2px;
-    background: linear-gradient(90deg, var(--sky-400), rgb(114 197 226 / 0.15));
-  }
-  .process__steps li:last-child::after { display: none; }
-  .process__steps li::before {
+  /* ---------- Estimate ---------- */
+  .estimate__inner { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: var(--space-8); align-items: start; }
+  .estimate__next { padding-top: var(--space-5); }
+  .estimate__steps { list-style: none; counter-reset: step; margin: var(--space-6) 0 0; padding: 0; display: grid; gap: var(--space-5); }
+  .estimate__steps li { counter-increment: step; position: relative; padding-left: 3.25rem; }
+  .estimate__steps li::before {
     content: counter(step);
     position: absolute;
-    top: 0;
+    top: -0.1rem;
     left: 0;
     display: grid;
     place-items: center;
@@ -471,84 +551,88 @@ const gallery = [
     box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 6px 14px -6px rgb(13 42 29 / 0.6);
     color: var(--white);
     font-weight: 650;
-    font-size: 1rem;
   }
-  .process__steps h3 { font-size: var(--step-1); }
-  .process__steps p { margin-top: var(--space-3); font-size: 1rem; color: var(--ink-soft); }
+  /* The rail joining the numbered gems */
+  .estimate__steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: calc(1.1rem - 1px);
+    top: 2.4rem;
+    bottom: calc(-1 * var(--space-5) + 0.2rem);
+    width: 2px;
+    background: linear-gradient(180deg, var(--sky-400), rgb(114 197 226 / 0.15));
+  }
+  .estimate__steps h3 { font-size: var(--step-1); }
+  .estimate__steps p { margin-top: var(--space-2); color: var(--ink-soft); }
+  .estimate__assure { display: flex; align-items: center; gap: var(--space-3); margin-top: var(--space-6); padding-top: var(--space-5); border-top: 1px solid rgb(29 79 55 / 0.14); font-weight: 600; color: var(--green-900); }
+  .estimate__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); margin-top: var(--space-5); font-size: var(--step--1); }
+  .estimate__form { padding: clamp(1.75rem, 1rem + 2.5vw, 3rem); }
 
-  /* ---------- Gallery ---------- */
-  .gallery__grid {
-    list-style: none;
-    margin: 0 0 var(--space-6);
-    padding: 0;
+  /* ---------- Manufacturers ---------- */
+  .makers { margin-top: var(--space-6); text-align: center; }
+  .makers__label { font-size: var(--step--1); font-weight: 650; color: var(--green-950); margin-bottom: var(--space-4); }
+  .makers ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); }
+  .makers span {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-rows: 11.5rem;
-    gap: var(--space-4);
+    place-items: center;
+    height: 4.5rem;
+    min-width: 9rem;
+    padding: 0 1.25rem;
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.9);
+    box-shadow: inset 0 1px 0 #fff, 0 6px 16px -10px rgb(13 42 29 / 0.35);
   }
-  .gallery__grid li { --pad: 8px; --r: 22px; padding: var(--pad); border-radius: var(--r); overflow: hidden; }
-  .gallery__grid li:nth-child(1), .gallery__grid li:nth-child(2) { grid-column: span 2; grid-row: span 2; }
-  .gallery__grid li:nth-child(3) { grid-column: span 2; }
-  .gallery__grid li:nth-child(6) { display: none; }
-  .gallery__grid :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--r) - var(--pad)); transition: scale 0.9s var(--ease-out); }
-  .gallery__grid li:hover :global(img) { scale: 1.03; }
+  .makers :global(img) { display: block; height: var(--h); width: auto; max-width: 9.5rem; object-fit: contain; }
+
+  /* ---------- Gallery: columns, each photo at its own proportions ---------- */
+  /* Justified rows: each tile grows in proportion to its aspect ratio, so
+     every photo in a row shares one height and none is cropped. */
+  .gallery__grid { display: grid; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .gallery__row { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-4); }
+  .gallery__row li { --pad: 8px; --r: 24px; flex: var(--ar) 1 0; min-width: 0; padding: var(--pad); border-radius: var(--r); }
+  .gallery__grid :global(img) { display: block; width: 100%; height: auto; border-radius: calc(var(--r) - var(--pad)); }
 
   /* ---------- Area ---------- */
-  .area__map { margin-bottom: var(--space-6); }
-  .area__all { margin-top: var(--space-4); }
-  .area__inner { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-  .area__h { font-size: var(--step-1); }
-  .area__towns { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .area__towns li { padding: 0.4rem 0.9rem; border-radius: 999px; font-size: 1rem; font-weight: 560; color: var(--green-950); }
-  .area__showroom { margin-top: var(--space-6); padding: var(--space-6); }
+  .area__inner { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
+  .area__towns { margin-top: var(--space-4); max-width: 70ch; color: var(--green-950); }
+  .area__towns-h { font-weight: 650; color: var(--green-900); }
+  .area__towns .link-arrow { margin-left: var(--space-2); }
+  .area__showroom { padding: var(--space-6); }
   .area__showroom h3 { font-size: var(--step-1); margin-bottom: var(--space-3); }
   .area__showroom dl { margin: var(--space-4) 0 0; display: grid; gap: var(--space-1); }
   .area__showroom dl div { display: grid; grid-template-columns: 11rem 1fr; }
   .area__showroom dt { color: var(--ink-soft); }
   .area__showroom dd { margin: 0; color: var(--green-900); font-weight: 600; }
   .area__fin { margin-top: var(--space-5); font-size: var(--step--1); color: var(--ink-soft); }
-  .area__form { padding: clamp(1.75rem, 1rem + 2.5vw, 3rem); }
+  .area__cta { margin-top: var(--space-5); }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 78rem) {
-    .process__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: var(--space-7); }
-    .process__steps li:nth-child(3)::after { display: none; }
+    .area__showroom dl div { grid-template-columns: 1fr; }
   }
   @media (max-width: 60rem) {
     .why__list { grid-template-columns: 1fr 1fr; }
-    .why__list div:nth-child(n) { border-left: 0; border-top: 1px solid rgb(29 79 55 / 0.12); }
-    .why__list div:nth-child(-n + 2) { border-top: 0; }
+    .why__list div + div { border-left: 0; }
     .why__list div:nth-child(even) { border-left: 1px solid rgb(29 79 55 / 0.12); }
+    .why__list div:nth-child(n + 3) { border-top: 1px solid rgb(29 79 55 / 0.12); }
     .legacy__card { position: static; max-width: none; margin-top: var(--pad); }
-    .hero__inner, .warranty__inner, .area__inner, .split-head { grid-template-columns: 1fr; gap: var(--space-6); }
+    .hero__inner, .warranty__inner, .estimate__inner, .area__inner, .split-head, .crew__head { grid-template-columns: 1fr; gap: var(--space-6); }
+    .crew__head { gap: var(--space-4); }
+    .crew__compare { grid-template-columns: 1fr; }
+    .crew__side--them { border-left: 0; border-top: 6px solid rgb(255 255 255 / 0.85); }
     .hero__inner { min-height: 0; }
     .hero__window { width: min(100%, 24rem); margin-block: var(--space-4) var(--space-6); }
-    .tag { display: none; }
-    .hero__proof {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-2) var(--space-5);
-      margin-top: var(--space-4);
-      font-size: var(--step--1);
-      font-weight: 600;
-      color: var(--green-950);
-    }
-    .tag--reviews { left: -0.75rem; }
-    .tag--since { right: -0.75rem; }
-    .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 10rem; gap: var(--space-3); }
-    .gallery__grid li:nth-child(n) { grid-column: span 1; grid-row: span 1; display: block; }
-    .gallery__grid li:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .estimate__next { padding-top: 0; }
+    .gallery__grid, .gallery__row { gap: var(--space-2); }
+    .gallery__row li { --pad: 5px; --r: 16px; }
   }
   @media (max-width: 40rem) {
     .why__list { grid-template-columns: 1fr; }
-    .why__list div:nth-child(n) { border-left: 0; border-top: 1px solid rgb(29 79 55 / 0.12); }
-    .why__list div:first-child { border-top: 0; }
+    .why__list div:nth-child(n) { border-left: 0; }
+    .why__list div + div { border-top: 1px solid rgb(29 79 55 / 0.12); }
     .hero__panel h1 { font-size: 2.25rem; }
     .hero__lede { font-size: 1.0625rem; margin-top: var(--space-4); }
     .hero__form { margin-top: var(--space-5); }
-    .process__steps { grid-template-columns: 1fr; }
-    .process__steps li::after { display: none; }
     .area__showroom dl div { grid-template-columns: 1fr; }
-    .tag strong { font-size: 1.25rem; }
   }
 </style>

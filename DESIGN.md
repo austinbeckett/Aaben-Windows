@@ -146,7 +146,7 @@ The system rejects the flat white contractor template and the dark navy header. 
 - One fixed sky layer behind every page; content panels are glass over it, never opaque cards on a page background.
 - Forest green for type and primary actions; sky blue for current, hover and focus states; gold for three rims and hairline marks only.
 - Concentric nested corners everywhere a frame holds an image.
-- Pills for every control: header bar, nav links, buttons, town chips.
+- Pills for every control: header bar, nav links, buttons, the slideshow pause control.
 - Liquid refraction on Chromium, blur-and-saturate glass elsewhere, opaque white under reduced transparency.
 
 ## Colors
@@ -248,7 +248,7 @@ Polished green gems and clear glass pills.
 - **Glass:** strong glass fill with backdrop blur, green-900 text, a faint green ring; hover moves to the Glass lift shadow. Used for every secondary action (phone, read more, gallery).
 
 ### Chips
-- **Style:** town names in the service area are clear-glass pills (0.4rem by 0.9rem, 560 weight, night pine text).
+- **Style:** pills are reserved for controls. Town names in the service area are a plain sentence under the map, linked where a town page exists, so nothing looks tappable that is not.
 
 ### Cards / Containers
 - **Corner Style:** 28px panels, 24px review cards.
@@ -272,7 +272,7 @@ Polished green gems and clear glass pills.
 Each window and door style is drawn partly open, seen from inside the house: a white frame stroked in green-800, the sky (sky-400) visible through the opening, and the sash or door in its open position, swung, slid or tilted. Outward sashes draw smaller, inward ones larger. Only the fixed window is drawn closed, with a white glint. Hover deepens the sky to sky-500. They sit in the mullioned style grid, one row per product family.
 
 ### Arch Window
-The homepage hero: a clear-glass arch bezel with the gold rim, the photo set inside with concentric corners and a diagonal reflection streak, crossfading slowly (1.8s fade, 8s settle from 1.05 scale). Strong-glass tags float over its edges for the Google rating and the founding year. No centre muntin.
+The homepage hero: a clear-glass arch bezel with the gold rim, the photo set inside with concentric corners and a diagonal reflection streak, crossfading slowly (1.8s fade, 8s settle from 1.05 scale). Nothing floats over the photo except a small glass pause control in the lower corner; the Google rating and founding year sit in a proof row under the tagline. No centre muntin.
 
 ## Do's and Don'ts
 
