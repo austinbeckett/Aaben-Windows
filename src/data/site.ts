@@ -137,7 +137,7 @@ export const partners = {
   standard: { name: "Standard Doors", url: "https://www.standarddoors.com/" },
   entryguard: { name: "Entryguard Doors", url: "https://entryguarddoors.com/" },
   novatech: { name: "Novatech", url: "https://www.groupenovatech.com/en_canada_west/high-performance-system" },
-  velux: { name: "Velux", url: "https://velux.ca" },
+  velux: { name: "Velux", url: "https://www.velux.ca/" },
 } as const;
 
 export type PartnerKey = keyof typeof partners;
