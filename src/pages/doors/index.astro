@@ -5,12 +5,12 @@ import PageHero from "../../components/PageHero.astro";
 import StyleGrid from "../../components/StyleGrid.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import Icon from "../../components/Icon.astro";
-import { partners } from "../../data/site";
+import { partners, site } from "../../data/site";
 import { doors } from "../../data/products";
 import banner from "../../assets/scraped/Aaben-Doors-banner-scaled.jpg";
-import d1 from "../../assets/scraped/aaben-windows-doors-portfoilio_44.jpg";
-import d2 from "../../assets/scraped/aaben-windows-doors-portfoilio_6.jpg";
-import d3 from "../../assets/scraped/aaben-windows-doors-portfoilio_30.jpg";
+import d1 from "../../assets/scraped/aaben-windows-doors-portfoilio_15.jpg";
+import d2 from "../../assets/scraped/aaben-windows-doors-portfoilio.jpg";
+import d3 from "../../assets/scraped/aaben-windows-doors-portfoilio_6.jpg";
 
 const makers = [partners.standard, partners.entryguard, partners.eurovinyl, partners.lepage, partners.novatech];
 ---
@@ -21,9 +21,15 @@ const makers = [partners.standard, partners.entryguard, partners.eurovinyl, part
   <PageHero
     title="Doors that make a statement."
     lede="Entry, patio, French and high-performance doors in a wide selection of styles, shapes and colours, all installed by our own carpenters."
+    crumbs={[]}
     image={banner}
     imageAlt="Arched wooden double entry door with glass panels"
-  />
+  >
+    <div class="hero-actions">
+      <a class="btn" href="/free-in-home-estimate/">Book a free estimate <Icon name="arrow" /></a>
+      <a class="btn btn--glass tabular" href={site.phoneHref}><Icon name="phone" />{site.phone}</a>
+    </div>
+  </PageHero>
 
   <section class="section hub">
     <div class="wrap">
@@ -47,9 +53,9 @@ const makers = [partners.standard, partners.entryguard, partners.eurovinyl, part
       </div>
 
       <ul class="hub__photos">
-        <li class="glass glass--clear"><Image src={d1} alt="Navy blue entry door with sidelights" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
-        <li class="glass glass--clear"><Image src={d2} alt="Bright yellow front door on a log home" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
-        <li class="glass glass--clear"><Image src={d3} alt="Red entry door with decorative glass in a brick porch" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
+        <li class="glass glass--clear"><Image src={d1} alt="Wood-grain entry door set in a limestone wall" widths={[400, 450]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
+        <li class="glass glass--clear"><Image src={d2} alt="White Craftsman-style entry door with decorative glass sidelights" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
+        <li class="glass glass--clear"><Image src={d3} alt="Bright yellow front door on a log home" widths={[400, 700]} sizes="(max-width: 40rem) 92vw, 30vw" /></li>
       </ul>
     </div>
   </section>
@@ -58,6 +64,7 @@ const makers = [partners.standard, partners.entryguard, partners.eurovinyl, part
 </Base>
 
 <style>
+  .hero-actions { margin-top: var(--space-6); display: flex; flex-wrap: wrap; gap: var(--space-3); }
   .hub { padding-top: var(--space-6); }
   .hub__title { font-size: var(--step-2); margin-bottom: var(--space-5); }
   .hub__split { margin-top: var(--space-7); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-5); }

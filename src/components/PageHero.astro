@@ -16,7 +16,7 @@ interface Props {
   crumbs?: Crumb[];
   image?: ImageMetadata;
   imageAlt?: string;
-  /** object-position for the banner crop, e.g. "30% 50%". */
+  /** object-position for the banner crop (and a side photo stretched taller), e.g. "30% 50%". */
   imagePosition?: string;
 }
 const { title, lede, crumbs = [], image, imageAlt = "", imagePosition = "50% 50%" } = Astro.props;
@@ -40,8 +40,12 @@ const sizes =
   layout === "banner" ? "(max-width: 82rem) 92vw, 80rem" : layout === "portrait" ? "(max-width: 60rem) 80vw, 18rem" : "(max-width: 60rem) 92vw, 40vw";
 // Cap the frame near the source's own pixel width so it is never upscaled much.
 const maxWidth = image ? `${Math.round(image.width / 1.25)}px` : undefined;
+// Split the pane (heading left, lede and actions right) for banner and
+// text-only headers that have a lede to balance the heading. A header with
+// only a heading and a small meta line stays in one column.
+const split = (layout === "banner" || layout === "text") && Boolean(lede);
 ---
-<section class:list={["page-hero", `page-hero--${layout}`]}>
+<section class:list={["page-hero", `page-hero--${layout}`, { "page-hero--split": split }]}>
   <div class="wrap page-hero__inner">
     <div class="page-hero__panel glass glass--liquid">
       <nav class="crumbs" aria-label="Breadcrumb">
@@ -81,24 +85,35 @@ const maxWidth = image ? `${Math.round(image.width / 1.25)}px` : undefined;
   .page-hero__inner { display: grid; gap: var(--space-5); align-items: center; }
   .page-hero--side .page-hero__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-6); }
   .page-hero--portrait .page-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); gap: var(--space-6); }
-  /* Banner: heading on the left, lede and actions on the right, so the pane
-     has no dead half; the full-width photo sits close beneath as its pair. */
+  /* Banner and text-only: a full-width pane, heading on the left, lede and
+     actions on the right, so the pane has no dead half. A banner photo sits
+     close beneath as its pair. */
   .page-hero--banner .page-hero__inner { gap: var(--space-3); }
   .page-hero--banner .page-hero__media { max-width: none; }
   .page-hero--banner .page-hero__media :global(img) { object-position: var(--pos); }
-  .page-hero--banner .page-hero__panel {
+  .page-hero--split .page-hero__panel {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
     grid-template-rows: 1fr auto;
     column-gap: clamp(2rem, 1rem + 4vw, 5rem);
   }
-  .page-hero--banner .crumbs { grid-column: 1; grid-row: 1; align-self: end; }
-  .page-hero--banner .page-hero__panel h1 { grid-column: 1; grid-row: 2; margin: 0; }
-  .page-hero--banner .page-hero__body { grid-column: 2; grid-row: 1 / 3; align-self: end; }
-  .page-hero--banner .page-hero__body > :first-child { margin-top: 0; }
+  .page-hero--split .crumbs { grid-column: 1; grid-row: 1; align-self: end; }
+  .page-hero--split .page-hero__panel h1 { grid-column: 1; grid-row: 2; margin: 0; }
+  .page-hero--split .page-hero__body { grid-column: 2; grid-row: 1 / 3; align-self: end; }
+  .page-hero--split .page-hero__body > :first-child { margin-top: 0; }
+  /* Side and portrait photos: the pane matches the photo's height, its text centred in it. */
+  .page-hero--side .page-hero__inner, .page-hero--portrait .page-hero__inner { align-items: stretch; }
+  .page-hero--side .page-hero__panel, .page-hero--portrait .page-hero__panel { display: flex; flex-direction: column; justify-content: center; }
+  /* The photo keeps its own aspect as a minimum height, and grows (cropping a
+     little from the sides) when the text pane is the taller of the two. */
+  .page-hero--side .page-hero__media { align-self: stretch; display: flex; flex-direction: column; }
+  .page-hero--side .page-hero__media :global(picture) { display: flex; flex-direction: column; flex: 1; }
+  .page-hero--side .page-hero__media :global(img) { flex: 1 1 auto; min-height: 0; object-position: var(--pos); }
+  /* The first section after the header starts closer, so the header and the
+     page read as one piece instead of leaving a band of empty sky. */
+  .page-hero + :global(.section) { padding-top: var(--space-6); }
 
   .page-hero__panel { padding: clamp(1.75rem, 1rem + 3vw, 3.5rem); }
-  .page-hero--text .page-hero__panel { max-width: 56rem; }
   .page-hero__panel h1 { max-width: 18ch; }
   .page-hero__lede { margin-top: var(--space-5); }
 
@@ -119,10 +134,11 @@ const maxWidth = image ? `${Math.round(image.width / 1.25)}px` : undefined;
   .crumbs a:hover { text-decoration: underline; }
 
   @media (max-width: 60rem) {
-    .page-hero--banner .page-hero__panel { grid-template-columns: 1fr; grid-template-rows: auto; }
-    .page-hero--banner .crumbs, .page-hero--banner .page-hero__panel h1, .page-hero--banner .page-hero__body { grid-column: 1; grid-row: auto; }
-    .page-hero--banner .page-hero__body { margin-top: var(--space-5); }
+    .page-hero--split .page-hero__panel { grid-template-columns: 1fr; grid-template-rows: auto; }
+    .page-hero--split .crumbs, .page-hero--split .page-hero__panel h1, .page-hero--split .page-hero__body { grid-column: 1; grid-row: auto; }
+    .page-hero--split .page-hero__body { margin-top: var(--space-5); }
     .page-hero--side .page-hero__inner, .page-hero--portrait .page-hero__inner { grid-template-columns: 1fr; }
+    .page-hero--side .page-hero__media :global(img) { flex: none; }
     .page-hero--portrait .page-hero__media { max-width: min(var(--max-w), 20rem); }
   }
   /* On phones a wide banner is shown far below its source size, so a taller
