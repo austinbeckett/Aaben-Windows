@@ -68,8 +68,11 @@ typography:
     fontWeight: 650
     lineHeight: 1.2
 rounded:
+  xs: "6px"
   sm: "12px"
   md: "16px"
+  menu: "20px"
+  tile: "12px"
   card: "24px"
   lg: "28px"
   pill: "999px"
@@ -231,7 +234,7 @@ Depth is glass over sky. Every panel combines a translucent white gradient fill,
 
 ## Shapes
 
-Soft, generous corners: 28px on glass panels, 24px on cards and the mobile menu, 22px on photo tiles, 16px on inset clauses and logo tiles, 12px on inputs and menu items. Every control is a full pill. The hero window is an arch: fully rounded top, 26px bottom corners. The green footer rises from the bottom of the page with 36px top corners.
+Soft, generous corners: 28px on glass panels, 24px on cards and the mobile menu, 16px on inset clauses and logo tiles, 12px on photo tiles, inputs and menu items. Photo tiles stay tight so the product photos keep their square frames and the glass panels read as the soft container. Every control is a full pill. The hero window is an arch: fully rounded top, 26px bottom corners. The green footer rises from the bottom of the page with 36px top corners.
 
 ### Named Rules
 **The Concentric Corners Rule.** A frame holding an image or an inner pane sets a local pad and its inner radius is the outer radius minus that pad (for example a 28px bezel with 12px padding holds a 16px image corner). Pads in use are 8px to 14px. Never give the inner element the same radius as its frame.

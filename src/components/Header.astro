@@ -145,7 +145,7 @@ const inGroup = (item: { children?: { href: string }[] }) => item.children?.some
     transition: box-shadow 0.4s var(--ease-out);
   }
   .header--scrolled .bar { box-shadow: var(--glass-shadow-lift); }
-  .bar__logo { flex: none; display: block; border-radius: 6px; }
+  .bar__logo { flex: none; display: block; border-radius: var(--radius-xs); }
   .bar__logo :global(img) { display: block; width: 104px; height: auto; }
 
   .nav { flex: 1; }
@@ -181,7 +181,7 @@ const inGroup = (item: { children?: { href: string }[] }) => item.children?.some
     margin: 0;
     padding: var(--space-2);
     list-style: none;
-    border-radius: 20px;
+    border-radius: var(--radius-menu);
     /* Nested inside the bar's own backdrop filter, the panel can't blur the
        page behind it, so it carries a near-solid fill to stay readable. */
     background: linear-gradient(140deg, rgb(255 255 255 / 0.97), rgb(240 249 253 / 0.95));
@@ -189,7 +189,7 @@ const inGroup = (item: { children?: { href: string }[] }) => item.children?.some
   .nav__sub a {
     display: block;
     padding: 0.65rem 0.95rem;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     color: var(--green-900);
     text-decoration: none;
   }
@@ -231,7 +231,7 @@ const inGroup = (item: { children?: { href: string }[] }) => item.children?.some
     max-height: calc(100dvh - var(--header-h) - 2rem);
     overflow-y: auto;
     padding: var(--space-4) var(--space-5) var(--space-5);
-    border-radius: 24px;
+    border-radius: var(--radius-card);
   }
   .mobile__list { list-style: none; margin: 0; padding: 0; }
   .mobile__list a {

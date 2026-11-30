@@ -55,7 +55,7 @@ const perks = [
   .perks li { display: grid; grid-template-columns: 1.9rem 1fr; gap: var(--space-3); align-items: center; font-size: var(--step-1); }
   .tick { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--green-800); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35); }
   .tick :global(svg) { width: 1rem; height: 1rem; }
-  .panel :global(.badge) { width: 120px; height: auto; border-radius: 16px; margin-bottom: var(--space-5); }
+  .panel :global(.badge) { width: 120px; height: auto; border-radius: var(--radius); margin-bottom: var(--space-5); }
   .muted { margin-top: var(--space-4); font-size: var(--step--1); color: var(--ink-soft); }
   @media (max-width: 56rem) { .split { grid-template-columns: 1fr; } }
 </style>

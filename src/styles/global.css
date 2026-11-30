@@ -74,9 +74,14 @@
 
   --wrap: 82rem;
   --gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
-  --radius-sm: 12px;
-  --radius: 16px;
-  --radius-lg: 28px;
+  /* Radius scale. Inner corners are always outer minus the local --pad. */
+  --radius-xs: 6px;    /* focus rings, header logo */
+  --radius-sm: 12px;   /* inputs, menu items, small logos */
+  --radius: 16px;      /* inset clauses, logo tiles, inline images */
+  --radius-menu: 20px; /* dropdown panels */
+  --radius-tile: 12px; /* photo and product tiles */
+  --radius-card: 24px; /* review cards, mobile menu, floating cards */
+  --radius-lg: 28px;   /* glass panels */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --header-h: 4.75rem;
 }
@@ -140,7 +145,7 @@ svg { display: block; }
 :focus-visible {
   outline: 3px solid var(--green-800);
   outline-offset: 3px;
-  border-radius: 6px;
+  border-radius: var(--radius-xs);
 }
 
 /* ---------- The sky: one fixed layer behind every page ---------- */

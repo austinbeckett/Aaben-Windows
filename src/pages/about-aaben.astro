@@ -90,7 +90,7 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
   .story__text .prose p { font-size: var(--step-1); }
   .story__text .btn { margin-top: var(--space-6); }
   .story__photos { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: var(--space-4); }
-  .ph { --pad: 8px; --r: 22px; padding: var(--pad); border-radius: var(--r); }
+  .ph { --pad: 8px; --r: var(--radius-tile); padding: var(--pad); border-radius: var(--r); }
   .ph :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--r) - var(--pad)); }
   .ph--a { grid-column: 1 / -1; }
   .ph--a :global(img) { aspect-ratio: 16 / 9; }

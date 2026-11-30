@@ -134,7 +134,7 @@ const data = JSON.stringify({ towns: mapTowns, showroom: showroomLocation, addre
     background: linear-gradient(180deg, rgb(255 255 255 / 0.3), transparent 55%), var(--green-800);
     box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--gold-500), 0 6px 14px rgb(13 42 29 / 0.45);
   }
-  .area-map__canvas :global(.leaflet-popup-content-wrapper) { border-radius: 14px; }
+  .area-map__canvas :global(.leaflet-popup-content-wrapper) { border-radius: var(--radius); }
   .area-map__canvas :global(.leaflet-control-zoom a) { color: var(--green-900); }
   @media (max-width: 40rem) {
     .area-map__legend { position: static; margin-top: var(--pad); max-width: none; }
