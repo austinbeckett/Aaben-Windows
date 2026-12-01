@@ -22,6 +22,7 @@ const ogUrl = new URL(og.src, Astro.site ?? site.url).href;
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "HomeAndConstructionBusiness",
+  "@id": `${site.url}/#business`,
   name: site.name,
   legalName: site.legalName,
   url: site.url,

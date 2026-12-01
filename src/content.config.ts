@@ -16,7 +16,8 @@ const blog = defineCollection({
     }),
 });
 
-// Local service-area landing pages ported from aaben.com/service-areas/.
+// Local service-area landing pages at /service-areas/<id>/. Napanee and
+// Gananoque were ported from aaben.com; the optional fields came later.
 const areas = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/areas" }),
   schema: z.object({
@@ -24,6 +25,14 @@ const areas = defineCollection({
     town: z.string(),
     seoTitle: z.string(),
     description: z.string(),
+    /** Replaces the default hero lede. */
+    lede: z.string().optional(),
+    /** Shown under the showroom address, e.g. "About 75 km west of our showroom". */
+    distance: z.string().optional(),
+    /** Neighbouring towns (names as in site.serviceArea.towns), shown as links at the foot of the page. */
+    nearby: z.array(z.string()).optional(),
+    /** Rendered after the body and emitted as FAQPage structured data. */
+    faqs: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
   }),
 });
 

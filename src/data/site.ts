@@ -149,14 +149,14 @@ export const concerns = ["Windows", "Doors", "Skylights or sun tunnels", "Instal
 export const showroomLocation = { lat: 44.2467, lng: -76.5711 };
 export type MapTown = { name: string; lat: number; lng: number; key?: boolean; href?: string; label?: "top" | "right" | "left" | "bottom" };
 export const mapTowns: MapTown[] = [
-  { label: "bottom", name: "Kingston", lat: 44.2299, lng: -76.4804, key: true },
-  { label: "top", name: "Belleville", lat: 44.2436, lng: -77.3608, key: true },
+  { label: "bottom", name: "Kingston", lat: 44.2299, lng: -76.4804, key: true, href: "/service-areas/kingston/" },
+  { label: "top", name: "Belleville", lat: 44.2436, lng: -77.3608, key: true, href: "/service-areas/belleville/" },
   { label: "top", name: "Napanee", lat: 44.2474, lng: -76.9506, key: true, href: "/service-areas/napanee/" },
   { label: "bottom", name: "Gananoque", lat: 44.3296, lng: -76.1627, key: true, href: "/service-areas/gananoque/" },
-  { name: "Brockville", lat: 44.6039, lng: -75.7017, key: true },
-  { name: "Perth", lat: 44.8992, lng: -76.2487, key: true },
+  { name: "Brockville", lat: 44.6039, lng: -75.7017, key: true, href: "/service-areas/brockville/" },
+  { name: "Perth", lat: 44.8992, lng: -76.2487, key: true, href: "/service-areas/perth/" },
   { label: "top", name: "Sydenham", lat: 44.4108, lng: -76.5967 },
-  { label: "top", name: "Westport", lat: 44.6785, lng: -76.3975 },
+  { label: "top", name: "Westport", lat: 44.6785, lng: -76.3975, href: "/service-areas/westport/" },
   { label: "left", name: "Harrowsmith", lat: 44.4041, lng: -76.6655 },
   { label: "right", name: "Inverary", lat: 44.3885, lng: -76.473 },
   { label: "right", name: "Lansdowne", lat: 44.4058, lng: -76.0183 },
