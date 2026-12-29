@@ -3,7 +3,9 @@ import type { ImageMetadata } from "astro";
 import bathroom from "../assets/scraped/bathroom-windows-1-e1698779131631.jpg";
 import kitchen from "../assets/scraped/kitchen-windows-doors-1-e1685479097147.jpg";
 import dining from "../assets/scraped/kitchen-windows-doors-2-1-e1698779101558.jpg";
-import limestoneGable from "../assets/photos/limestone-building-navy-windows.jpg";
+import limestoneGable from "../assets/photos/limestone-gable-arched-windows.jpg";
+import stoneTimber from "../assets/photos/stone-timber-home-black-entry.jpg";
+import shingleSnow from "../assets/photos/shingle-home-winter-dusk.jpg";
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/scraped/aaben-windows-doors-portfoilio*.jpg", { eager: true });
 const alts: Record<string, string> = {
   "aaben-windows-doors-portfoilio.jpg": "White entry door with sidelights and decorative glass",
@@ -61,7 +63,9 @@ const inspiration = [
   { src: dining, alt: "Bright dining area opening through French doors onto a deck" },
 ];
 export const projectPhotos = [
-  { src: limestoneGable, alt: "Limestone building with navy blue windows, including a round window and an arched pair under the gable" },
+  { src: limestoneGable, alt: "Round window above a pair of arched navy blue windows in a limestone gable" },
+  { src: stoneTimber, alt: "Stone and timber-frame home with a black craftsman entry door, sidelights and black-framed windows" },
+  { src: shingleSnow, alt: "Cedar-shingled home in the snow at dusk, with white grille windows glowing from inside" },
   ...order.map((name) => {
     const mod = files[`../assets/scraped/${name}`];
     if (!mod) throw new Error(`Missing gallery photo ${name}`);
