@@ -3,6 +3,7 @@ import type { ImageMetadata } from "astro";
 import bathroom from "../assets/scraped/bathroom-windows-1-e1698779131631.jpg";
 import kitchen from "../assets/scraped/kitchen-windows-doors-1-e1685479097147.jpg";
 import dining from "../assets/scraped/kitchen-windows-doors-2-1-e1698779101558.jpg";
+import limestoneGable from "../assets/photos/limestone-building-navy-windows.jpg";
 const files = import.meta.glob<{ default: ImageMetadata }>("../assets/scraped/aaben-windows-doors-portfoilio*.jpg", { eager: true });
 const alts: Record<string, string> = {
   "aaben-windows-doors-portfoilio.jpg": "White entry door with sidelights and decorative glass",
@@ -60,6 +61,7 @@ const inspiration = [
   { src: dining, alt: "Bright dining area opening through French doors onto a deck" },
 ];
 export const projectPhotos = [
+  { src: limestoneGable, alt: "Limestone building with navy blue windows, including a round window and an arched pair under the gable" },
   ...order.map((name) => {
     const mod = files[`../assets/scraped/${name}`];
     if (!mod) throw new Error(`Missing gallery photo ${name}`);
