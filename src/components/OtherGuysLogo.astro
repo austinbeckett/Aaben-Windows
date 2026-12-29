@@ -1,0 +1,14 @@
+---
+// A made-up, generic logo for "the other guys": a framed light grey plate with
+// the name stacked in black. Same footprint as the Aaben logo beside it.
+interface Props { width?: number }
+const { width = 112 } = Astro.props;
+---
+<svg width={width} height={Math.round((width * 279) / 525)} viewBox="0 0 224 119" role="img" aria-label="The other guys">
+  <rect x="1.5" y="1.5" width="221" height="116" rx="5" fill="#d9dcda" stroke="#8b918e" stroke-width="3" />
+  <rect x="9" y="9" width="206" height="101" rx="2" fill="none" stroke="#8b918e" stroke-width="1.5" />
+  <g fill="#111" font-family="inherit" font-weight="800" text-anchor="middle">
+    <text x="112" y="43" font-size="27" textLength="160" lengthAdjust="spacing">THE OTHER</text>
+    <text x="112" y="96" font-size="62" textLength="164" lengthAdjust="spacingAndGlyphs">GUYS</text>
+  </g>
+</svg>

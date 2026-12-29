@@ -1,0 +1,28 @@
+---
+// A stacked list of manufacturer logos, each linking to that company's site.
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import { maker } from "../data/makers";
+import type { PartnerKey } from "../data/site";
+
+interface Props { makers: PartnerKey[] }
+const makers = Astro.props.makers.map(maker);
+---
+<ul class="makers">
+  {makers.map((m) => (
+    <li>
+      <a href={m.url} rel="noopener" target="_blank" style={`--h:${m.h}px`}>
+        <Image src={m.src} alt={m.name} height={m.h} densities={[1, 2]} />
+        <Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .makers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+  .makers a { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); min-height: 4rem; padding: 0.6rem 1.1rem; border-radius: var(--radius-sm); background: rgb(255 255 255 / 0.65); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.1); transition: background-color 0.25s; }
+  .makers a:hover { background: #fff; }
+  .makers :global(img) { display: block; height: var(--h); width: auto; min-width: 0; max-width: 100%; object-fit: contain; object-position: left center; }
+  .makers :global(svg) { flex: none; width: 1.1rem; height: 1.1rem; color: var(--green-700); }
+</style>

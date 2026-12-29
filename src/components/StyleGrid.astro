@@ -8,23 +8,38 @@ type Row = { label: string; href: string; items: Product[]; more?: string };
 // `limit` shows the first N styles per row, with a link to the full family.
 interface Props { rows: Row[]; current?: string; extras?: { label: string; href: string }[]; limit?: number }
 const { rows, current, extras = [], limit } = Astro.props;
-// On phones the panes sit three across; a count that would strand one pane on
-// its own row (4 doors, say) goes two across instead.
-const isPairs = (row: Row) => {
+// Below desktop the panes wrap, and the panes in a short last row widen so every
+// row is full and its dividing lines run edge to edge. Tablets sit four across
+// on a 12-column grid, phones three across on a 6-column one. A count that
+// would strand one pane on a phone (4 doors, say) goes two across instead.
+const countOf = (row: Row) => {
   const shown = limit ? Math.min(limit, row.items.length) : row.items.length;
-  const n = shown + (limit && row.items.length > limit ? 1 : 0);
-  return n % 3 !== 0 && n % 2 === 0;
+  return shown + (limit && row.items.length > limit ? 1 : 0);
 };
+const isPairs = (row: Row) => countOf(row) % 3 !== 0 && countOf(row) % 2 === 0;
+const span = (index: number, count: number, across: number, columns: number) => {
+  const rest = count % across;
+  return columns / (rest && index >= count - rest ? rest : across);
+};
+const spans = (row: Row, index: number, hasExtras: boolean) => {
+  const n = countOf(row);
+  // On tablets the extra links finish the last row, so its panes keep their size.
+  const tablet = hasExtras ? 3 : span(index, n, 4, 12);
+  return `--t:${tablet};--m:${span(index, n, isPairs(row) ? 2 : 3, 6)}`;
+};
+const extraSpan = (row: Row) => `--t:${12 - (countOf(row) % 4) * 3}`;
 ---
 <div class="mullion glass glass--strong">
-  {rows.map((row, r) => (
+  {rows.map((row, r) => {
+    const hasExtras = r === rows.length - 1 && extras.length > 0;
+    return (
     <div class="mullion__row">
       <h3 class="mullion__label"><a href={row.href}>{row.label} <Icon name="arrow" /></a></h3>
       <ul class:list={["mullion__panes", { "mullion__panes--pairs": isPairs(row) }]} data-reveal-stagger>
-        {(limit ? row.items.slice(0, limit) : row.items).map((p) => {
+        {(limit ? row.items.slice(0, limit) : row.items).map((p, i) => {
           const href = `/${p.category}/${p.slug}/`;
           return (
-            <li>
+            <li style={spans(row, i, hasExtras)}>
               <a class="style-link" href={href} aria-current={current === p.slug ? "page" : undefined}>
                 <StyleDrawing type={p.diagram} />
                 <span>{p.shortName}</span>
@@ -33,18 +48,19 @@ const isPairs = (row: Row) => {
           );
         })}
         {limit && row.items.length > limit && (
-          <li class="mullion__extra mullion__extra--more">
+          <li class="mullion__extra--more" style={spans(row, countOf(row) - 1, hasExtras)}>
             <a class="mullion__more" href={row.href}>{row.more ?? `All ${row.label.toLowerCase()}`} <Icon name="arrow" /></a>
           </li>
         )}
-        {r === rows.length - 1 && extras.length > 0 && (
-          <li class="mullion__extra">
+        {hasExtras && (
+          <li class="mullion__extra" style={extraSpan(row)}>
             {extras.map((x) => <a class="mullion__more" href={x.href}>{x.label} <Icon name="arrow" /></a>)}
           </li>
         )}
       </ul>
     </div>
-  ))}
+    );
+  })}
 </div>
 
 <style>
@@ -57,7 +73,11 @@ const isPairs = (row: Row) => {
   .mullion__label :global(svg) { width: 1.1rem; height: 1.1rem; transition: transform 0.25s var(--ease-out); }
   .mullion__label a:hover :global(svg) { transform: translateX(3px); }
   .mullion__panes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
-  .mullion__panes > li + li { border-left: 1px solid rgb(29 79 55 / 0.12); }
+  /* Lines: one before every pane except the first in its row, and one above
+     every row except the first. */
+  .mullion__panes { --line: 1px solid rgb(29 79 55 / 0.12); }
+  .mullion__panes > li { border-left: var(--line); }
+  .mullion__panes > li:first-child { border-left: 0; }
   .style-link {
     display: grid;
     gap: var(--space-3);
@@ -77,28 +97,26 @@ const isPairs = (row: Row) => {
   .mullion__extra { grid-column: span 2; display: grid; align-content: center; gap: var(--space-3); padding: var(--space-5); }
   .mullion__more { display: inline-flex; align-items: center; gap: 0.4em; font-weight: 600; font-size: var(--step--1); text-decoration: none; }
   .mullion__more:hover { text-decoration: underline; }
-  .mullion__extra--more { grid-column: span 1; }
-  .mullion__extra--more:last-child { grid-column: span 3; }
+  .mullion__extra--more { display: grid; align-content: center; padding: var(--space-5); }
   .mullion__more :global(svg) { width: 1rem; height: 1rem; flex: none; }
 
-  @media (max-width: 78rem) {
-    .mullion__panes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (min-width: 40.01rem) and (max-width: 78rem) {
+    .mullion__panes { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+    .mullion__panes > li { grid-column: span var(--t); }
     .mullion__panes > li:nth-child(4n + 1) { border-left: 0; }
-    .mullion__panes > li:nth-child(n + 5) { border-top: 1px solid rgb(29 79 55 / 0.12); }
+    .mullion__panes > li:nth-child(n + 5) { border-top: var(--line); }
   }
   @media (max-width: 60rem) {
     .mullion__row { grid-template-columns: 1fr; }
     .mullion__label { border-right: 0; border-bottom: 1px solid rgb(29 79 55 / 0.12); padding: var(--space-4) var(--space-5); }
   }
   @media (max-width: 40rem) {
-    .mullion__panes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .mullion__panes > li:nth-child(n) { border-left: 1px solid rgb(29 79 55 / 0.12); border-top: 1px solid rgb(29 79 55 / 0.12); }
-    .mullion__panes > li:nth-child(3n + 1) { border-left: 0; }
-    .mullion__panes > li:nth-child(-n + 3) { border-top: 0; }
-    .mullion__extra { grid-column: 1 / -1; }
-    .mullion__panes--pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .mullion__panes--pairs > li:nth-child(n) { border-left: 1px solid rgb(29 79 55 / 0.12); border-top: 1px solid rgb(29 79 55 / 0.12); }
+    .mullion__panes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .mullion__panes > li { grid-column: span var(--m); }
+    .mullion__panes:not(.mullion__panes--pairs) > li:nth-child(3n + 1),
     .mullion__panes--pairs > li:nth-child(2n + 1) { border-left: 0; }
-    .mullion__panes--pairs > li:nth-child(-n + 2) { border-top: 0; }
+    .mullion__panes:not(.mullion__panes--pairs) > li:nth-child(n + 4),
+    .mullion__panes--pairs > li:nth-child(n + 3) { border-top: var(--line); }
+    .mullion__panes > li.mullion__extra { grid-column: 1 / -1; border-left: 0; border-top: var(--line); }
   }
 </style>

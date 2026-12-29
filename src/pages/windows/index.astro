@@ -3,9 +3,10 @@ import { Image } from "astro:assets";
 import Base from "../../layouts/Base.astro";
 import PageHero from "../../components/PageHero.astro";
 import StyleGrid from "../../components/StyleGrid.astro";
+import MakerLinks from "../../components/MakerLinks.astro";
 import CtaBand from "../../components/CtaBand.astro";
 import Icon from "../../components/Icon.astro";
-import { partners, site } from "../../data/site";
+import { site } from "../../data/site";
 import { windows } from "../../data/products";
 import banner from "../../assets/scraped/Aaben-Windows-banner-scaled.jpg";
 import w1 from "../../assets/scraped/aaben-windows-doors-portfoilio_34.jpg";
@@ -18,7 +19,6 @@ const materials = [
   { name: "Aluminum-clad wood", text: "Wood inside, with a durable pre-finished aluminum exterior." },
   { name: "Aluminum-clad uPVC", text: "Vinyl frames with an aluminum exterior cladding." },
 ];
-const makers = [partners.lepage, partners.eurovinyl, partners.vinylbilt];
 ---
 <Base
   title="Window Replacement in Kingston | Aaben Windows & Doors"
@@ -51,11 +51,7 @@ const makers = [partners.lepage, partners.eurovinyl, partners.vinylbilt];
         </div>
         <div class="hub__panel glass glass--clear">
           <h2>Our window manufacturers</h2>
-          <ul class="makers">
-            {makers.map((m) => (
-              <li><a href={m.url} rel="noopener" target="_blank">{m.name}<Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-            ))}
-          </ul>
+          <MakerLinks makers={["lepage", "eurovinyl", "vinylbilt"]} />
           <p class="hub__note">Each manufacturer offers different products and options, so we can match the right window to your home and budget. Every window is backed by its manufacturer's warranty plus our own <a href="/warranty/">five-year installation warranty</a>.</p>
         </div>
       </div>
@@ -83,10 +79,6 @@ const makers = [partners.lepage, partners.eurovinyl, partners.vinylbilt];
   .materials div:last-child { border-bottom: 0; padding-bottom: 0; }
   .materials dt { font-weight: 650; color: var(--green-900); }
   .materials dd { margin: 0; color: var(--ink-soft); }
-  .makers { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
-  .makers a { display: flex; justify-content: space-between; align-items: center; padding: 0.85rem 1.1rem; border-radius: var(--radius-sm); background: rgb(255 255 255 / 0.65); box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.1); font-weight: 650; text-decoration: none; }
-  .makers a:hover { background: #fff; box-shadow: inset 0 1px 0 #fff; }
-  .makers :global(svg) { width: 1.1rem; height: 1.1rem; color: var(--green-700); }
   .hub__note { margin-top: var(--space-5); font-size: 1rem; color: var(--ink-soft); }
   .hub__photos { list-style: none; margin: var(--space-7) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
   .hub__photos li { --pad: 8px; --r: var(--radius-tile); padding: var(--pad); border-radius: var(--r); }
