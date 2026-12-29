@@ -42,10 +42,10 @@ import g11 from "../assets/scraped/aaben-windows-doors-portfoilio_6.jpg";
 
 const slides = [
   { src: heroLimestoneGable, alt: "Round window above a pair of arched navy blue windows in a limestone gable", position: "50% 50%" },
-  { src: heroStoneTimber, alt: "Stone and timber-frame home with a black craftsman entry door, sidelights and black-framed windows", position: "33% 50%" },
   { src: heroSnowCasement, alt: "Inswing French casement window looking out on a snowy yard", position: "30% 40%" },
   { src: heroLimestone, alt: "Dark-framed casement window set in a limestone wall", position: "50% 50%" },
   { src: heroShingleSnow, alt: "Cedar-shingled home in the snow at dusk, with white grille windows glowing from inside", position: "11% 50%" },
+  { src: heroStoneTimber, alt: "Stone and timber-frame home with a black craftsman entry door, sidelights and black-framed windows", position: "33% 50%" },
   { src: heroWhiteDoor, alt: "White craftsman entry door with glass sidelights", position: "50% 45%" },
   { src: heroBay, alt: "Bay windows on a bright stucco home under a blue sky", position: "50% 55%" },
   { src: heroTurret, alt: "White windows wrapping a stone and shingle turret", position: "50% 40%" },
@@ -121,11 +121,16 @@ const gallery = [
               />
             ))}
           </div>
-          <button class="arch__toggle glass glass--strong" type="button" data-slides-toggle aria-pressed="false" hidden>
-            <span class="arch__toggle-pause"><Icon name="pause" /></span>
-            <span class="arch__toggle-play"><Icon name="play" /></span>
-            <span class="visually-hidden">Pause the photo slideshow</span>
-          </button>
+          <div class="arch__controls glass glass--strong" role="group" aria-label="Photo slideshow" data-slides-controls hidden>
+            <button class="arch__btn" type="button" data-slides-prev><span class="arch__flip"><Icon name="arrow" /></span><span class="visually-hidden">Previous photo</span></button>
+            <button class="arch__btn arch__toggle" type="button" data-slides-toggle aria-pressed="false">
+              <span class="arch__toggle-pause"><Icon name="pause" /></span>
+              <span class="arch__toggle-play"><Icon name="play" /></span>
+              <span class="visually-hidden">Pause the photo slideshow</span>
+            </button>
+            <button class="arch__btn" type="button" data-slides-next><Icon name="arrow" /><span class="visually-hidden">Next photo</span></button>
+          </div>
+          <p class="visually-hidden" aria-live="polite" data-slides-status></p>
         </div>
       </div>
     </div>
@@ -305,37 +310,81 @@ const gallery = [
 </Base>
 
 <script>
-  // Hero: slow crossfade through real installs. Off under reduced motion and
-  // while the tab is hidden; the first photo is visible by default. A pause
-  // control (WCAG 2.2.2) stops it for good; hover and focus in the hero form
-  // hold it while someone is reading or typing.
+  // Hero: slow crossfade through real installs, with previous and next
+  // buttons and a sideways swipe on touch screens. It only advances by itself
+  // when motion is allowed and the tab is visible. The pause button (WCAG
+  // 2.2.2) stops that for good; hover, and focus in the hero form, hold it.
   const frame = document.querySelector<HTMLElement>("[data-slides]");
-  const toggle = document.querySelector<HTMLButtonElement>("[data-slides-toggle]");
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (frame && toggle && !reduce.matches) {
-    const imgs = [...frame.querySelectorAll<HTMLElement>(".arch__img")];
+  const controls = document.querySelector<HTMLElement>("[data-slides-controls]");
+  if (frame && controls) {
+    const imgs = [...frame.querySelectorAll<HTMLImageElement>(".arch__img")];
+    const toggle = controls.querySelector<HTMLButtonElement>("[data-slides-toggle]")!;
     const label = toggle.querySelector(".visually-hidden")!;
+    const status = document.querySelector<HTMLElement>("[data-slides-status]")!;
+    const autoplay = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const hold = new Set<string>();
     let paused = false;
     let i = 0;
-    toggle.hidden = false;
+    let timer = 0;
+
+    const show = (n: number) => {
+      i = (n + imgs.length) % imgs.length;
+      const next = imgs[i]!;
+      const swap = () => {
+        if (imgs[i] === next) imgs.forEach((img) => img.classList.toggle("is-active", img === next));
+      };
+      // The current photo stays up until the next one has loaded.
+      if (next.complete) return swap();
+      next.loading = "eager";
+      next.addEventListener("load", swap, { once: true });
+      next.addEventListener("error", swap, { once: true });
+    };
+    // Each photo gets its full time, counted from when it appeared.
+    const restart = () => {
+      window.clearInterval(timer);
+      if (!autoplay) return;
+      timer = window.setInterval(() => {
+        if (document.hidden || paused || hold.size) return;
+        frame.classList.remove("is-manual");
+        show(i + 1);
+      }, 6500);
+    };
+    // Chosen by the visitor: a quicker fade, and announced to screen readers.
+    const step = (by: number) => {
+      frame.classList.add("is-manual");
+      show(i + by);
+      status.textContent = `Photo ${i + 1} of ${imgs.length}: ${imgs[i]!.alt}`;
+      restart();
+    };
+
+    controls.hidden = false;
+    toggle.hidden = !autoplay;
+    controls.querySelector("[data-slides-prev]")!.addEventListener("click", () => step(-1));
+    controls.querySelector("[data-slides-next]")!.addEventListener("click", () => step(1));
     toggle.addEventListener("click", () => {
       paused = !paused;
       toggle.setAttribute("aria-pressed", String(paused));
       label.textContent = paused ? "Play the photo slideshow" : "Pause the photo slideshow";
     });
+
+    let start: { x: number; y: number } | null = null;
+    frame.addEventListener("pointerdown", (e) => { start = e.pointerType === "mouse" ? null : { x: e.clientX, y: e.clientY }; });
+    frame.addEventListener("pointercancel", () => { start = null; });
+    frame.addEventListener("pointerup", (e) => {
+      if (!start) return;
+      const dx = e.clientX - start.x;
+      const dy = e.clientY - start.y;
+      start = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+    });
+
     const holdWhile = (el: Element | null, key: string, on: string, off: string) => {
       el?.addEventListener(on, () => hold.add(key));
       el?.addEventListener(off, () => hold.delete(key));
     };
     holdWhile(frame.closest(".hero__window"), "hover", "pointerenter", "pointerleave");
     holdWhile(document.querySelector(".hero__form"), "focus", "focusin", "focusout");
-    window.setInterval(() => {
-      if (document.hidden || paused || hold.size) return;
-      imgs[i]!.classList.remove("is-active");
-      i = (i + 1) % imgs.length;
-      imgs[i]!.classList.add("is-active");
-    }, 6500);
+    restart();
   }
 </script>
 
@@ -382,6 +431,7 @@ const gallery = [
     aspect-ratio: 4 / 5.1;
     border-radius: 999px 999px calc(var(--bezel-r) - var(--pad)) calc(var(--bezel-r) - var(--pad));
     overflow: hidden;
+    touch-action: pan-y; /* sideways swipes change the photo */
     background: var(--sky-200);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.6);
   }
@@ -398,13 +448,19 @@ const gallery = [
   .arch :global(img) { object-fit: cover; }
   .arch :global(.arch__img) { opacity: 0; scale: 1.05; transition: opacity 1.8s var(--ease-out), scale 8s linear; }
   .arch :global(.arch__img.is-active) { opacity: 1; scale: 1; }
+  .arch.is-manual :global(.arch__img) { transition-duration: 0.5s, 8s; }
 
-  /* Pause control: a small glass pill sitting in the bezel's lower corner. */
-  .arch__toggle {
+  /* Previous, pause and next: a small glass pill in the bezel's lower corner. */
+  .arch__controls {
     position: absolute;
     z-index: 3;
     right: calc(var(--pad) + 0.75rem);
     bottom: calc(var(--pad) + 0.75rem);
+    display: flex;
+    border-radius: 999px;
+  }
+  .arch__controls[hidden], .arch__btn[hidden] { display: none; }
+  .arch__btn {
     display: grid;
     place-items: center;
     width: 2.75rem;
@@ -412,12 +468,14 @@ const gallery = [
     padding: 0;
     border: 0;
     border-radius: 999px;
+    background: transparent;
     color: var(--green-900);
     cursor: pointer;
-    transition: box-shadow 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+    transition: background-color 0.25s var(--ease-out);
   }
-  .arch__toggle:hover { box-shadow: var(--glass-shadow-lift); transform: translateY(-1px); }
-  .arch__toggle :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .arch__btn:hover { background: rgb(147 214 242 / 0.45); }
+  .arch__btn :global(svg) { width: 1.1rem; height: 1.1rem; }
+  .arch__flip { display: flex; transform: scaleX(-1); }
   .arch__toggle-play :global(svg) { fill: currentColor; }
   .arch__toggle-pause, .arch__toggle[aria-pressed="true"] .arch__toggle-play { display: flex; }
   .arch__toggle-play, .arch__toggle[aria-pressed="true"] .arch__toggle-pause { display: none; }
