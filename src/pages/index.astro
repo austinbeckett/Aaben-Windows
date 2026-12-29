@@ -664,11 +664,11 @@ const gallery = [
     .gallery__row li { --pad: 5px; --r: min(var(--radius), var(--radius-tile)); }
   }
   @media (max-width: 40rem) {
-    /* Phones: each pair stacks, Aaben over the subcontracted version. */
+    /* Phones: only the Aaben side, as a simple checklist. */
     .crew__compare thead { display: none; }
     .crew__compare tr { grid-template-columns: 1fr; }
     .crew__compare td { padding-block: var(--space-1); }
-    .crew__compare .them { padding-left: 0; font-size: var(--step--1); }
+    .crew__compare .them { display: none; }
     .gallery__row { display: grid; grid-template-columns: 1fr 1fr; }
     .gallery__row li:only-child, .gallery__row li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .gallery__grid :global(img) { aspect-ratio: 3 / 4; object-fit: cover; }
