@@ -53,7 +53,7 @@ const awards = [
             </li>
           ))}
         </ul>
-        <a class="link-arrow why__more" href="/awards-and-memberships/">Our memberships and accreditations <Icon name="arrow" /></a>
+        <a class="link-arrow why__more" href="/awards-and-memberships/"><span>Our memberships and <span class="why__more-end">accreditations <Icon name="arrow" /></span></span></a>
       </div>
     </div>
   </div>
@@ -81,6 +81,9 @@ const awards = [
   .awards a:hover { transform: translateY(-3px); }
   .awards :global(img) { height: auto; max-height: 130px; width: auto; max-width: 100%; border-radius: var(--radius-sm); }
   .why__more { margin-top: var(--space-5); }
+  /* The arrow stays on the line with the last word, however the link wraps. */
+  .why__more-end { white-space: nowrap; }
+  .why__more-end :global(svg) { display: inline-block; vertical-align: -0.2em; margin-left: 0.15em; }
 
   @media (max-width: 60rem) {
     .why__intro { grid-template-columns: 1fr; gap: var(--space-3); }
@@ -88,7 +91,10 @@ const awards = [
     .why__list div + div { border-left: 0; }
     .why__list div:nth-child(even) { border-left: 1px solid rgb(29 79 55 / 0.12); }
     .why__list div:nth-child(n + 3) { border-top: 1px solid rgb(29 79 55 / 0.12); }
-    .awards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    /* Three seals over two wide marks, both rows centred across the full width. */
+    .awards { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); }
+    .awards li { grid-column: span 2; }
+    .awards li:nth-child(n + 4) { grid-column: span 3; }
   }
   @media (max-width: 40rem) {
     .why__list { grid-template-columns: 1fr; }
@@ -101,7 +107,8 @@ const awards = [
     .why__list dd { margin: var(--space-2) 0 0 calc(1.5rem + var(--space-3)); }
   }
   @media (max-width: 36rem) {
-    .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .awards :global(img) { max-height: 110px; }
+    .awards { column-gap: var(--space-3); }
+    .awards :global(img) { max-height: 104px; }
+    .awards li:nth-child(n + 4) :global(img) { max-height: 72px; }
   }
 </style>

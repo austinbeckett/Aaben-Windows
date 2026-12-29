@@ -7,7 +7,7 @@ import CtaBand from "../../components/CtaBand.astro";
 import Icon from "../../components/Icon.astro";
 import { site } from "../../data/site";
 import showroom from "../../assets/scraped/aaben-showroom.jpg";
-import heroImg from "../../assets/scraped/aaben-windows-doors-portfoilio_34.jpg";
+import heroImg from "../../assets/photos/limestone-building-navy-windows.jpg";
 
 export async function getStaticPaths() {
   const areas = await getCollection("areas");
@@ -43,7 +43,10 @@ const faqLd = faqs.length
     lede={lede ?? `Windows, doors and skylights supplied and installed in ${town} by Aaben's own carpenters, from our Kingston showroom.`}
     crumbs={[{ label: "Areas we serve", href: "/service-areas/" }]}
     image={heroImg}
-    imageAlt="White casement windows set in a limestone wall"
+    imagePosition="50% 42%"
+    imageAlt="Limestone building with navy arched and double-hung windows"
+    merge
+    phoneRatio={1.9}
   >
     <div class="actions">
       <a class="btn" href="/free-in-home-estimate/">Book a free estimate <Icon name="arrow" /></a>

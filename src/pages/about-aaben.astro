@@ -6,12 +6,12 @@ import CtaBand from "../components/CtaBand.astro";
 import Icon, { type IconName } from "../components/Icon.astro";
 import { site } from "../data/site";
 import banner from "../assets/scraped/aaben-windows-doors-1-scaled.jpg";
-import p1 from "../assets/scraped/aaben-windows-doors-2-scaled.jpg";
-import p2 from "../assets/scraped/aaben-windows-doors-portfoilio_35.jpg";
-import p3 from "../assets/scraped/aaben-windows-doors-portfoilio_25.jpg";
+import p1 from "../assets/photos/aaben-carpenter-sealing-window-limestone.jpg";
+import p2 from "../assets/photos/stone-timber-home-black-entry.jpg";
+import p3 from "../assets/scraped/aaben-windows-doors-portfoilio_32.jpg";
 
 const reasons: { icon: IconName; title: string; text: string }[] = [
-  { icon: "handshake", title: "Non-commissioned sales staff", text: "Our team helps you find the right solution, with options that work across a range of budgets." },
+  { icon: "handshake", title: "Non-commissioned sales", text: "Our team helps you find the right solution, with options that work across a range of budgets." },
   { icon: "team", title: "A team approach", text: "Everyone on our team can answer your questions at any stage of the project, not just your salesperson." },
   { icon: "budget", title: "Solutions for most budgets", text: "Whether it's a renovation or a new build, everyone gets the same installation and customer service." },
   { icon: "carpenter", title: "Full-time carpenters", text: "Our installers are long-time Aaben employees, never subcontractors." },
@@ -28,7 +28,9 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
     lede="Since 1980, Aaben has sold and installed windows and doors in Kingston and the surrounding area, with our own carpenters doing every installation."
     crumbs={[{ label: "Why Aaben", href: "/about-aaben/" }]}
     image={banner}
+    imagePosition="50% 40%"
     imageAlt="Brick home with new white windows throughout"
+    merge
   />
 
   <section class="section">
@@ -42,9 +44,9 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
         <a class="btn btn--glass" href="/docs/aaben-brochure.pdf" download><Icon name="download" />Download our brochure (PDF)</a>
       </div>
       <div class="story__photos">
-        <div class="glass glass--clear ph ph--a"><Image src={p1} alt="New picture window framing a view of the lake" widths={[500, 800]} sizes="(max-width: 60rem) 92vw, 36vw" /></div>
-        <div class="glass glass--clear ph ph--b"><Image src={p2} alt="Two new windows in a stone wall" widths={[400, 700]} sizes="(max-width: 60rem) 46vw, 18vw" /></div>
-        <div class="glass glass--clear ph ph--c"><Image src={p3} alt="Rear of a stone home with new windows" widths={[400, 700]} sizes="(max-width: 60rem) 46vw, 18vw" /></div>
+        <div class="glass glass--clear ph ph--a"><Image src={p1} alt="An Aaben carpenter sealing a new blue-framed window in a limestone wall" widths={[500, 800, 1200]} sizes="(max-width: 60rem) 92vw, 36vw" /></div>
+        <div class="glass glass--clear ph ph--b"><Image src={p2} alt="Stone and timber home with a black entry door and black-framed windows" widths={[400, 700]} sizes="(max-width: 60rem) 46vw, 18vw" /></div>
+        <div class="glass glass--clear ph ph--c"><Image src={p3} alt="Stucco home with new white windows and a bay" widths={[400, 700]} sizes="(max-width: 60rem) 46vw, 18vw" /></div>
       </div>
     </div>
   </section>
@@ -93,7 +95,7 @@ const reasons: { icon: IconName; title: string; text: string }[] = [
   .ph { --pad: 8px; --r: var(--radius-tile); padding: var(--pad); border-radius: var(--r); }
   .ph :global(img) { width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--r) - var(--pad)); }
   .ph--a { grid-column: 1 / -1; }
-  .ph--a :global(img) { aspect-ratio: 16 / 9; }
+  .ph--a :global(img) { aspect-ratio: 16 / 9; object-position: 50% 80%; }
   .ph--b :global(img), .ph--c :global(img) { aspect-ratio: 4 / 3; }
 
   .reasons { margin: var(--space-6) 0 0; padding: var(--space-3); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

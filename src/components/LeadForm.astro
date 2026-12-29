@@ -43,22 +43,21 @@ const buildTime = String(Date.now() - 60_000);
       <p class="field__error" id={f("phone-error")} data-error-for="phone" hidden></p>
     </div>
 
+    <div class="field field--email">
+      <label for={f("email")}>Email <span class="field__opt">{variant === "compact" ? "(optional)" : "(optional if you gave a phone)"}</span></label>
+      <input id={f("email")} name="email" type="email" autocomplete="email" maxlength="200" aria-describedby={f("email-error")} />
+      <p class="field__error" id={f("email-error")} data-error-for="email" hidden></p>
+    </div>
+
     {variant === "full" && (
-      <>
-        <div class="field">
-          <label for={f("email")}>Email <span class="field__opt">(optional if you gave a phone)</span></label>
-          <input id={f("email")} name="email" type="email" autocomplete="email" maxlength="200" aria-describedby={f("email-error")} />
-          <p class="field__error" id={f("email-error")} data-error-for="email" hidden></p>
-        </div>
-        <div class="field">
-          <label for={f("address")}>Street address <span class="field__opt">(optional)</span></label>
-          <input id={f("address")} name="address" type="text" autocomplete="street-address" maxlength="200" />
-        </div>
-      </>
+      <div class="field">
+        <label for={f("address")}>Street address <span class="field__opt">(optional)</span></label>
+        <input id={f("address")} name="address" type="text" autocomplete="street-address" maxlength="200" />
+      </div>
     )}
 
     <div class="field">
-      <label for={f("concern")}>What's it for?</label>
+      <label for={f("concern")}>What can we help with?</label>
       <div class="select">
         <select id={f("concern")} name="concern" data-concern>
           {concerns.map((c) => <option value={c} selected={c === (concern ?? concerns[0])}>{c}</option>)}
@@ -110,7 +109,6 @@ const buildTime = String(Date.now() - 60_000);
   .lead { display: grid; gap: var(--space-5); }
   .lead__heading { font-size: var(--step-2); }
   .lead__grid { display: grid; gap: var(--space-4) var(--space-5); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .lead--compact .lead__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .field { display: grid; gap: var(--space-2); align-content: start; }
   .field--wide { grid-column: 1 / -1; }
   .field label { font-size: var(--step--1); font-weight: 650; color: var(--green-900); }
@@ -152,14 +150,10 @@ const buildTime = String(Date.now() - 60_000);
   .lead-done__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: var(--green-800); color: #fff; margin-bottom: var(--space-4); }
   .lead-done__title { font-size: var(--step-2); margin-bottom: var(--space-3); }
 
-  @media (max-width: 56rem) {
-    .lead--compact .lead__grid { grid-template-columns: 1fr 1fr; }
-    .lead--compact .field:last-child { grid-column: 1 / -1; }
-  }
   @media (max-width: 36rem) {
     .lead__grid { grid-template-columns: 1fr; }
     .lead--compact .lead__grid { grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-    .lead--compact .field:last-child { grid-column: 1 / -1; }
+    .lead--compact .field--email, .lead--compact .field:last-child { grid-column: 1 / -1; }
     .lead__submit { width: 100%; }
   }
 </style>

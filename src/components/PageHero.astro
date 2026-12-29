@@ -17,11 +17,15 @@ interface Props {
   imageAlt?: string;
   /** object-position for the banner crop (and a side photo stretched taller), e.g. "30% 50%". */
   imagePosition?: string;
+  /** Share one pane between the text and a normal landscape photo, cropped wide on larger screens. */
+  merge?: boolean;
+  /** Phone aspect ratio for a merged photo; defaults to the photo's own. */
+  phoneRatio?: number;
 }
-const { title, lede, crumbs = [], image, imageAlt = "", imagePosition = "50% 50%" } = Astro.props;
+const { title, lede, crumbs = [], image, imageAlt = "", imagePosition = "50% 50%", merge = false, phoneRatio: phoneCrop } = Astro.props;
 
 const ratio = image ? image.width / image.height : 0;
-const layout = !image ? "text" : ratio >= 2.2 && image.width >= 1800 ? "banner" : ratio < 1 ? "portrait" : "side";
+const layout = !image ? "text" : merge || (ratio >= 2.2 && image.width >= 1800) ? "banner" : ratio < 1 ? "portrait" : "side";
 // Never request a rendition wider than the source.
 const widths = image ? [480, 800, 1200, 1600, 2400].filter((w) => w < image.width).concat(image.width) : [];
 const sizes =
@@ -32,6 +36,9 @@ const maxWidth = image ? `${Math.round(image.width / 1.25)}px` : undefined;
 // text-only headers that have a lede to balance the heading. A header with
 // only a heading and a small meta line stays in one column.
 const banner = layout === "banner";
+// Merged landscape photos crop to a band on wide screens and show whole on phones.
+const frameRatio = merge ? Math.max(ratio, 2.8) : ratio;
+const phoneRatio = phoneCrop ?? Math.min(ratio, 2.2);
 const split = (layout === "banner" || layout === "text") && Boolean(lede);
 ---
 <section class:list={["page-hero", `page-hero--${layout}`, { "page-hero--split": split }]}>
@@ -45,7 +52,7 @@ const split = (layout === "banner" || layout === "text") && Boolean(lede);
       </div>
     </div>
     {image && (
-      <div class:list={["page-hero__media", !banner && "glass glass--clear"]} style={`--ratio:${image.width} / ${image.height}; --max-w:${maxWidth}; --pos:${imagePosition}`}>
+      <div class:list={["page-hero__media", !banner && "glass glass--clear"]} style={`--ratio:${frameRatio}; --ratio-phone:${phoneRatio}; --max-w:${maxWidth}; --pos:${imagePosition}`}>
         <Picture
           src={image}
           alt={imageAlt}
@@ -119,6 +126,6 @@ const split = (layout === "banner" || layout === "text") && Boolean(lede);
   /* On phones a wide banner is shown far below its source size, so a taller
      crop stays sharp and reads better than a thin strip. */
   @media (max-width: 40rem) {
-    .page-hero--banner .page-hero__media :global(img) { aspect-ratio: 2.2 / 1; }
+    .page-hero--banner .page-hero__media :global(img) { aspect-ratio: var(--ratio-phone); }
   }
 </style>
