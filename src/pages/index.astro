@@ -450,6 +450,15 @@ const gallery = [
   .arch :global(.arch__img.is-active) { opacity: 1; scale: 1; }
   .arch.is-manual :global(.arch__img) { transition-duration: 0.5s, 8s; }
 
+  /* Side by side, the window stands exactly as tall as the panel.
+     Narrower than this the panel grows tall and would stretch the arch thin. */
+  @media (min-width: 75rem) {
+    .hero__inner { align-items: stretch; align-content: center; gap: clamp(1.5rem, 0.5rem + 2.5vw, 3rem); }
+    .hero__window { width: 100%; }
+    .bezel, .arch { height: 100%; }
+    .arch { aspect-ratio: auto; }
+  }
+
   /* Previous, pause and next: a small glass pill in the bezel's lower corner. */
   .arch__controls {
     position: absolute;
