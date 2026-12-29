@@ -8,16 +8,10 @@ import WhyAaben from "../components/WhyAaben.astro";
 import GoogleReviews from "../components/GoogleReviews.astro";
 import GoogleMarks from "../components/GoogleMarks.astro";
 import { googleReviews } from "../data/reviews";
-import lepageLogo from "../assets/logos/lepage.png";
-import euroLogo from "../assets/logos/eurovinyl.png";
-import vinylbiltLogo from "../assets/logos/vinylbilt.svg";
-import standardLogo from "../assets/logos/standard-doors.png";
-import entryguardLogo from "../assets/logos/entryguard.png";
-import veluxLogo from "../assets/logos/velux.svg";
-import novatechLogo from "../assets/logos/novatech.png";
 import Icon from "../components/Icon.astro";
 import { site, mapTowns } from "../data/site";
 import { windows, doors } from "../data/products";
+import { makers } from "../data/makers";
 
 import installerPhoto from "../assets/photos/aaben-carpenter-sealing-window-limestone.jpg";
 import heroBay from "../assets/scraped/aaben-windows-doors-portfoilio_31.jpg";
@@ -58,15 +52,6 @@ const slides = [
   { src: heroModern, alt: "Modern black entry door with a tall glass sidelight", position: "50% 50%" },
 ];
 
-const makers = [
-  { src: lepageLogo, alt: "Lepage Millwork", href: "https://www.lepagemillwork.com/en-ca/", h: 36 },
-  { src: euroLogo, alt: "Rehau by Euro Vinyl", href: "https://evw.ca/", h: 40 },
-  { src: vinylbiltLogo, alt: "Vinylbilt", href: "https://www.vinylbilt.com/", h: 36 },
-  { src: standardLogo, alt: "Standard Doors", href: "https://www.standarddoors.com/", h: 32 },
-  { src: entryguardLogo, alt: "Entryguard Doors", href: "https://entryguarddoors.com/", h: 38 },
-  { src: novatechLogo, alt: "Novatech", href: "https://www.groupenovatech.com/en_canada_west/high-performance-system", h: 22 },
-  { src: veluxLogo, alt: "VELUX", href: "https://www.velux.ca/", h: 28 },
-];
 // Own carpenters vs subcontracted installs, from /why-we-never-subcontract/
 // (the full explanation lives there). Each row is one matched pair.
 // Each pair answers the same question in the same words, so the rows read across.
@@ -165,7 +150,7 @@ const gallery = [
       <div class="makers glass glass--strong">
         <ul aria-label="Windows and doors from">
           {makers.map((m) => (
-            <li style={`--h:${m.h}px`}><a href={m.href} rel="noopener" target="_blank"><Image src={m.src} alt={m.alt} height={m.h} densities={[1, 2]} /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li style={`--h:${m.h}px`}><a href={m.url} rel="noopener" target="_blank"><Image src={m.src} alt={m.name} height={m.h} densities={[1, 2]} /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
           ))}
         </ul>
       </div>

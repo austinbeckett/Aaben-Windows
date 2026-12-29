@@ -1,0 +1,37 @@
+---
+// Breadcrumb trail (starting at Home) with its structured data.
+import { site } from "../data/site";
+
+export type Crumb = { label: string; href?: string };
+interface Props { crumbs?: Crumb[]; current: string }
+const { crumbs = [], current } = Astro.props;
+const trail: Crumb[] = [{ label: "Home", href: "/" }, ...crumbs, { label: current.replace(/[.!?]$/, "") }];
+const crumbLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: trail.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.label,
+    item: c.href ? new URL(c.href, site.url).href : new URL(Astro.url.pathname, site.url).href,
+  })),
+};
+---
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {trail.map((c, i) => (
+      <li>
+        {c.href && i < trail.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+      </li>
+    ))}
+  </ol>
+  <script type="application/ld+json" set:html={JSON.stringify(crumbLd)} />
+</nav>
+
+<style>
+  .crumbs ol { list-style: none; margin: 0 0 var(--space-5); padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; font-size: var(--step--1); }
+  .crumbs li { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--ink-soft); }
+  .crumbs li + li::before { content: "/"; color: var(--gold-500); }
+  .crumbs a { color: var(--green-800); text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+</style>

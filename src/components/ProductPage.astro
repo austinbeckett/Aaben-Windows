@@ -1,11 +1,15 @@
 ---
+// A window or door style, laid out as one large window: a single glass frame
+// divided into panes by white bars, so the photo, the description and the
+// drawing read as one piece.
+import { Image, Picture } from "astro:assets";
 import Base from "../layouts/Base.astro";
-import PageHero from "./PageHero.astro";
+import Crumbs from "./Crumbs.astro";
 import StyleGrid from "./StyleGrid.astro";
 import StyleDrawing from "./StyleDrawing.astro";
 import CtaBand from "./CtaBand.astro";
 import Icon from "./Icon.astro";
-import { partners } from "../data/site";
+import { maker } from "../data/makers";
 import { windows, doors, type Product } from "../data/products";
 
 interface Props { product: Product }
@@ -28,48 +32,75 @@ const howItOpens: Record<string, string> = {
   "tilt-turn-door": "Tilts in at the top for air, or swings in from the side.",
   "nhp-door": "A hinged steel door that swings into your home.",
 };
+
+// One entry per manufacturer, each with its own product links (matched by site).
+const host = (url: string) => new URL(url).host;
+const makers = product.partners.map(maker).map((m) => ({
+  ...m,
+  links: product.learnMore.filter((l) => host(l.href) === host(m.url)),
+}));
+const matched = makers.reduce((n, m) => n + m.links.length, 0);
+if (matched !== product.learnMore.length) throw new Error(`${product.slug}: a learnMore link matches none of its partners`);
+
+const widths = [480, 720, 960].filter((w) => w < product.image.width).concat(product.image.width);
 ---
 <Base title={product.seoTitle} description={product.seoDescription} image={product.image}>
-  <PageHero
-    title={product.name}
-    lede={product.summary}
-    crumbs={[{ label: categoryLabel, href: `/${product.category}/` }]}
-    image={product.image}
-    imageAlt={product.imageAlt}
-  />
-
-  <section class="section product">
-    <div class="wrap product__inner">
-      <div class="product__body glass">
-        <div class="prose">
-          {product.body.map((para) => <p>{para}</p>)}
+  <section class="product">
+    <div class="wrap">
+      <div class="frame glass glass--strong">
+        <div class="pane intro">
+          <Crumbs crumbs={[{ label: categoryLabel, href: `/${product.category}/` }]} current={product.name} />
+          <h1>{product.name}</h1>
+          <p class="lede intro__lede">{product.summary}</p>
+          <a class="btn intro__btn" href={`/free-in-home-estimate/?concern=${categoryLabel}`}>Book a free estimate <Icon name="arrow" /></a>
         </div>
-        {product.category === "doors" && product.slug === "entry-doors" && (
-          <a class="btn btn--glass product__designer" href="/create-your-doors-online/">Design your door online <Icon name="arrow" /></a>
-        )}
-        <h2 class="product__h">From our manufacturers</h2>
-        <ul class="product__links">
-          {product.learnMore.map((l) => (
-            <li><a href={l.href} rel="noopener" target="_blank">{l.label}<Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a></li>
-          ))}
-        </ul>
-      </div>
+        <div class="photo">
+          <Picture
+            src={product.image}
+            alt={product.imageAlt}
+            widths={widths}
+            sizes="(max-width: 60rem) 92vw, 30rem"
+            formats={["avif", "webp"]}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
 
-      <aside class="product__aside">
-        <figure class="product__drawing glass glass--strong">
+        <div class="pane about">
+          <div class="prose">
+            {product.body.map((para) => <p>{para}</p>)}
+          </div>
+          {product.slug === "entry-doors" && (
+            <a class="btn btn--glass about__designer" href="/create-your-doors-online/">Design your door online <Icon name="arrow" /></a>
+          )}
+        </div>
+        <div class="pane opens">
           <StyleDrawing type={product.diagram} />
-          <figcaption>
-            <strong>How it opens</strong>
-            {howItOpens[product.diagram]}
-          </figcaption>
-        </figure>
-        <div class="product__partners glass glass--clear">
-          <h2 class="product__h">Made by</h2>
-          <ul>{product.partners.map((k) => <li>{partners[k].name}</li>)}</ul>
+          <div>
+            <h2 class="label">How it opens</h2>
+            <p>{howItOpens[product.diagram]}</p>
+          </div>
+        </div>
+
+        <div class="pane makers">
+          <h2 class="label">Made by</h2>
+          <ul class="makers__list" style={`--n:${makers.length}`}>
+            {makers.map((m) => (
+              <li>
+                <h3 style={`--h:${m.h}px`}><Image src={m.src} alt={m.name} height={m.h} densities={[1, 2]} /></h3>
+                {m.links.map((l) => (
+                  <a href={l.href} rel="noopener" target="_blank"><span>{l.label}</span><Icon name="external" /><span class="visually-hidden"> (opens in a new tab)</span></a>
+                ))}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="pane promise">
           <p>Every {isWindow ? "window" : "door"} is installed by Aaben's own carpenters and backed by our five-year written installation warranty.</p>
           <a class="link-arrow" href="/warranty/">Our warranty <Icon name="arrow" /></a>
         </div>
-      </aside>
+      </div>
     </div>
   </section>
 
@@ -84,44 +115,73 @@ const howItOpens: Record<string, string> = {
 </Base>
 
 <style>
-  .product { padding-top: var(--space-6); }
-  .product__inner { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-6); align-items: start; }
-  .product__body { padding: clamp(1.75rem, 1rem + 3vw, 3.25rem); }
-  .product__body .prose p { font-size: var(--step-1); line-height: 1.6; color: var(--ink); }
-  .product__designer { margin-top: var(--space-6); }
-  .product__h { font-size: var(--step-1); margin-top: var(--space-7); margin-bottom: var(--space-4); }
-  .product__links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
-  .product__links a {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: var(--space-4);
-    padding: 0.9rem 1.1rem;
-    border-radius: var(--radius-sm);
-    background: rgb(255 255 255 / 0.6);
-    box-shadow: inset 0 1px 0 #fff, 0 0 0 1px rgb(29 79 55 / 0.1);
-    font-weight: 600;
-    text-decoration: none;
-    transition: background-color 0.25s, box-shadow 0.25s;
+  .product { padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) var(--space-7); }
+
+  /* One frame. The white bars are the frame's own, as on the homepage panels;
+     every row shares the same column line. */
+  .frame {
+    --bar: 6px solid rgb(255 255 255 / 0.85);
+    --line: 1px solid rgb(29 79 55 / 0.12);
+    --pane-pad: clamp(1.5rem, 1rem + 2.5vw, 3.25rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    overflow: hidden;
   }
-  .product__links a:hover { background: #fff; box-shadow: inset 0 1px 0 #fff; }
-  .product__links :global(svg) { width: 1.1rem; height: 1.1rem; flex: none; color: var(--green-700); }
+  .pane { padding: var(--pane-pad); }
 
-  .product__aside { display: grid; gap: var(--space-5); position: sticky; top: calc(var(--header-h) + var(--space-6)); }
-  .product__drawing { margin: 0; padding: var(--space-6); display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-5); align-items: center; }
-  .product__drawing figcaption { font-size: 1rem; color: var(--ink-soft); }
-  .product__drawing strong { display: block; color: var(--green-900); font-size: var(--step-1); margin-bottom: var(--space-2); }
-  .product__partners { padding: var(--space-6); }
-  .product__partners .product__h { margin-top: 0; }
-  .product__partners ul { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  .product__partners li { padding: 0.35rem 0.85rem; border-radius: 999px; background: rgb(255 255 255 / 0.75); box-shadow: 0 0 0 1px rgb(29 79 55 / 0.12); font-weight: 600; font-size: 1rem; color: var(--green-900); }
-  .product__partners p { font-size: 1rem; color: var(--ink-soft); margin-bottom: var(--space-4); }
+  .intro { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
+  .intro__lede { margin-top: var(--space-5); }
+  .intro__btn { margin-top: var(--space-6); }
 
-  .product-more { padding-top: 0; }
+  .photo { position: relative; aspect-ratio: 1 / 1.1; border-left: var(--bar); }
+  .photo :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+  .about, .opens, .makers { border-top: var(--bar); }
+  .about .prose p { font-size: var(--step-1); line-height: 1.6; color: var(--ink); }
+  .about__designer { margin-top: var(--space-6); }
+
+  .opens { display: grid; align-content: center; justify-items: center; gap: var(--space-5); border-left: var(--bar); text-align: center; }
+  .opens :global(svg) { width: 8.5rem; height: auto; }
+  .opens p { color: var(--ink-soft); max-width: 28ch; margin-inline: auto; }
+  .label { font-size: var(--step-1); margin-bottom: var(--space-2); }
+
+  .makers, .promise { grid-column: 1 / -1; }
+  .makers { padding-block: var(--space-6); }
+  .makers .label { margin-bottom: var(--space-4); }
+  .makers__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); }
+  .makers__list li { padding-inline: var(--space-6); }
+  .makers__list li:first-child { padding-left: 0; }
+  .makers__list li:last-child { padding-right: 0; }
+  .makers__list li + li { border-left: var(--line); }
+  /* A shared row height keeps the links level under logos of different heights. */
+  .makers__list h3 { display: flex; align-items: center; height: 2.5rem; margin-bottom: var(--space-3); }
+  .makers__list h3 :global(img) { display: block; height: var(--h); width: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+  .makers__list a { display: flex; align-items: center; gap: var(--space-2); padding-block: var(--space-2); font-size: 1rem; line-height: 1.4; }
+  .makers__list a :global(svg) { width: 1.05rem; height: 1.05rem; flex: none; color: var(--green-700); }
+
+  .promise { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-3) var(--space-6); padding-block: var(--space-5); border-top: var(--line); }
+  .promise p { color: var(--ink-soft); }
+
+  .product-more { padding-block: 0; }
   .product-more__title { font-size: var(--step-2); margin-bottom: var(--space-5); }
 
   @media (max-width: 60rem) {
-    .product__inner { grid-template-columns: 1fr; }
-    .product__aside { position: static; }
+    .frame { grid-template-columns: minmax(0, 1fr); }
+    .photo { border-left: 0; border-top: var(--bar); }
+    .photo :global(img) { object-position: 50% 65%; }
+    .opens { border-left: 0; grid-template-columns: 6.5rem minmax(0, 1fr); justify-items: start; align-items: center; text-align: left; }
+    .opens :global(svg) { width: 100%; }
+    .opens p { margin-inline: 0; }
+  }
+  /* Tablets: a full-width photo would fill the screen at its phone shape. */
+  @media (min-width: 40rem) and (max-width: 60rem) {
+    .photo { aspect-ratio: 4 / 3; }
+  }
+  @media (max-width: 48rem) {
+    .makers__list { grid-template-columns: minmax(0, 1fr); }
+    .makers__list li { padding: var(--space-4) 0; }
+    .makers__list li:first-child { padding-top: 0; }
+    .makers__list li:last-child { padding-bottom: 0; }
+    .makers__list li + li { border-left: 0; border-top: var(--line); }
   }
 </style>
