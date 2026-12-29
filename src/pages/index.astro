@@ -61,10 +61,10 @@ const slides = [
 // Own carpenters vs subcontracted installs, from /why-we-never-subcontract/
 // (the full explanation lives there). Each row is one matched pair.
 const crewCompare: [string, string][] = [
-  ["Installed by our own employees", "They hire it out to a subcontractor"],
-  ["Paid by the hour, so never rushed", "Paid by the window, so they work fast"],
-  ["Quality materials, no corners cut", "Installers buy their own materials, often the cheap stuff"],
-  ["If something's not right, we fix it", "If something's not right, you're chasing the installer"],
+  ["Our own employees do the installation", "They hire it out to a subcontractor"],
+  ["We pay them by the hour, so they take their time to get it right", "Paid by the window, so they work fast"],
+  ["They use quality materials and never cut corners", "Installers buy their own materials, often the cheap stuff"],
+  ["If something's not right, call us and we'll fix it", "If something's not right, you're chasing the installer"],
 ];
 const nextSteps = [
   { title: "Free in‑home consultation", text: "An Aaben expert visits, listens to your ideas, suggests options and takes measurements, at no charge." },
@@ -670,11 +670,13 @@ const gallery = [
     .gallery__row li { --pad: 5px; --r: min(var(--radius), var(--radius-tile)); }
   }
   @media (max-width: 40rem) {
-    /* Phones: only the Aaben side, as a simple checklist. */
-    .crew__compare thead { display: none; }
-    .crew__compare tr { grid-template-columns: 1fr; }
-    .crew__compare td { padding-block: var(--space-1); }
-    .crew__compare .them { display: none; }
+    /* Phones: both sides stay side by side, with smaller marks and tighter gaps. */
+    .crew__compare thead :global(img), .crew__compare thead :global(svg) { width: 6rem; }
+    .crew__compare thead th + th, .crew__compare .them { padding-left: var(--space-3); }
+    .crew__compare td { grid-template-columns: 1.125rem minmax(0, 1fr); gap: var(--space-2); font-size: 0.9375rem; }
+    .crew__compare .tick, .crew__compare .cross { width: 1.125rem; height: 1.125rem; margin-top: 0.1em; }
+    .crew__compare .tick :global(svg) { width: 0.6875rem; height: 0.6875rem; }
+    .crew__compare .cross::before, .crew__compare .cross::after { width: 0.5rem; }
     .gallery__row { display: grid; grid-template-columns: 1fr 1fr; }
     .gallery__row li:only-child, .gallery__row li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .gallery__grid :global(img) { aspect-ratio: 3 / 4; object-fit: cover; }
@@ -684,5 +686,10 @@ const gallery = [
     .hero__lede { font-size: 1.0625rem; margin-top: var(--space-4); }
     .hero__form { margin-top: var(--space-5); }
     .area__showroom dl div { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 23rem) {
+    /* Smallest phones: keep "subcontractor" on one line. */
+    .crew__compare td { gap: var(--space-1); font-size: 0.8125rem; }
+    .crew__compare thead th + th, .crew__compare .them { padding-left: var(--space-2); }
   }
 </style>

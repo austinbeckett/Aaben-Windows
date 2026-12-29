@@ -2,8 +2,8 @@
 // Header for inner pages: breadcrumbs, title and lede on a glass pane, with
 // an optional photo. The layout follows the photo's own proportions so it is
 // never cropped to a slice and enlarged:
-//   banner    wide, high-resolution images run full width under the text; the
-//             text pane splits into heading | lede so it fills its width
+//   banner    wide, high-resolution images share one pane with the text, set in
+//             as its lower light; the text splits into heading | lede above
 //   side      landscape photos sit beside the text at their natural aspect
 //   portrait  tall photos sit in a narrow column, no wider than the source allows
 import { Picture } from "astro:assets";
@@ -31,11 +31,12 @@ const maxWidth = image ? `${Math.round(image.width / 1.25)}px` : undefined;
 // Split the pane (heading left, lede and actions right) for banner and
 // text-only headers that have a lede to balance the heading. A header with
 // only a heading and a small meta line stays in one column.
+const banner = layout === "banner";
 const split = (layout === "banner" || layout === "text") && Boolean(lede);
 ---
 <section class:list={["page-hero", `page-hero--${layout}`, { "page-hero--split": split }]}>
-  <div class="wrap page-hero__inner">
-    <div class="page-hero__panel glass glass--liquid">
+  <div class:list={["wrap page-hero__inner", banner && "glass glass--liquid"]}>
+    <div class:list={["page-hero__panel", !banner && "glass glass--liquid"]}>
       <Crumbs crumbs={crumbs} current={title} />
       <h1>{title}</h1>
       <div class="page-hero__body">
@@ -44,7 +45,7 @@ const split = (layout === "banner" || layout === "text") && Boolean(lede);
       </div>
     </div>
     {image && (
-      <div class="page-hero__media glass glass--clear" style={`--ratio:${image.width} / ${image.height}; --max-w:${maxWidth}; --pos:${imagePosition}`}>
+      <div class:list={["page-hero__media", !banner && "glass glass--clear"]} style={`--ratio:${image.width} / ${image.height}; --max-w:${maxWidth}; --pos:${imagePosition}`}>
         <Picture
           src={image}
           alt={imageAlt}
@@ -65,10 +66,11 @@ const split = (layout === "banner" || layout === "text") && Boolean(lede);
   .page-hero--side .page-hero__inner { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--space-6); }
   .page-hero--portrait .page-hero__inner { grid-template-columns: minmax(0, 1fr) minmax(0, 18rem); gap: var(--space-6); }
   /* Banner and text-only: a full-width pane, heading on the left, lede and
-     actions on the right, so the pane has no dead half. A banner photo sits
-     close beneath as its pair. */
-  .page-hero--banner .page-hero__inner { gap: var(--space-3); }
-  .page-hero--banner .page-hero__media { max-width: none; }
+     actions on the right, so the pane has no dead half. A banner photo is
+     the lower light of that same pane, with only the frame's width around it. */
+  .page-hero--banner .page-hero__inner { gap: 0; }
+  .page-hero--banner .page-hero__panel { padding-bottom: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .page-hero--banner .page-hero__media { max-width: none; padding-top: 0; }
   .page-hero--banner .page-hero__media :global(img) { object-position: var(--pos); }
   .page-hero--split .page-hero__panel {
     display: grid;
